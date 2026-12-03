@@ -1,0 +1,145 @@
+# The Last Vikings — desktop port
+
+A native PC port of **The Last Vikings** (Android, MonoGame/XNA), built from the
+game's own .NET assemblies. The Android IL was decompiled to C# and retargeted
+to **MonoGame 3.8.6.1 DesktopGL** on **.NET 8**, so the game runs as a normal
+desktop executable instead of inside an emulator.
+
+This is a personal preservation/compatibility project. *The Last Vikings* and
+all of its art, audio, text, and code are © Springloaded. The repository does
+not include the game, the APK, or extracted assets. You must own a copy of the
+game; do not redistribute the port or its content without permission.
+
+## Status
+
+Working on Windows (validated):
+
+- splash screen, intro cutscene and skip button
+- title screen, campfire main menu and tutorial
+- mouse input for the touch-driven UI (tap and drag/swipe)
+- raid map, solo-adventure setup and the opening sea-battle tutorial
+  (hold-to-row)
+- save creation and loading in the original encrypted save format
+- music (via generated OGG copies) and sound effects
+- windowed mode, resizable window, `F11` fullscreen
+
+Platform services that have no desktop equivalent are intentionally stubbed:
+
+- Google Play / App Store purchases (IAP)
+- ads, analytics, Google Play Games, Facebook and the Spring social backend
+- cloud saves and the online/PvP backend
+
+The game is expected to be playable offline. Online-only features will fail or
+show their normal "not signed in" states.
+
+## Requirements
+
+- Windows 10/11 (the code is portable, but only Windows has been tested)
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- the original APK (for the game content)
+- optional: [ffmpeg](https://ffmpeg.org/) with `libvorbis` support, used once
+  to convert the APK's MP3 music to Ogg Vorbis
+
+## Setup
+
+1. Put the APK in the repository root. The default name expected by the script
+   is:
+
+   ```text
+   The+Last+Vikings_1.4.0_APKPure.apk
+   ```
+
+2. Extract the content and generate the desktop music files:
+
+   ```powershell
+   pwsh -File tools\Prepare-Content.ps1
+   ```
+
+   This writes `extracted\assets\Content\*` and creates `.ogg` copies next to
+   the original `.mp3` tracks. The build only ships the OGG copies because
+   MonoGame DesktopGL's `Song` implementation cannot stream MP3.
+
+3. Build:
+
+   ```powershell
+   pwsh -File tools\Build.ps1
+   ```
+
+   or directly:
+
+   ```powershell
+   dotnet build src\TinyNiceVikings\TinyNiceVikings.csproj -c Release
+   ```
+
+4. Run:
+
+   ```powershell
+   pwsh -File tools\Run.ps1
+   ```
+
+   The executable is placed at
+   `src\TinyNiceVikings\bin\Release\net8.0\TinyNiceVikings.exe` and can be
+   launched directly. Keep the `Content` folder next to it.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Mouse | Acts as a finger: click buttons, drag to swipe/scroll |
+| Escape | Back / close menu (also skips the intro cutscene) |
+| F11 | Toggle fullscreen |
+| P | Debug pause |
+| S | Debug speed up |
+| Enter | Debug skip |
+| Space | Auto-scroll world |
+| Q | Fire weapon |
+| I | Add inventory |
+| R | Debug rotate |
+| B | Debug toggle tracker claimed |
+
+The original game has no keyboard movement: it is a touch game. Mouse drags are
+translated into the same swipe gestures the Android build used.
+
+## Save files
+
+The port keeps the Android save format, including its encryption. Saves live in
+the OS application-data folder:
+
+- Windows: `%LOCALAPPDATA%\TheLastVikings\`
+- Linux: `~/.local/share/TheLastVikings/`
+- macOS: `~/Library/Application Support/TheLastVikings/`
+
+The main file is `Viking_DataFile11`. An Android save can be copied into that
+folder under the same name. Back up the file before experimenting.
+
+## Project layout
+
+| Project | Purpose |
+| --- | --- |
+| `src/TinyNiceVikings` | Game code (decompiled), desktop entry point, content copy rules |
+| `src/SEngine` | Decompiled game engine, retargeted to DesktopGL |
+| `src/PixelCharacter` | Pixel-character rendering library |
+| `src/Spring.Comms` | Network/comms assembly; local save crypto is unchanged |
+| `src/Platform.Desktop` | Desktop implementations/stubs for IAP, ads, analytics, GPGS and social |
+| `src/Shared` | Small Android API shims used by the decompiled code |
+
+`extracted/` and `refs/` are local, git-ignored working data. `refs/` contains
+the original and decompiled platform assemblies used as reference while
+building the stubs.
+
+## Implementation notes
+
+- The Android APK's assemblies are .NET IL (MonoGame/Xamarin.Android), so this
+  is a decompile-and-retarget port, not an ARM recompilation.
+- `ilspycmd` was used to produce the sources. SDK-style projects compile the
+  decompiled code directly; the old MonoAndroid project files are not used.
+- The game's UI is touch-first. `SEngine.Input.TouchInput` now falls back to a
+  left-mouse-button touch on desktop, which keeps the original menus working
+  without rewriting them.
+- The original network packet cipher used a 256-bit Rijndael block size, which
+  .NET 8 rejects. `Spring.Comms.Utils.StringCipher` now uses the supported
+  128-bit block size. This only affects online packets, not local saves.
+- Missing event-specific music tracks (for example `SongKranTrackOne`) are not
+  present in the APK; the game logs a message and continues without them.
+- IAP, ads and social calls are no-ops. `Platform.Desktop` exists only to
+  satisfy the original platform call sites and keep the game logic intact.

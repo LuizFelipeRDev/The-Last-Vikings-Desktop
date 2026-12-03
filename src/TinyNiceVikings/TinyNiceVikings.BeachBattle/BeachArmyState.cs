@@ -1,0 +1,10 @@
+namespace TinyNiceVikings.BeachBattle;
+
+internal enum BeachArmyState
+{
+	WAITING_TO_PILLAGE,
+	PILLAGING,
+	AFTER_PILLAGING_WAITING_TO_RETURN_TO_SHIP,
+	RETURNING_TO_SHIP,
+	SAILING_OFF
+}

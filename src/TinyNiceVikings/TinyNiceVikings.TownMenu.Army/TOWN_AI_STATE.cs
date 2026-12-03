@@ -1,0 +1,9 @@
+namespace TinyNiceVikings.TownMenu.Army;
+
+internal enum TOWN_AI_STATE
+{
+	WALKING,
+	RUNNING_AND_JUMPING_INTO_BOAT,
+	LANDED_ON_BOAT_AND_WALKING_TO_SEAT,
+	ATTACHED_TO_BOAT
+}

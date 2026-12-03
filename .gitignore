@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+
+# Local preservation inputs: original APK, extracted assets and decompiled
+# reference assemblies. These are copyrighted game data and are not part of
+# the source tree.
+*.apk
+extracted/
+refs/
+
+# OS noise
+Thumbs.db
+.DS_Store
+desktop.ini

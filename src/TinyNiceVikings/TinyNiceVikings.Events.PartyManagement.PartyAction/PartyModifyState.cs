@@ -1,0 +1,15 @@
+namespace TinyNiceVikings.Events.PartyManagement.PartyAction;
+
+internal enum PartyModifyState
+{
+	SelectedEmptySlot_PlayerIsPartyLeader,
+	SelectedEmptySlot_PlayerIsNotPartyLeader,
+	SelectedPlayer_LocalPlayerIsPartyLeader,
+	SelectedPlayer_PlayerisNOTPatyLeader,
+	SelectedPlayer_PlayerIsOnlyPartyMember,
+	SelectedOtherPlayer_LocalPlayerIsPartyLeader,
+	SelectedOtherPlayer_LocalPlayerIsNOTPartyLeader,
+	SelectedOtherPlayer_PlayerIsPartyLeader_IsNotFriend,
+	SelectedOtherPlayer_LocalPlayerIsNOTPartyLeader_IsNotFriend,
+	None
+}

@@ -1,0 +1,37 @@
+namespace TinyNiceVikings.TownMenu;
+
+internal enum MenuState
+{
+	TitleSetUp,
+	Title,
+	CampfireSetUp,
+	CampFire,
+	BoatYardSetUp,
+	BoatYard,
+	OptionsSetUp,
+	Options,
+	PierSetUp,
+	Pier,
+	RecruitmentSetUp,
+	Recruitment,
+	ValhallaSetUp,
+	Valhalla,
+	TownHub,
+	TownHubSetUp,
+	None,
+	RoutePickerSetUp,
+	RoutePicker,
+	VaultSetUp,
+	Vault,
+	MercenariesSetUp,
+	Mercenaries,
+	MapViewSetUp,
+	MapView,
+	ReturnFromRaidSetUp,
+	ReturnFromRaid,
+	MissionDetailsViewSetUp,
+	MissionDetailsView,
+	DailiesSetUp,
+	Dailies,
+	PierAfterReturnFromBattle_UsedForSettingHeroLocationOnly
+}

@@ -1,0 +1,35 @@
+namespace TinyNiceVikings.LandBattles.SpecialAttack.AttackRender;
+
+internal enum PARTICLETYPE
+{
+	WindsOfNjord,
+	Shield,
+	WaterWavePiece,
+	WaterSplashResidue,
+	FireBall_Exp,
+	FireBall_Loop,
+	FireBallLoop_SmokeTrail,
+	Flowers,
+	Petals,
+	trident,
+	tridenTrail,
+	SpinningAxe,
+	SpinningAxeTrail,
+	TheMoon,
+	CanonStrike,
+	Spider,
+	VortexParticle,
+	VortexTrail,
+	FireWave_LB,
+	Nordicalypse_LB,
+	Nordicalypse_Trail,
+	CrossOver_LB,
+	DiceTrail,
+	Rock_Trail,
+	Cobweb_Trail,
+	Shield_Trail,
+	Wind_Trail,
+	GiantFlower,
+	Dragon,
+	None
+}

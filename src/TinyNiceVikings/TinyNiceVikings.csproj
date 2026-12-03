@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>TinyNiceVikings</AssemblyName>
+    <RootNamespace>TinyNiceVikings</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <StartupObject>TinyNiceVikings.DesktopProgram</StartupObject>
+    <NoWarn>CS0108;CS0114;CS0162;CS0169;CS0414;CS0649;CS0618;CS0672;CS1591;CS0219;CS1522;CS1717;CS8981;SYSLIB0022;SYSLIB0014</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Android-only entry points and generated resources. -->
+    <Compile Remove="TinyNiceVikings\MainActivity.cs" />
+    <Compile Remove="TinyNiceVikings\ChatReciever.cs" />
+    <Compile Remove="TinyNiceVikings\Resource.cs" />
+    <Compile Remove="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SEngine\SEngine.csproj" />
+    <ProjectReference Include="..\PixelCharacter\PixelCharacter.csproj" />
+    <ProjectReference Include="..\Platform.Desktop\Platform.Desktop.csproj" />
+    <ProjectReference Include="..\Spring.Comms\Spring.Comms.csproj" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Android build stores music as MP3. MonoGame DesktopGL's Song
+         implementation only streams Ogg Vorbis, so desktop builds ship the
+         .ogg copies produced by tools\Prepare-Content.ps1. -->
+    <None Include="..\..\extracted\assets\Content\**\*.*"
+          Exclude="..\..\extracted\assets\Content\Music\*.mp3">
+      <Link>Content\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="WarnIfContentMissing" BeforeTargets="Build">
+    <Warning Condition="!Exists('$(MSBuildProjectDirectory)\..\..\extracted\assets\Content')"
+             Text="Game content not found. Run tools\Prepare-Content.ps1 before running the game." />
+    <Warning Condition="Exists('$(MSBuildProjectDirectory)\..\..\extracted\assets\Content\Music') AND !Exists('$(MSBuildProjectDirectory)\..\..\extracted\assets\Content\Music\Intro.ogg')"
+             Text="Music OGG files are missing. Install ffmpeg and run tools\Prepare-Content.ps1 to convert the MP3 tracks." />
+  </Target>
+
+</Project>
