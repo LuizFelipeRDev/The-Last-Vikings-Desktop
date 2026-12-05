@@ -819,7 +819,7 @@ internal class Player
 		{
 			result = true;
 		}
-		Reader reader = new Reader(FileNameForSave, FlagSettings.SaveIsEncrypted);
+		Reader reader = new Reader(fileName, FlagSettings.SaveIsEncrypted);
 		LoadPlayer(reader);
 		MediaPlayer.Volume = MusicManager.MusicVol;
 		socialData.GetThisUID(SocialType.Facebook, out var HasThisID);

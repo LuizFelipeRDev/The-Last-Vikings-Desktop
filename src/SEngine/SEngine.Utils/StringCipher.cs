@@ -39,12 +39,15 @@ public static class StringCipher
 		RijndaelManaged rijndaelManaged = new RijndaelManaged();
 		rijndaelManaged.Mode = CipherMode.CBC;
 		ICryptoTransform transform = rijndaelManaged.CreateDecryptor(bytes2, bytes);
-		MemoryStream memoryStream = new MemoryStream(array);
-		CryptoStream cryptoStream = new CryptoStream(memoryStream, transform, CryptoStreamMode.Read);
-		byte[] array2 = new byte[array.Length];
-		int count = cryptoStream.Read(array2, 0, array2.Length);
-		memoryStream.Close();
-		cryptoStream.Close();
-		return Encoding.UTF8.GetString(array2, 0, count);
+		using MemoryStream memoryStream = new MemoryStream(array);
+		using CryptoStream cryptoStream = new CryptoStream(memoryStream, transform, CryptoStreamMode.Read);
+		// CryptoStream.Read is allowed to return fewer bytes than requested.
+		// The original Android code read once and happened to get everything;
+		// on .NET 8 a single Read can truncate the save, which makes the
+		// player fail to load and start a new game over the existing file.
+		using MemoryStream output = new MemoryStream();
+		cryptoStream.CopyTo(output);
+		byte[] array2 = output.ToArray();
+		return Encoding.UTF8.GetString(array2);
 	}
 }

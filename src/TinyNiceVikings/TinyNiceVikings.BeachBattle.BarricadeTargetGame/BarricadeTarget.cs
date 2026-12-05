@@ -67,15 +67,16 @@ internal class BarricadeTarget
 		HasBeenTapped = true;
 	}
 
-	public bool UpdateBarricadeTarget(float DeltaTime, Player player, float DefaultPlayerDamage, out bool Miss, out int DamageDoneForNewMode)
+	public bool UpdateBarricadeTarget(float DeltaTime, Player player, float DefaultPlayerDamage, bool allowInputHit, out bool Miss, out int DamageDoneForNewMode, out bool inputConsumed)
 	{
 		DamageDoneForNewMode = 0;
 		bool result = false;
 		Miss = false;
+		inputConsumed = false;
 		if (!Disabled && IsActive)
 		{
 			targetcontroller.UpdateTargetGameTargetController(DeltaTime, IsActive, IsFirstTarget, out Miss, HasBeenTapped);
-			bool flag = render_object.UpdateTargetRenderableObject(DeltaTime, IsActive, HasBeenTapped, player);
+			bool flag = render_object.UpdateTargetRenderableObject(DeltaTime, IsActive, HasBeenTapped, player, allowInputHit, out inputConsumed);
 			if (flag | Miss)
 			{
 				if (flag)

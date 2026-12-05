@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using SEngine.Input;
 using TinyNiceVikings.Game.PlayerProjectileSystem.Criticals;
 
 namespace TinyNiceVikings.BeachBattle.BarricadeTargetGame;
@@ -85,22 +86,25 @@ internal class TargetRenderableObject : GameObject
 		return (int)(num * 10f);
 	}
 
-	public bool UpdateTargetRenderableObject(float DeltaTime, bool IsActive, bool HasBeen, Player player)
+	public bool UpdateTargetRenderableObject(float DeltaTime, bool IsActive, bool HasBeen, Player player, bool allowInputHit, out bool inputConsumed)
 	{
 		bool flag = false;
+		inputConsumed = false;
 		UpdateColours(DeltaTime);
 		SpinningTarget.Rotation += SpinningTargetSpeed * DeltaTime;
 		SpinningTarget.UpdateColours(DeltaTime);
 		if (IsActive)
 		{
-			if (player.player.touchinput.MultiTouchTapArray[0].X >= 0f)
+			// Desktop simplification: while the gate targets are up, a click
+			// anywhere (or Space / E) hits the active target. The player no
+			// longer has to place the pointer over the spinning target.
+			bool hasTap = player.player.touchinput.MultiTouchTapArray[0].X >= 0f;
+			bool fireKey = PC_KeyState.Spacebar_PressedThisFrame || PC_KeyState.E_PressedThisFrame;
+			if ((hasTap || fireKey) && allowInputHit)
 			{
-				Vector2 location = RenderMath.TranslateWorldSpaceToScreenSpace(vLocation);
-				flag = MathStuff.CheckPointCollision(CollisionFromCentre: true, location, scale, DrawRect.Width, DrawRect.Height, player.player.touchinput.MultiTouchTapArray[0]);
-				if (flag)
-				{
-					LastTappedTarget = vLocation;
-				}
+				flag = true;
+				inputConsumed = true;
+				LastTappedTarget = vLocation;
 			}
 			SpinningTarget.fAlpha = fAlpha;
 		}

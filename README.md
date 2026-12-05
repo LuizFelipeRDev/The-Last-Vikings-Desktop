@@ -86,19 +86,33 @@ show their normal "not signed in" states.
 | Input | Action |
 | --- | --- |
 | Mouse | Acts as a finger: click buttons, drag to swipe/scroll |
-| Escape | Back / close menu (also skips the intro cutscene) |
+| Space | Click / tap at the mouse cursor |
+| Space (sea battle) | Hold the ROW button |
+| E | Fire weapon (sea battle) |
+| Click / E / Space (gate) | Hit the gate target without aiming |
+| Left / A | Drag the screen right (previous town menu) |
+| Right / D | Drag the screen left (next town menu) |
+| Escape / Right-click | Back / close menu (also skips the intro cutscene) |
 | F11 | Toggle fullscreen |
 | P | Debug pause |
 | S | Debug speed up |
 | Enter | Debug skip |
-| Space | Auto-scroll world |
 | Q | Fire weapon |
 | I | Add inventory |
 | R | Debug rotate |
 | B | Debug toggle tracker claimed |
 
 The original game has no keyboard movement: it is a touch game. Mouse drags are
-translated into the same swipe gestures the Android build used.
+translated into the same swipe gestures the Android build used. Space emulates a
+tap at the cursor, and the arrow keys / `A` and `D` emulate a horizontal drag so
+the town menu can be navigated without holding the mouse button.
+
+PC battle shortcuts:
+
+- In the sea battle, hold `Space` to work the ROW button (release it to choose
+  the option) and press `E` to fire.
+- In the beach battle, the town gate has spinning targets. Any click, `Space`
+  press or `E` press hits the next target without having to aim at it.
 
 ## Save files
 
@@ -111,6 +125,10 @@ the OS application-data folder:
 
 The main file is `Viking_DataFile11`. An Android save can be copied into that
 folder under the same name. Back up the file before experimenting.
+
+Progress is written at the game's normal checkpoints and also when the window is
+closed. A `Viking_DataFile11_bk` backup is written on load, and the port falls
+back to it if the main save cannot be read.
 
 ## Project layout
 

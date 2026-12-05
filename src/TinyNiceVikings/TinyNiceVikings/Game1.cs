@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using SEngine;
+using SEngine.Input;
 using SEngine.Main;
 using SEngine.Rendering;
 using Spring.Comms;
@@ -13,6 +14,7 @@ using TinyNiceVikings.Economy;
 using TinyNiceVikings.Events.CurrentEvent;
 using TinyNiceVikings.Events.OfflineEvents;
 using TinyNiceVikings.Game;
+using TinyNiceVikings.Game.RowBar.DrawableBar;
 using TinyNiceVikings.GameData;
 using TinyNiceVikings.Iap;
 using TinyNiceVikings.Network;
@@ -151,6 +153,10 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 		AdvertManager.Update();
 		ClsCLR.UpdateCLSColour(DeltaTime);
 		Updates.UpdateEveryFrame(DeltaTime, base.GraphicsDevice);
+		// During a sea battle Space holds the ROW button directly, without
+		// requiring the mouse cursor to be over it. Everywhere else Space
+		// keeps working as a click at the cursor.
+		TouchInput.DesktopSpaceHoldPoint = ((gamestate == GameState.Game) ? RowButton.BTNPos : (Vector2?)null);
 		UpdateEveryFrameVGame(players[0], graphics, ref eventholder, gamestatemanager.pcversionmanager);
 		gamestatemanager.UpdateGameStateManager(DeltaTime, ref players, base.Content, ref persistentnetworkmanager, ref eventholder, ref offlineeventscheduler);
 		Initialization.GetScreenResolution(base.GraphicsDevice);
@@ -174,6 +180,25 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 	{
 		base.OnActivated(sender, args);
 		MusicManager.ResumedApplication();
+	}
+
+	protected override void OnExiting(object sender, ExitingEventArgs args)
+	{
+		// Android relied on the OS to keep the process alive and on the
+		// game's own checkpoint saves. On desktop, closing the window ends
+		// the process, so flush the current progress before shutting down.
+		try
+		{
+			if (Player.HasCompletedFileLoad && players != null && players.Length > 0 && players[0] != null)
+			{
+				players[0].SaveThisPlayer();
+			}
+		}
+		catch (Exception ex)
+		{
+			Logger.Print("Save on exit failed: " + ex.Message);
+		}
+		base.OnExiting(sender, args);
 	}
 
 	public void UpdateEveryFrameVGame(Player player, GraphicsDeviceManager graphics, ref EventHolder eventholder, PCVersionManager pcversionmanager)

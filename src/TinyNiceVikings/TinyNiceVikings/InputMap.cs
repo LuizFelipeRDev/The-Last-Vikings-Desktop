@@ -1,9 +1,12 @@
+using Microsoft.Xna.Framework.Input;
 using SEngine.Input;
 
 namespace TinyNiceVikings;
 
 internal class InputMap
 {
+	private bool rightMouseWasDown;
+
 	public bool DebugSpeedUpTapped;
 
 	public bool DebugPauseTapped;
@@ -62,7 +65,7 @@ internal class InputMap
 		{
 			AutoScrollWorld = false;
 		}
-		if (PC_KeyState.Q_PressedThisFrame)
+		if (PC_KeyState.E_PressedThisFrame || PC_KeyState.Q_PressedThisFrame)
 		{
 			FireWeapon = true;
 		}
@@ -99,8 +102,15 @@ internal class InputMap
 		if (!BackTapped)
 		{
 			// On Android this was the hardware back button. On desktop the
-			// equivalent is Escape, which closes menus and skips cutscenes.
+			// equivalent is Escape (or right-click), which closes menus and
+			// skips cutscenes.
 			BackTapped |= PC_KeyState.Escape_PressedThisFrame;
 		}
+		bool rightMouseDown = Mouse.GetState().RightButton == ButtonState.Pressed;
+		if (rightMouseDown && !rightMouseWasDown)
+		{
+			BackTapped = true;
+		}
+		rightMouseWasDown = rightMouseDown;
 	}
 }

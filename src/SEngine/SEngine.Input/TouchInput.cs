@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Input.Touch;
@@ -72,6 +73,28 @@ public class TouchInput
 
 	private const int DesktopMouseTouchId = 1000;
 
+	private bool desktopSpaceWasDown;
+
+	private const int DesktopSpaceTouchId = 1001;
+
+	/// <summary>
+	/// When set, Space is translated into a held touch at this point (in
+	/// reference-screen coordinates) instead of a click at the mouse cursor.
+	/// The sea battle sets this to the ROW button so the button can be held
+	/// with the keyboard without moving the mouse.
+	/// </summary>
+	public static Vector2? DesktopSpaceHoldPoint;
+
+	private bool desktopKeyboardDragWasActive;
+
+	private bool desktopKeyboardDragTouchThisFrame;
+
+	private Vector2 desktopKeyboardDragLocation;
+
+	private const int DesktopKeyboardDragTouchId = 1002;
+
+	private const float DesktopKeyboardDragScreenWidthsPerSecond = 0.9f;
+
 	private int CurrentNumberofTouchesThisFrame;
 
 	private int releasecounter;
@@ -113,6 +136,13 @@ public class TouchInput
 		SetUpInputLocation(DeltaTime);
 		DragInput.GetDrag(ref TouchStartLocation, TouchLocation, ref TouchLocationLastFrame, ref DragVectorThisFrame, ref DragVector, ref DragSpeed, ref DragActive, ref TotalDragLength, ref DragUsedAsSwipe, ref DragStartedThisFrame);
 		SwipeInput.SetSwipes(ref SwipeUp, ref SwipeRight, ref SwipeDown, ref SwipeLeft, TouchLocation, TouchStartLocation, ref TouchTimeStamp, RegisterSwipesOnReleaseOnly, MultiTouchTouchLocations, TouchLocationLastFrame, TouchSTartLocationLastFrameForReleaseSwipe);
+		if (desktopKeyboardDragTouchThisFrame)
+		{
+			SwipeUp = false;
+			SwipeRight = false;
+			SwipeDown = false;
+			SwipeLeft = false;
+		}
 		TouchLocationLastFrame = TouchLocation;
 		if (!CancelNextTapRelease)
 		{
@@ -166,10 +196,10 @@ public class TouchInput
 		TouchCollection state = TouchPanel.GetState();
 		if (Flags.PlatformIsWindows)
 		{
-			TouchCollection mouseTouch = GetDesktopMouseAsTouch();
-			if (mouseTouch.Count > 0)
+			TouchCollection desktopTouches = GetDesktopInputAsTouch(DeltaTime);
+			if (desktopTouches.Count > 0)
 			{
-				state = mouseTouch;
+				state = desktopTouches;
 			}
 		}
 		releasecounter = 0;
@@ -298,18 +328,122 @@ public class TouchInput
 			}
 		}
 		TouchSTartLocationLastFrameForReleaseSwipe = TouchStartLocation;
+		if (desktopKeyboardDragTouchThisFrame)
+		{
+			// Keyboard scrolling is a drag, not a tap. Clear the tap and
+			// multi-touch arrays so holding an arrow key never presses a UI
+			// button (or holds the row button) by accident.
+			for (int num2 = 0; num2 < MultiTouchTapArray.Length; num2++)
+			{
+				MultiTouchTapArray[num2] = new Vector2(-10000f, -10000f);
+			}
+			for (int num3 = 0; num3 < ReleaseTapArray.Length; num3++)
+			{
+				ReleaseTapArray[num3] = new Vector2(-10000f, -10000f);
+			}
+			for (int num4 = 0; num4 < MultiTouchTouchLocations.Length; num4++)
+			{
+				MultiTouchTouchLocations[num4] = new Vector2(-10000f, -10000f);
+			}
+			GestureTapLocation = new Vector2(-10000f, -10000f);
+			TouchCount = 0;
+		}
 	}
 
 	/// <summary>
 	/// Desktop fallback: when MonoGame reports no touch points, translate the
-	/// left mouse button into a single-finger touch so the touch-driven UI works.
+	/// mouse, Space and the horizontal keys into a single-finger touch so the
+	/// touch-driven UI works.
 	/// </summary>
-	private TouchCollection GetDesktopMouseAsTouch()
+	private TouchCollection GetDesktopInputAsTouch(float DeltaTime)
 	{
 		MouseState mouseState = Mouse.GetState();
-		bool isDown = mouseState.LeftButton == ButtonState.Pressed;
+		KeyboardState keyboardState = Keyboard.GetState();
+		Vector2 cursorPosition = new Vector2(mouseState.X, mouseState.Y);
+		Vector2 clickPosition = cursorPosition;
+		if (clickPosition.X < 0f || clickPosition.Y < 0f || clickPosition.X >= Game1.ScreenResolution.X || clickPosition.Y >= Game1.ScreenResolution.Y)
+		{
+			// If the pointer is outside the window, fall back to the centre so
+			// Space still works as a keyboard-only click.
+			clickPosition = new Vector2(Game1.ScreenResolution.X * 0.5f, Game1.ScreenResolution.Y * 0.5f);
+		}
+
+		// Mouse has priority, then Space (click at the cursor, or hold the ROW
+		// button during a sea battle), then the horizontal keys (virtual
+		// finger dragging the screen sideways).
+		bool mouseDown = mouseState.LeftButton == ButtonState.Pressed;
+		if (mouseDown || desktopMouseWasDown)
+		{
+			desktopSpaceWasDown = false;
+			desktopKeyboardDragTouchThisFrame = false;
+			return MakeDesktopTouch(DesktopMouseTouchId, mouseDown, ref desktopMouseWasDown, cursorPosition);
+		}
+
+		bool spaceDown = keyboardState.IsKeyDown(Keys.Space);
+		if (spaceDown || desktopSpaceWasDown)
+		{
+			desktopKeyboardDragTouchThisFrame = false;
+			Vector2 spacePosition = clickPosition;
+			if (DesktopSpaceHoldPoint.HasValue)
+			{
+				// The hold point is stored in reference-screen coordinates;
+				// SetUpInputLocation converts touches back from screen space.
+				spacePosition = DesktopSpaceHoldPoint.Value / Sengine.ReferenceScreenRes * Game1.ScreenResolution;
+			}
+			return MakeDesktopTouch(DesktopSpaceTouchId, spaceDown, ref desktopSpaceWasDown, spacePosition);
+		}
+
+		desktopMouseWasDown = false;
+		desktopSpaceWasDown = false;
+
+		// Left/A drags the screen to the right (moves the view left), matching
+		// the mouse drag direction. Right/D does the opposite.
+		float direction = 0f;
+		if (keyboardState.IsKeyDown(Keys.Left) || keyboardState.IsKeyDown(Keys.A))
+		{
+			direction += 1f;
+		}
+		if (keyboardState.IsKeyDown(Keys.Right) || keyboardState.IsKeyDown(Keys.D))
+		{
+			direction -= 1f;
+		}
+
+		bool dragActive = direction != 0f;
+		if (!dragActive && !desktopKeyboardDragWasActive)
+		{
+			desktopKeyboardDragTouchThisFrame = false;
+			return new TouchCollection(new TouchLocation[0]);
+		}
+
+		TouchLocationState dragState;
+		if (dragActive && !desktopKeyboardDragWasActive)
+		{
+			// Start at the centre of the screen so the drag has room to travel.
+			desktopKeyboardDragLocation = new Vector2(Game1.ScreenResolution.X * 0.5f, Game1.ScreenResolution.Y * 0.5f);
+			dragState = TouchLocationState.Pressed;
+		}
+		else if (dragActive)
+		{
+			float step = Math.Min(DeltaTime, 0.05f) * Game1.ScreenResolution.X * DesktopKeyboardDragScreenWidthsPerSecond;
+			desktopKeyboardDragLocation.X += direction * step;
+			desktopKeyboardDragLocation.X = MathHelper.Clamp(desktopKeyboardDragLocation.X, 0f, Math.Max(0f, Game1.ScreenResolution.X - 1f));
+			dragState = TouchLocationState.Moved;
+		}
+		else
+		{
+			dragState = TouchLocationState.Released;
+		}
+
+		desktopKeyboardDragWasActive = dragActive;
+		desktopKeyboardDragTouchThisFrame = true;
+		TouchLocation dragTouch = new TouchLocation(DesktopKeyboardDragTouchId, dragState, desktopKeyboardDragLocation);
+		return new TouchCollection(new TouchLocation[1] { dragTouch });
+	}
+
+	private static TouchCollection MakeDesktopTouch(int touchId, bool isDown, ref bool wasDown, Vector2 position)
+	{
 		TouchLocationState touchState;
-		if (isDown && !desktopMouseWasDown)
+		if (isDown && !wasDown)
 		{
 			touchState = TouchLocationState.Pressed;
 		}
@@ -317,16 +451,12 @@ public class TouchInput
 		{
 			touchState = TouchLocationState.Moved;
 		}
-		else if (desktopMouseWasDown)
+		else
 		{
 			touchState = TouchLocationState.Released;
 		}
-		else
-		{
-			return new TouchCollection(new TouchLocation[0]);
-		}
-		desktopMouseWasDown = isDown;
-		TouchLocation touch = new TouchLocation(DesktopMouseTouchId, touchState, new Vector2(mouseState.X, mouseState.Y));
+		wasDown = isDown;
+		TouchLocation touch = new TouchLocation(touchId, touchState, position);
 		return new TouchCollection(new TouchLocation[1] { touch });
 	}
 

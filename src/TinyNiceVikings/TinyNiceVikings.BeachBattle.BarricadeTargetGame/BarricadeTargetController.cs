@@ -95,11 +95,19 @@ internal class BarricadeTargetController
 		Miss = false;
 		if (GameHasStarted)
 		{
+			// A single click or key press should only fire one shot, even
+			// when several gate targets are on screen at the same time.
+			bool inputAvailable = true;
 			for (int i = 0; i < barricadetargets.Count; i++)
 			{
 				bool Miss2;
 				int DamageDoneForNewMode2;
-				bool flag2 = barricadetargets[i].UpdateBarricadeTarget(DeltaTime, player, DefaultPlayerDamage, out Miss2, out DamageDoneForNewMode2);
+				bool inputConsumed;
+				bool flag2 = barricadetargets[i].UpdateBarricadeTarget(DeltaTime, player, DefaultPlayerDamage, inputAvailable, out Miss2, out DamageDoneForNewMode2, out inputConsumed);
+				if (inputConsumed)
+				{
+					inputAvailable = false;
+				}
 				if (Miss2)
 				{
 					Miss = true;
