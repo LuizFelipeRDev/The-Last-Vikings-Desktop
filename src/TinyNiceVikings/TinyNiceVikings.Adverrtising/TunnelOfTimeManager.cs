@@ -7,6 +7,7 @@ using TinyNiceVikings.Adverrtising.StaminaRewardScreen;
 using TinyNiceVikings.Adverrtising.TunelWorld;
 using TinyNiceVikings.Adverrtising.TunnelOfTimeButtonManager;
 using TinyNiceVikings.Annalytics.gpgs;
+using TinyNiceVikings.LootUsage;
 using TinyNiceVikings.TownMenu;
 using TinyNiceVikings.TownMenu.ShortCuts;
 
@@ -42,23 +43,30 @@ internal class TunnelOfTimeManager
 
 	private bool BlockPlayButtonDueToComingFromMapScreenAndStaminaBeingAtCap;
 
+	private bool GoldMode;
+
 	public TunnelOfTimeManager()
 	{
 		ShortCutmanager.EnteredTunnelOfTime();
+		GoldMode = location == ADVERTLOCATION.LootCave;
 		videoplaybackmanager = new VideoPlayBackStateHandler(location);
 		internallinksManager = new InternalLinksController(CameFromMapScreen);
 		BlockPlayButtonDueToComingFromMapScreenAndStaminaBeingAtCap = false;
-		tunnelbuttons = new TunnelOfTimeButtons();
+		tunnelbuttons = new TunnelOfTimeButtons(GoldMode);
 		Game1.gamestate = GameState.Advertising;
 		Game1.nextgamestate = GameState.Advertising;
 		tunnelworldmanager = new TunnelWorldManager();
-		messageguy = new MessagePerson();
+		messageguy = new MessagePerson(GoldMode);
 	}
 
 	public void UpdateTunnelOfTimeManager(float DeltaTime, Player player)
 	{
-		bool VideoComplete = videoplaybackmanager.UpdateVideoPlayBackStateHandler(DeltaTime, player);
-		internallinksManager.UpdateInternalLinksController(DeltaTime, ref VideoComplete, player);
+		bool VideoComplete = false;
+		if (!GoldMode)
+		{
+			VideoComplete = videoplaybackmanager.UpdateVideoPlayBackStateHandler(DeltaTime, player);
+			internallinksManager.UpdateInternalLinksController(DeltaTime, ref VideoComplete, player);
+		}
 		if (VideoComplete)
 		{
 			messageguy.VideoComplete();
@@ -120,7 +128,16 @@ internal class TunnelOfTimeManager
 		}
 		if (PressedPlay)
 		{
-			if (AdvertManager.ThereAreVideoAdsToShow())
+			if (GoldMode)
+			{
+				if (player.inventory.GetItemCount(LootType.Gold) >= TunnelOfTimeDesktopRules.SpinCostInGold && player.inventory.SpendGold(TunnelOfTimeDesktopRules.SpinCostInGold, player.pvp_ticketsystem, LocationOfSpend.None))
+				{
+					gachaviewcontrolllllller = new TunnelOfTimeGachaManager(player);
+					GachaViewIsActive = true;
+					tunnelbuttons.LerpOff();
+				}
+			}
+			else if (AdvertManager.ThereAreVideoAdsToShow())
 			{
 				videoplaybackmanager.ActivateVideoPlayBackStateHandler();
 				tunnelbuttons.LerpOff();

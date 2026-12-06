@@ -18,10 +18,13 @@ internal class MessagePerson
 
 	private bool IsSpeaking;
 
+	private bool GoldMode;
+
 	public bool WaitingToBringBackOnButtons;
 
-	public MessagePerson()
+	public MessagePerson(bool goldMode)
 	{
+		GoldMode = goldMode;
 		Rectangle baseRectangle = new Rectangle(654, 947, 15, 14);
 		MainGuy = new Character(baseRectangle, Game1.Rnd, 3f, 150f, 3f);
 		MainGuy.WillWorldOffsetDraw = true;
@@ -48,6 +51,11 @@ internal class MessagePerson
 	{
 		bool result = false;
 		MainGuy.UpdateCharacter(DeltaTime);
+		if (GoldMode)
+		{
+			UpdateGoldModeMessage(DeltaTime);
+			return result;
+		}
 		if (WaitingToBringBackOnButtons)
 		{
 			if (!MainGuy.personalTextBox.textbox.paragraph.ParagraphIsComplete)
@@ -124,6 +132,21 @@ internal class MessagePerson
 			}
 		}
 		return result;
+	}
+
+	private void UpdateGoldModeMessage(float DeltaTime)
+	{
+		if (IsSpeaking)
+		{
+			return;
+		}
+		Timer += DeltaTime;
+		if (Timer > 0.8f)
+		{
+			IsSpeaking = true;
+			textstate = TextState.None;
+			MainGuy.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, MessagePersonText.GetGoldModeIntroText(), "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+		}
 	}
 
 	public void DrawMessagePerson(SpriteBatch pointspritebatch)

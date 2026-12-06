@@ -3,7 +3,9 @@ using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using SEngine.Localization;
 using SpringAdvert;
+using TinyNiceVikings.Font;
 using TinyNiceVikings.GenericUI;
+using TinyNiceVikings.LootUsage;
 
 namespace TinyNiceVikings.Adverrtising.TunnelOfTimeButtonManager;
 
@@ -19,10 +21,15 @@ internal class TunnelOfTimeButtons
 
 	private float SCreenTimer;
 
-	public TunnelOfTimeButtons()
+	private bool GoldMode;
+
+	private bool CanAffordGoldSpin;
+
+	public TunnelOfTimeButtons(bool goldMode)
 	{
+		GoldMode = goldMode;
 		BackButton = ButtonGetter.GetBackButton();
-		PlayButton = new UITextButton(Localization.GetText(7));
+		PlayButton = new UITextButton(Localization.GetText(GoldMode ? (int)StringID.Play : (int)StringID.Watch));
 		PlayButton.vLocation = new Vector2(768f, 675f);
 		lerper = new LerpHandler_Float();
 		SCreenTimer = 0f;
@@ -38,6 +45,7 @@ internal class TunnelOfTimeButtons
 		SCreenTimer += DeltaTime;
 		lerper.UpdateLerpHandler(DeltaTime);
 		Offset = new Vector2(lerper.Value, 0f);
+		CanAffordGoldSpin = !GoldMode || player.inventory.GetItemCount(LootType.Gold) >= TunnelOfTimeDesktopRules.SpinCostInGold;
 		if (Offset.X != 0f)
 		{
 			return;
@@ -50,7 +58,11 @@ internal class TunnelOfTimeButtons
 				PressedBack = true;
 				player.inputmap.ConsumBackButton();
 			}
-			if (AdvertManager.ThereAreVideoAdsToShow() || CanPlayInternalAdvert)
+			if (GoldMode)
+			{
+				PressedPlay = CanAffordGoldSpin && PlayButton.IsClicked(player.player.touchinput, Vector2.Zero);
+			}
+			else if (AdvertManager.ThereAreVideoAdsToShow() || CanPlayInternalAdvert)
 			{
 				PressedPlay = PlayButton.IsClicked(player.player.touchinput, Vector2.Zero);
 			}
@@ -77,6 +89,13 @@ internal class TunnelOfTimeButtons
 	public void DrawTunnelOfTimeButtons(SpriteBatch pointspritebatch, bool IsForINternalAdvert)
 	{
 		BackButton.DrawButton(pointspritebatch, -Offset);
+		if (GoldMode)
+		{
+			PlayButton.bActive = CanAffordGoldSpin;
+			PlayButton.DrawButton(pointspritebatch, Offset);
+			DrawGoldSpinCost(pointspritebatch);
+			return;
+		}
 		if (AdvertManager.ThereAreVideoAdsToShow() || IsForINternalAdvert)
 		{
 			PlayButton.bActive = true;
@@ -87,5 +106,13 @@ internal class TunnelOfTimeButtons
 			PlayButton.bActive = false;
 			PlayButton.DrawButton(pointspritebatch, Offset);
 		}
+	}
+
+	private void DrawGoldSpinCost(SpriteBatch pointspritebatch)
+	{
+		string text = TunnelOfTimeDesktopRules.SpinCostInGold + " " + Localization.GetText((int)StringID.GoldCaps);
+		Color color = (CanAffordGoldSpin ? new Color(0.3f, 0.9f, 0.3f) : new Color(0.9f, 0.3f, 0.3f));
+		Vector2 location = Offset + PlayButton.vLocation + new Vector2(0f, 38f * Sengine.ScreenRatioUpwardsMultiplier.Y);
+		TextFunctions.DrawJustifiedText(text, 4f * Sengine.UltraWideSreenDownardsMultiplier * FontHolder.PixelFontScaleMod, location, color, 1f, AssetContainer.PixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 	}
 }

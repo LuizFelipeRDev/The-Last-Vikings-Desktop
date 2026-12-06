@@ -106,4 +106,9 @@ internal class MessagePersonText
 		}
 		return text2;
 	}
+
+	internal static string GetGoldModeIntroText()
+	{
+		return "NO ADVERTS IN THIS TIMELINE! SPEND " + TunnelOfTimeDesktopRules.SpinCostInGold + " GOLD AND I WILL SPIN THE TUNNEL OF TIME. EVERY " + TunnelOfTimeDesktopRules.SpinsPerHacksilverBonus + " SPINS EARNS YOU " + TunnelOfTimeDesktopRules.HacksilverBonus + " HACKSILVER!";
+	}
 }

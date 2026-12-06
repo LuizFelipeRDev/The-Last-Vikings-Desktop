@@ -30,57 +30,57 @@ internal class TunnelOfTimeGacha
 	public void GetGachaForTunnelOfTime(Player player)
 	{
 		gacha = new GachaPair();
-		gacha.rarity_droptype = GetVideoGachaSeed();
-		switch (gacha.rarity_droptype)
-		{
-		case RarityDropType.Normal:
-			gacha.CountOrIndex = 4;
-			break;
-		case RarityDropType.Rare:
-			gacha.CountOrIndex = 6;
-			break;
-		case RarityDropType.VeryRare:
-			gacha.CountOrIndex = 8;
-			break;
-		case RarityDropType.UltraRare:
-			gacha.CountOrIndex = 10;
-			break;
-		}
-		int num = Game1.Rnd.Next(0, 100);
-		if (num < 20)
-		{
-			gacha.SetGachaType(GACHATYPE.Resource);
-			gacha.loottype = LootType.Rope;
-		}
-		else if (num < 40)
-		{
-			gacha.SetGachaType(GACHATYPE.Resource);
-			gacha.loottype = LootType.Nails;
-		}
-		else if (num < 60)
-		{
-			gacha.SetGachaType(GACHATYPE.Resource);
-			gacha.loottype = LootType.Wood;
-		}
-		else if (num < 80)
-		{
-			gacha.SetGachaType(GACHATYPE.Resource);
-			gacha.loottype = LootType.Cloth;
-		}
-		else
+		if (Game1.Rnd.Next(0, 100) < TunnelOfTimeDesktopRules.GoldPrizeChancePercent)
 		{
 			gacha.SetGachaType(GACHATYPE.Gold);
 			gacha.loottype = LootType.Gold;
 			gacha.rarity_droptype = RarityDropType.Normal;
-			gacha.CountOrIndex = 250;
+			gacha.CountOrIndex = TunnelOfTimeDesktopRules.GoldPrizeAmount;
+		}
+		else
+		{
+			gacha.rarity_droptype = GetVideoGachaSeed();
+			switch (gacha.rarity_droptype)
+			{
+			case RarityDropType.Normal:
+				gacha.CountOrIndex = 5;
+				break;
+			case RarityDropType.Rare:
+				gacha.CountOrIndex = 10;
+				break;
+			case RarityDropType.VeryRare:
+				gacha.CountOrIndex = 20;
+				break;
+			default:
+				gacha.CountOrIndex = 5;
+				break;
+			}
+			int num = Game1.Rnd.Next(0, 100);
+			gacha.SetGachaType(GACHATYPE.Resource);
+			if (num < 25)
+			{
+				gacha.loottype = LootType.Rope;
+			}
+			else if (num < 50)
+			{
+				gacha.loottype = LootType.Nails;
+			}
+			else if (num < 75)
+			{
+				gacha.loottype = LootType.Wood;
+			}
+			else
+			{
+				gacha.loottype = LootType.Cloth;
+			}
 		}
 		player.stats.VideoViewer_PremiumStacker++;
-		if (player.stats.VideoViewer_PremiumStacker > 10 && Game1.Rnd.Next(0, 10) == 0)
+		if (player.stats.VideoViewer_PremiumStacker >= TunnelOfTimeDesktopRules.SpinsPerHacksilverBonus)
 		{
 			player.stats.VideoViewer_PremiumStacker = 0;
 			gacha.SetGachaType(GACHATYPE.PremiumCurrency);
 			gacha.rarity_droptype = RarityDropType.VeryRare;
-			gacha.CountOrIndex = 5;
+			gacha.CountOrIndex = TunnelOfTimeDesktopRules.HacksilverBonus;
 		}
 	}
 }
