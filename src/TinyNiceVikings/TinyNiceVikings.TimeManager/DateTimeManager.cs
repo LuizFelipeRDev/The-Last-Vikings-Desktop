@@ -24,14 +24,33 @@ internal class DateTimeManager
 
 	public DateTimeManager()
 	{
-		IsCurrentlyUsingServerTime = false;
 		timenow = DateTime.UtcNow;
 		isQueryingForServerDateTime = false;
 		LastServerTimeRecorded = default(DateTime);
+		IsCurrentlyUsingServerTime = false;
+		if (FlagSettings.UseLocalTime_NotServer)
+		{
+			UseLocalTimeAsServerTime();
+		}
+	}
+
+	private void UseLocalTimeAsServerTime()
+	{
+		IsCurrentlyUsingServerTime = true;
+		TimeOfLastServerGet = DateTime.UtcNow;
+		LastServerTimeRecorded = TimeOfLastServerGet;
+		UTCAtLastServerDateTimeGet = DateTime.UtcNow;
+		DIfferenceBetweenServerDateTimeAndLocalDateTimeAtTimeOfGet = 0L;
 	}
 
 	private void OnDateTimeRetrieved(string _errorStr, DateTime _dateTime)
 	{
+		if (FlagSettings.UseLocalTime_NotServer)
+		{
+			UseLocalTimeAsServerTime();
+			isQueryingForServerDateTime = false;
+			return;
+		}
 		if (!string.IsNullOrEmpty(_errorStr))
 		{
 			IsCurrentlyUsingServerTime = false;
@@ -65,6 +84,10 @@ internal class DateTimeManager
 
 	public void SmartForceGetTimeFromServer()
 	{
+		if (FlagSettings.UseLocalTime_NotServer)
+		{
+			return;
+		}
 		DateTime utcNow = DateTime.UtcNow;
 		int num = Math.Abs((int)(utcNow - UTCAtLastServerDateTimeGet).TotalHours);
 		int num2 = Math.Abs((int)(utcNow - LastServerTimeRecorded).TotalHours);
@@ -78,6 +101,11 @@ internal class DateTimeManager
 
 	public DateTime GetDateTimeNow(out bool WasServerTime, bool ForceUpdate = false)
 	{
+		if (FlagSettings.UseLocalTime_NotServer)
+		{
+			WasServerTime = true;
+			return DateTime.UtcNow;
+		}
 		WasServerTime = false;
 		if (ForceUpdate)
 		{
@@ -145,5 +173,9 @@ internal class DateTimeManager
 		reader.ReadLong("t", ref _out);
 		UTCAtLastServerDateTimeGet = new DateTime(_out);
 		reader.ReadLong("t", ref DIfferenceBetweenServerDateTimeAndLocalDateTimeAtTimeOfGet);
+		if (FlagSettings.UseLocalTime_NotServer)
+		{
+			UseLocalTimeAsServerTime();
+		}
 	}
 }

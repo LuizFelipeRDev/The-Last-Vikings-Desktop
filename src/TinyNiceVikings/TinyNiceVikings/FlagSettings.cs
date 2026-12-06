@@ -8,7 +8,7 @@ internal class FlagSettings
 
 	internal static bool UseSpringCentreSignIn = true;
 
-	internal static bool UseLocalTime_NotServer = false;
+	internal static bool UseLocalTime_NotServer = true;
 
 	internal static bool UseNewLandBattleSimulator = true;
 

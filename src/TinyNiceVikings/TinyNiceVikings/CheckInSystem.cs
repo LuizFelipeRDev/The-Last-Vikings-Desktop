@@ -95,7 +95,7 @@ internal class CheckInSystem
 
 	public void CheckForNewDay(Player player)
 	{
-		if (!Game1.timemanager.IsCurrentlyUsingServerTime || !AllowTreasureTracker(player))
+		if (!FlagSettings.UseLocalTime_NotServer && !Game1.timemanager.IsCurrentlyUsingServerTime)
 		{
 			return;
 		}
@@ -171,151 +171,12 @@ internal class CheckInSystem
 
 	public GachaPair getdaily(int DaysCheckIn)
 	{
+		// Standalone build: every calendar day grants the same amount of
+		// HackSilver, giving the player a steady offline income.
 		GachaPair gachaPair = new GachaPair();
-		DaysCheckIn %= 28;
-		switch (DaysCheckIn)
-		{
-		case 0:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 100;
-			break;
-		case 1:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Rope;
-			gachaPair.CountOrIndex = 5;
-			break;
-		case 2:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Wood;
-			gachaPair.CountOrIndex = 5;
-			break;
-		case 3:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Cloth;
-			gachaPair.CountOrIndex = 5;
-			break;
-		case 4:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Nails;
-			gachaPair.CountOrIndex = 5;
-			break;
-		case 5:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 150;
-			break;
-		case 6:
-			gachaPair.SetGachaType(GACHATYPE.PremiumCurrency);
-			gachaPair.loottype = LootType.None;
-			gachaPair.CountOrIndex = 10;
-			break;
-		case 7:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 200;
-			break;
-		case 8:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Rope;
-			gachaPair.CountOrIndex = 8;
-			break;
-		case 9:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Wood;
-			gachaPair.CountOrIndex = 8;
-			break;
-		case 10:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Cloth;
-			gachaPair.CountOrIndex = 8;
-			break;
-		case 11:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Nails;
-			gachaPair.CountOrIndex = 8;
-			break;
-		case 12:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 350;
-			break;
-		case 13:
-			gachaPair.SetGachaType(GACHATYPE.PremiumCurrency);
-			gachaPair.loottype = LootType.None;
-			gachaPair.CountOrIndex = 15;
-			break;
-		case 14:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 450;
-			break;
-		case 15:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Rope;
-			gachaPair.CountOrIndex = 10;
-			break;
-		case 16:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Wood;
-			gachaPair.CountOrIndex = 10;
-			break;
-		case 17:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Cloth;
-			gachaPair.CountOrIndex = 10;
-			break;
-		case 18:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Nails;
-			gachaPair.CountOrIndex = 10;
-			break;
-		case 19:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 600;
-			break;
-		case 20:
-			gachaPair.SetGachaType(GACHATYPE.PremiumCurrency);
-			gachaPair.loottype = LootType.None;
-			gachaPair.CountOrIndex = 25;
-			break;
-		case 21:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 850;
-			break;
-		case 22:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Rope;
-			gachaPair.CountOrIndex = 15;
-			break;
-		case 23:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Wood;
-			gachaPair.CountOrIndex = 15;
-			break;
-		case 24:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Cloth;
-			gachaPair.CountOrIndex = 15;
-			break;
-		case 25:
-			gachaPair.SetGachaType(GACHATYPE.Resource);
-			gachaPair.loottype = LootType.Nails;
-			gachaPair.CountOrIndex = 15;
-			break;
-		case 26:
-			gachaPair.SetGachaType(GACHATYPE.Gold);
-			gachaPair.loottype = LootType.Gold;
-			gachaPair.CountOrIndex = 1000;
-			break;
-		case 27:
-			gachaPair.SetGachaType(GACHATYPE.PremiumCurrency);
-			gachaPair.loottype = LootType.None;
-			gachaPair.CountOrIndex = 50;
-			break;
-		}
+		gachaPair.SetGachaType(GACHATYPE.PremiumCurrency);
+		gachaPair.loottype = LootType.None;
+		gachaPair.CountOrIndex = 50;
 		return gachaPair;
 	}
 
