@@ -32,6 +32,13 @@ Platform services that have no desktop equivalent are intentionally stubbed:
 The game is expected to be playable offline. Online-only features will fail or
 show their normal "not signed in" states.
 
+## Monetization audit
+
+Every HackSilver cost, real-money pack and rewarded-ad location (with exact
+amounts, prices and reward tables) is catalogued in
+[`PESQUISA-MONETIZACAO.md`](PESQUISA-MONETIZACAO.md). It also lists
+the desktop hooks needed to replace IAP and ads in a standalone build.
+
 ## Requirements
 
 - Windows 10/11 (the code is portable, but only Windows has been tested)

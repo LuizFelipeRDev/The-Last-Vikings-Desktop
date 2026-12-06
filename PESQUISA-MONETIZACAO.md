@@ -1,0 +1,470 @@
+# Auditoria de monetização — The Last Vikings 1.4.0
+
+Escopo: **tudo que consome HackSilver (HS), dinheiro real ou anúncio**, com o local
+na interface, o custo exato e a recompensa. Valores extraídos do código
+decompilado em `src/TinyNiceVikings` (build Android 1.4.0). Nomes de classes e
+campos aparecem entre crases para facilitar a busca no código.
+
+> Resumo: a única moeda premium é **HackSilver**. Ela pode ser comprada com
+> dinheiro real, gasta em 6 lugares e ganha de forma limitada no jogo. Existem
+> também **2 pacotes de dinheiro real** (FTB) e **3 anúncios recompensados**.
+> No port atual, IAP e anúncios são no-op, então os preços aparecem como `"..."`.
+
+---
+
+## 1. Moedas e o que é “cash”
+
+| Moeda/recurso | Papel | Como se obtém |
+| --- | --- | --- |
+| **HackSilver (HS)** | moeda premium | compra real, check-in, baú da Maria, evento idle, anúncio (raro) |
+| **Ouro** | moeda macia | batalhas, check-in, gacha, comércio |
+| **Madeira / Corda / Pano / Pregos** | recursos de construção | batalhas, gacha, check-in, anúncio |
+| **Almas de herói** | evolução de herói | gacha, FTB, duplicatas |
+| **Stamina** | portão de batalha | regeneração por tempo, 20 HS, anúncio |
+| **Dinheiro real** | compra de HS e pacotes FTB | loja (Android) |
+
+**No port Desktop:** `IAPCanBuy()` retorna `false`, `AttemptPurchase` cancela, e
+`AdvertManager.ThereAreVideoAdsToShow()` retorna `false`. Ou seja, nenhuma compra
+ou anúncio funciona hoje; os botões de HS mostram `"..."`.
+
+---
+
+## 2. Dinheiro real (IAP)
+
+### 2.1 Pacotes de HackSilver
+
+Aparecem na **loja de HackSilver**, aberta por qualquer diálogo de “faltam HS”
+(e pelo botão de compra da moeda). O SKU vem de `IAPIdentifiers.IAPSKUList` e o
+crédito é feito em `Player.Bx` (`Player.cs`, switch de `VikingPType`).
+
+| Pacote | SKU | Preço de tabela | HS normal | HS variante CNY | Bônus CNY |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Pile of HackSilver | `...google.t05_hard` | US$ 4,99 | **495** | **695** | +40% |
+| Sack of Hack | `...google.t10_hard` | US$ 9,99 | **1040** | **1495** | +45% |
+| Stash of Hacksilver | `...google.t20_hard` | US$ 19,99 | **2215** | **3315** | +50% |
+| Chest of HackSilver | `...google.t50_hard` | US$ 49,99 | **5925** | **9185** | +55% |
+| GoldChest of HackSilver | `...google.t60_hard` | US$ 99,99 | **12750** | **20400** | +60% |
+
+Observações:
+
+- `PurchaseData.HACKSIVER_PURCHASE_OPTIONS` tem os preços `$4.99`…`$99.99`, mas a
+  UI usa `Game1.iaprealcostholder.Costs[]`. Sem loja, ficam `"..."`.
+- A variante CNY só é usada se `GameFlags.IsCNY || GameFlags.IsCNYTwo`; no
+  desktop normalmente é `false`, então valem os valores “normal”.
+- No **Stash CNY**, além dos 3315 HS: se o herói 54 nunca foi encontrado, ele é
+  desbloqueado; caso contrário, são dadas **1500 almas de herói** (`1503 - 3`).
+- O crédito é aplicado no `Player.Bx`; `IAPManager.OnPurchaseResult` só liga
+  `Player.Bx = true`. O tipo comprado vem de `IAPManager.Ix` (negativo), definido
+  em `StartPurchase`.
+
+### 2.2 Pacotes “First Time Buyer” (FTB)
+
+Vendidos pelo **mercador viajante** (não são HS; são pacotes de conteúdo).
+
+| Pacote interno | SKU | Conteúdo |
+| --- | --- | --- |
+| `FirstTimeBuyerPack_t05` | `...google.ftb.t10_hard` | 25 madeira, 25 pregos, 25 corda, 25 pano, 250 ouro, **650 HS** |
+| `SecondTimeBuyerPack_t09` | `...google.ftb.t09_hard` | 5000 ouro, 400 almas, 1 pet, **1200 HS**; equipa o lobo (Wolf) se não houver pet |
+
+- Valores vêm de `tmcd.GetValues(0)` / `GetValues(1)`: `700-(50+0)=650` e
+  `1400-(100+100)=1200` HS.
+- O preço em dinheiro é o que a loja devolver; sem loja, `"..."`.
+- O mercador só aparece de **quinta a domingo** (`Mbox`: `DayOfWeek` 4, 5, 6, 0)
+  e `MboxIsAvailable` exige **hora do servidor**. Offline, o mercador não abre.
+- O mesmo mercador vende uma **caixa de herói por 1150 HS** (ver §3.3).
+
+---
+
+## 3. Onde o HackSilver é gasto
+
+### 3.1 Black Hand / Barry, o navio fantasma / contratação de mercenários
+
+Local: gacha do **Black Hand** na vila (contratar mercenários) e o **navio
+fantasma** no mapa. Código: `BlackHandGacha.SetUpANewGacha`,
+`EconomyData.GetCostForBlackHand`, `VomitBallManager`.
+
+São **3 bolas por rodada** (recurso, ouro, herói/arma). Cada bola é comprada
+individualmente; comprar as três custa **480 HS**.
+
+| Bola | Tipo | Custo HS | Conteúdo |
+| --- | --- | ---: | --- |
+| Recurso | `GACHATYPE.Resource` | **100** | 80 unidades de 1 recurso aleatório (madeira, pregos, corda ou pano) |
+| Ouro | `GACHATYPE.Gold` | **30** | 4000, 4500 ou 5000 de ouro (1/3 cada) |
+| Herói ou arma | `GACHATYPE.WeaponOrHero` | **350** | herói ou arma do pool raro |
+| **Total (3 bolas)** | | **480** | |
+
+Detalhes:
+
+- `GetCostForBlackHand`: `WeaponOrHero = 175*2 = 350`, `Hero = 350`,
+  `Weapon = 350`, `Gold = 15*2 = 30`, `Resource = 25*4 = 100`.
+- A bola de ouro **nunca** cai no tier de 3000: `GetGoldSeed` sorteia 0–8 e só
+  retorna Rare/VeryRare/UltraRare (4000/4500/5000). O valor 3000 existe no
+  código, mas é inalcançável nesse caminho.
+- A bola de recurso força `UltraRare` e sempre dá 80.
+- A primeira bola de herói/arma (`GachaC_GachaWeaponHero_Opened == 0` e índice 0)
+  garante o **herói de índice 1, raro**.
+- Heróis/armas vêm de `HeroGachaList`/`WeaponGachaListt` no pool `Rare`.
+- O modo antigo de mercenários é ignorado: `FlagSettings.UseNewGacha = true`
+  faz o jogo ir direto para o Black Hand. `MercenariesLayout` nunca define
+  `LayoutSharedData.hacksilverToSpend`.
+
+### 3.2 Estamina
+
+Local: painel de estamina no **resumo do mapa** (`SummaryHolder` →
+`IAPType.ReclaimStaminaForHackSilver`). Código: `HackSilverForStaminaLayout`,
+`Stam.AddStaminaFromAd`.
+
+| Ação | Custo | Resultado |
+| --- | ---: | --- |
+| Recarregar estamina | **20 HS** | enche até `max(cap, 20)` |
+| Anúncio de estamina | grátis | `ceil(cap/4)`, mínimo 10 (ver §4.2) |
+
+- O refill de 20 HS só é oferecido em **batalha terrestre**; na batalha marítima
+  o botão é só de anúncio (`IsForHackSilverStamins` só é ligado em
+  `LandSideManager`).
+- Se você não tem 20 HS, o botão vira `"+"` e abre a loja de HS.
+
+### 3.3 Mercador viajante
+
+Local: **mercador viajante** (quinta a domingo, com hora do servidor). Código:
+`Mbox`, `SpendSomeHackSilverButton`.
+
+| Item | Custo HS | Resultado |
+| --- | ---: | --- |
+| Caixa de herói da semana | **1150** | 1 herói da lista da semana, nível 2 ou 3 |
+| Pacotes FTB | dinheiro real | ver §2.2 |
+
+- `Mbox.Cost = 1150`; o botão chama `inventory.Spc(1150, PcLoc.MerchantHeroBox)`.
+- A lista de heróis muda por semana (`mbps`, 6 opções por semana).
+
+### 3.4 Reparo de equipamento
+
+Local: tela de informação da arma/equipamento. Código:
+`WeaponData.GetWeaponRepairCost`, `EquipmentLayout`.
+
+| Estado | Custo | Observação |
+| --- | ---: | --- |
+| Arma **quebrada** | **2 HS** | reparo quebrado usa HS (`isBroken`) |
+| Arma **danificada** | **100 de ouro** | reparo normal usa ouro |
+| Vender arma | recebe **50 de ouro** | não é custo |
+
+- `GetWeaponRepairCost` devolve sempre `goldCost = 100` e
+  `hacksilverCost = 2`; a UI escolhe um dos dois conforme `isBroken`.
+
+### 3.5 Alquimista (completar recursos com HS)
+
+Local: **estaleiro** (comprar barco ou assento) e **torre de cerco**
+(4 melhorias). Código: `AlCs.GetCostInHackSilver`,
+`AlchemistTopUpButton`.
+
+O alquimista só cobra pelo **que falta** para pagar o item:
+
+```
+HS = ceil(ouro_faltante * 0.1)
+   + ceil((madeira + corda + pano + pregos faltantes) * 4)
+   no máximo 1000 HS
+```
+
+| Local | O que completa | Faixa típica de HS |
+| --- | --- | --- |
+| Estaleiro — assento | custo do assento | 25 HS (assento básico vazio) até 1000 HS |
+| Estaleiro — barco | custo do próximo barco | 51 HS (2º barco vazio) até 1000 HS |
+| Torre — mais heróis | ouro + 4 recursos | 170 HS no nível baixo, até 1000 HS |
+| Torre — mais recrutas | ouro + 4 recursos | 82 HS no nível baixo, até 1000 HS |
+| Torre — velocidade da barra | ouro + 4 recursos | ~37 HS no nível baixo, até 1000 HS |
+| Torre — treinar tropas | ouro + 4 recursos | ~37 HS no nível baixo, até 1000 HS |
+
+Exemplos com **zero** de tudo:
+
+- assento básico: ouro 50 → 5 HS; recursos 2+1+1+1 = 5 → 20 HS; **25 HS**.
+- 2º barco: ouro 150 → 15 HS; recursos 3+2+2+2 = 9 → 36 HS; **51 HS**.
+- 3º barco: ouro 4000 → 400 HS; recursos 20+10+14+35 = 79 → 316 HS; **716 HS**.
+- 4º barco: ouro 10000 → 1000 HS; recursos 117 → 468 HS; total 1468 → **1000 HS** (teto).
+- 12º assento: ouro 4300 → 430 HS; recursos 45+36+28+30 = 139 → 556 HS; **986 HS**.
+
+> Como o teto é 1000, qualquer barco/assento de alto nível comprado “do zero”
+> custa no máximo 1000 HS.
+
+### 3.6 Câmbio HS → ouro (atualmente bloqueado)
+
+Local: tela de ouro/equipamento. Código: `PurchaseData.GetPurchaseOptions(GOLD_PURCHASE)`,
+`GoldExchangeLayout`.
+
+| Custo HS | Ouro recebido |
+| ---: | ---: |
+| 1 | 3500 |
+| 10 | 20000 |
+| 50 | 100000 |
+
+- **Importante:** `FlagSettings.BlockConvertingCurrenyToGold = true` desativa
+  todos os botões desse câmbio no build atual. Os valores acima só valem se a
+  flag for mudada para `false`.
+- O botão “comprar HS” ao lado do câmbio abre a loja de HS (§2.1).
+
+---
+
+## 4. Anúncios recompensados
+
+O desktop atual retorna `false` em `ThereAreVideoAdsToShow()` e `None` em
+`GetAdvertResult()`. No Android eram três locais:
+
+### 4.1 Loot Cave / Túnel do Tempo (gacha por anúncio)
+
+Local: **Options → Túnel do Tempo** (`ADVERTLOCATION.LootCave`). Código:
+`TunnelOfTimeManager`, `TunnelOfTimeGacha`.
+
+| Resultado | Chance | Recompensa |
+| --- | ---: | --- |
+| Recurso normal | 70% | 4 de um recurso |
+| Recurso raro | 20% | 6 de um recurso |
+| Recurso muito raro | 10% | 8 de um recurso |
+| Recurso sorteado | 80% | corda/pregos/madeira/pano (20% cada) |
+| Ouro | 20% | 250 de ouro |
+| Bônus escondido | após >10 vídeos, 10% | **5 HS** e zera o contador |
+
+- O contador é `stats.VideoViewer_PremiumStacker`, incrementado a cada gacha;
+  quando passa de 10 e o sorteio `Next(0,10)==0`, dá 5 HS.
+- É o mesmo gacha usado pelo **Loot Cave**.
+
+### 4.2 Estamina por anúncio
+
+Local: **resumo do mapa**, ao tentar iniciar batalha sem estamina
+(`ADVERTLOCATION.Stamina`). Código: `Stam.AddStaminaFromAd`,
+`SummaryScreenManager`, `TunnelOfTimeManager`.
+
+| Custo | Recompensa |
+| --- | --- |
+| 1 anúncio | `ceil(cap/4)` de estamina; se isso passar do que falta, corta para o que falta; depois, se ficar abaixo de 10, sobe para **10** |
+
+- Ou seja: normalmente dá 1/4 da barra, com piso de 10; com a barra quase cheia,
+  ainda pode dar 10 e **passar do cap** em até 8.
+- Na batalha terrestre o jogador escolhe entre anúncio e 20 HS; na marítima só
+  anúncio.
+
+### 4.3 Valhalla (reviver herói)
+
+Local: tela de **game over** da campanha solo (`ADVERTLOCATION.Vallhalla`).
+Código: `VallhallaGameOverManager`, `VallhllaCharacterManager.VideoIsComplete`.
+
+| Custo | Recompensa |
+| --- | --- |
+| 1 anúncio | `heroguy.Revive()` — o herói morto volta |
+
+- O anúncio **não** devolve o troféu perdido; `RelicTaken` continua sendo
+  aplicado ao sair.
+- No port, `FlagSettings.DiableLosingHerosToOdin = true` já impede a perda
+  permanente do herói; nesse estado o anúncio é mais uma animação de revive do
+  que uma proteção real. Se a flag virar `false`, ele passa a evitar a perda.
+
+### 4.4 Fallback de anúncio interno
+
+`InternalLinksController` só entra se **não** houver vídeo, a sessão Spring
+estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
+“anúncio interno”. Offline isso não acontece. Se o desktop passar a informar
+`ThereAreVideoAdsToShow() == true`, esse fallback deixa de ser usado.
+
+---
+
+## 5. Fontes gratuitas de HackSilver
+
+| Fonte | Local | Quantidade | Condição |
+| --- | --- | ---: | --- |
+| Início de jogo | `SplashManager` | **375 HS** | só na criação do save |
+| Tutorial do Barry | `TownMenuTutorialChecker` | completa até **350 HS** | se estiver abaixo |
+| Tutorial do estaleiro | `CostLayout` | completa até **12 HS** | se estiver abaixo e sem compra do alquimista |
+| Check-in diário | calendário de 28 dias | 10 / 15 / 25 / 50 HS | dias 7, 14, 21 e 28 |
+| Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
+| Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
+| Gacha por anúncio | Túnel do Tempo | 5 HS | após >10 vídeos, 10% (§4.1) |
+
+Detalhes:
+
+- Check-in (`getdaily`): dia 7 = 10 HS, 14 = 15, 21 = 25, 28 = 50. Os outros
+  dias dão ouro ou recursos.
+- O baú da Maria exige `Game1.timemanager.IsCurrentlyUsingServerTime`; offline o
+  `CheckForNewDay` não roda, então na prática ele não aparece sem servidor.
+- No evento idle, a conta `NumberOfRewardsCollectedEvar % 10 == 0` sempre cai em
+  `num2 = 1`, então o prêmio é **1 HS** (o código permite 1–10, mas o caminho
+  usado dá 1).
+- **PvP não dá HS.** Recompensas de PvP são só recursos/ouro.
+- **Achievements não dão HS** (só ouro/recursos).
+- **World boss** não foi encontrado dando HS.
+
+> **Atenção (offline):** `CheckInSystem.CheckForNewDay` retorna cedo quando
+> `!Game1.timemanager.IsCurrentlyUsingServerTime`. Como o port não tem servidor,
+> o reset diário tende a não acontecer: `HasClaimedDailyToday` fica travado, o
+> baú da Maria não renova e o mercador (que também exige `WasServerTime`) não
+> abre. Para o standalone, o ideal é marcar o tempo local como “hora do servidor”
+> no `DateTimeManager` (ou relaxar esse early return) e ligar
+> `FlagSettings.UseLocalTime_NotServer = true`.
+
+---
+
+## 6. Assinatura (vestigial)
+
+`CheckInSystem.SubscriptionActive` começa `false`, `DoSub()` é vazio e não há
+caminho de compra. Efeitos que existiriam se fosse `true`:
+
+- party de pets vai de 3 para 5 (`PetInventory`);
+- pets de evento/premium deixam de ser removidos (`PetData.TrimThisList`):
+  Wolf, Ev_FlyingFox, Ev_Gullinkambi, Ev_Jellyfish, Ev_HuginMinion, EV_Chicken,
+  EV_HeartBeater, EV_Dog;
+- textos de tokens de pet no Potion Tavern mudam.
+
+Como não há como ativar, isso não é um custo de cash no port.
+
+---
+
+## 7. Custos em ouro/recursos que o alquimista converte em HS
+
+Estes não são “cash” por si só, mas **podem ser pagos com HS** via §3.5.
+
+### 7.1 Barcos (ouro / madeira / corda / pano / pregos)
+
+| Barco | Ouro | Madeira | Corda | Pano | Pregos |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1º (inicial) | 0 | 0 | 0 | 0 | 0 |
+| 2º | 150 | 3 | 2 | 2 | 2 |
+| 3º | 4000 | 20 | 10 | 14 | 35 |
+| 4º | 10000 | 30 | 15 | 22 | 50 |
+| 5º | 18000 | 40 | 20 | 30 | 65 |
+| 6º | 32000 | 50 | 25 | 40 | 80 |
+| 7º | 50000 | 60 | 35 | 52 | 95 |
+| 8º | 70000 | 70 | 45 | 65 | 110 |
+| 9º | 95000 | 90 | 60 | 70 | 125 |
+| 10º | 120000 | 110 | 75 | 85 | 140 |
+| 11º | 145000 | 130 | 90 | 100 | 160 |
+| 12º | 175000 | 150 | 110 | 120 | 180 |
+| 13º Hydra | 210000 | 180 | 130 | 150 | 210 |
+| 14º Griffin | 250000 | 210 | 150 | 180 | 240 |
+| BlackHand | 100 | 100 | 50 | 60 | 35 |
+
+### 7.2 Assentos (ouro / madeira / corda / pano / pregos)
+
+| Assento | Ouro | Madeira | Corda | Pano | Pregos |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Básico | 50 | 2 | 1 | 1 | 1 |
+| 2º | 200 | 2 | 2 | 2 | 2 |
+| 3º | 450 | 6 | 5 | 5 | 5 |
+| 4º | 800 | 10 | 9 | 7 | 7 |
+| 5º | 1200 | 15 | 12 | 9 | 9 |
+| 6º | 1500 | 20 | 15 | 12 | 12 |
+| 7º | 1850 | 25 | 20 | 15 | 16 |
+| 8º | 2500 | 30 | 24 | 18 | 20 |
+| 9º | 3000 | 34 | 27 | 21 | 23 |
+| 10º | 3400 | 37 | 30 | 24 | 26 |
+| 11º | 3800 | 41 | 33 | 26 | 28 |
+| 12º | 4300 | 45 | 36 | 28 | 30 |
+| 13º Hydra | 4900 | 48 | 38 | 29 | 33 |
+| 14º Griffin | 5500 | 50 | 40 | 30 | 35 |
+
+### 7.3 Torre de cerco (`SiegeTowerCosts`)
+
+| Melhoria | Máx. | Custo (ouro + 4 recursos iguais) |
+| --- | ---: | --- |
+| Mais heróis | 20 | 100→10000 ouro; recursos 10→250 |
+| Mais recrutas | 30 | 20→500 ouro; recursos 5→100 |
+| Velocidade da barra | 99 | começa em 5 ouro + 2 de cada; cresce por faixas |
+| Treinar tropas | 49 | começa em 5 ouro + 2 de cada; cresce por faixas |
+
+- “Mais heróis”: 100/10, 1000/30, 2000/50, 2500/75, depois 2800/80, 3000/100,
+  4000/120, 6000/150, 10000/250.
+- “Mais recrutas”: 20/5, 50/10, 75/20, 100/30, 150/50, 200/75, 500/100.
+- As duas últimas usam `(nível+1)*2` de recurso e `*2.5` de ouro até o nível 10;
+  depois `ceil(nível*0.1)*10` (barra) ou `*20` (tropas).
+
+---
+
+## 8. O que um build standalone precisa substituir
+
+Três caminhos possíveis (o modelo ainda não foi escolhido):
+
+### Modelo A — Loja grátis + anúncios simulados (recomendado)
+
+Mantém o ritmo e todos os textos originais; só remove o dinheiro e o servidor.
+
+- `IAPHandlerAndroid.IAPCanBuy()` → `true`.
+- `AttemptPurchase(...)` → chamar
+  `OnFinishPurchaseFlow(ServerPurchaseResult.SUCCED, iapIdentifier, "desktop", "")`.
+  Isso dispara `Player.Bx` e concede HS/FTB exatamente como no Android.
+- `GetAllProductsFromStore(...)` → devolver `IAPObject` com preço `"FREE"` (opcional).
+- `AdvertManager.ThereAreVideoAdsToShow()` → `true`.
+- `AdvertManager.PlayVideoAd()` → iniciar um timer curto (2–3 s).
+- `AdvertManager.GetAdvertResult()` → `None` enquanto o timer roda;
+  `CompletedSuccessfully` no fim. `HasUserEarnedReward()` → `true`.
+- Restaurar o relógio diário offline: em `DateTimeManager`, tratar o tempo local
+  como “server time” (ou remover o early return de `CheckForNewDay`) e ligar
+  `FlagSettings.UseLocalTime_NotServer = true`. Sem isso, check-in, baú da Maria
+  e mercador não renovam.
+- Opcional: tecla de debug para +HS/+recursos, para testes.
+
+### Modelo B — Loja grátis + anúncio instantâneo
+
+Igual ao A, mas `GetAdvertResult()` devolve `CompletedSuccessfully` na hora e o
+`PlayVideoAd()` não espera. Mais rápido, porém o fade preto fica quase invisível.
+
+### Modelo C — Só gameplay (sem loja)
+
+Remove os custos de HS: gacha grátis, estamina grátis, mercador grátis, reparo
+grátis. Mais invasivo e mexe em vários pontos; não preserva o balanceamento
+original.
+
+### Modelo D — Sandbox
+
+Mantém tudo como está e adiciona teclas de cheat para dar HS/recursos. Menos
+trabalho, mas o jogador precisa conhecer as teclas.
+
+**Hooks exatos para A/B:**
+
+- `src/Platform.Desktop/IAPAndroid/IAPHandlerAndroid.cs` — `IAPCanBuy`,
+  `AttemptPurchase`, `GetAllProductsFromStore`.
+- `src/Platform.Desktop/InAppPurchasing/IAPHandlerBase.cs` —
+  `OnFinishPurchaseFlow`.
+- `src/Platform.Desktop/SpringAdvert/AdvertManager.cs` —
+  `ThereAreVideoAdsToShow`, `PlayVideoAd`, `GetAdvertResult`,
+  `HasUserEarnedReward`.
+
+---
+
+## 9. Flags que mudam o comportamento
+
+| Flag | Valor atual | Efeito |
+| --- | --- | --- |
+| `BlockConvertingCurrenyToGold` | `true` | esconde o câmbio HS→ouro |
+| `UseNewGacha` | `true` | mercenários vão direto ao Black Hand |
+| `UseStamina` | `true` | stamina bloqueia batalhas |
+| `DiableLosingHerosToOdin` | `true` | herói não é perdido no game over |
+| `GivePlayerStuffAtStartOfGame` | `false` | não dá herói/recurso extra |
+| `SimulatePremiumGacha` | `false` | não simula gacha premium |
+| `CanBuyAnything` | `false` | (sem uso no código atual) |
+| `BlockEventParties` | `true` | bloqueia festas de evento |
+| `UnlockEventsAtGameStart` | `false` | eventos sazonais não liberados |
+
+---
+
+## 10. Mapa de arquivos
+
+| Assunto | Arquivo |
+| --- | --- |
+| Pacotes de HS, preço, câmbio | `TinyNiceVikings.PremiumCurrency.Purchase/PurchaseData.cs` |
+| Variante CNY | `.../PurchaseObject.cs` |
+| Crédito das compras | `TinyNiceVikings/Player.cs` (`Bx`) |
+| Gate de billing | `TinyNiceVikings.Iap/IAPManager.cs` |
+| SKUs | `Spring.IAPHandling/IAPIdentifiers.cs`, `IAPHandling.cs` |
+| Custos do Black Hand | `TinyNiceVikings.Economy/EconomyData.cs` |
+| 3 bolas / conteúdo | `.../BlackHandGachaGenerator/BlackHandGacha.cs` |
+| Compra por bola | `.../NewBlackHand.VomitBalls/VomitBallManager.cs` |
+| Estamina HS | `TinyNiceVikings.PremiumCurrency.Layout/HackSilverForStaminaLayout.cs` |
+| Estamina por anúncio | `TinyNiceVikings/Stam.cs` |
+| Mercador / caixa 1150 | `.../TravellingMerchent.TravelCalculator/Mbox.cs` |
+| Reparo | `TinyNiceVikings.Weapons/WeaponData.cs` |
+| Alquimista | `TinyNiceVikings.TownMenu.Alchemist/AlCs.cs`, `GenericUI.AlchemistTopUp/AlchemistTopUpButton.cs` |
+| Barcos/assentos | `TinyNiceVikings.Economy/BoatCosts.cs` |
+| Torre de cerco | `TinyNiceVikings.Economy/SiegeTowerCosts.cs` |
+| Check-in / assinatura | `TinyNiceVikings/CheckInSystem.cs` |
+| Baú da Maria | `.../TreasureTrackerGirl.gs/gst.cs` |
+| Evento idle | `TinyNiceVikings/IdleGameState.cs` |
+| Anúncio (Túnel) | `TinyNiceVikings.Adverrtising/TunnelOfTimeManager.cs`, `.../TunnelOfTimeCalculator/TunnelOfTimeGacha.cs` |
+| Anúncio (Valhalla) | `TinyNiceVikings.Vallhalla/VallhallaGameOverManager.cs` |
+| Stub desktop IAP | `Platform.Desktop/IAPAndroid/IAPHandlerAndroid.cs` |
+| Stub desktop ads | `Platform.Desktop/SpringAdvert/AdvertManager.cs` |
