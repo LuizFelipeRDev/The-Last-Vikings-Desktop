@@ -1,10 +1,12 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.Annalytics.gpgs;
 using TinyNiceVikings.Iap;
 using TinyNiceVikings.LevelUpView;
 using TinyNiceVikings.LootUsage;
 using TinyNiceVikings.PremiumCurrency.Layout;
+using TinyNiceVikings.PremiumCurrency.Purchase;
 using TinyNiceVikings.TownMenu.MessageDisplay;
 
 namespace TinyNiceVikings.PremiumCurrency;
@@ -89,14 +91,10 @@ internal class PremiumCurrencyManager
 					ResetButtonResult();
 				}
 			}
-			else if (buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Pile_Of_HackSilver || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Sack_Of_Hack || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Stash_Of_Hacksilver || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Chest_Of_HackSilver || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_GoldChest_ofHackSilver || buttonResult == BUTTON_RESULT.SPEND_PREMIUM_MONEY)
+			else if (buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Pile_Of_HackSilver || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Sack_Of_Hack || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Stash_Of_Hacksilver || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_Chest_Of_HackSilver || buttonResult == BUTTON_RESULT.SPEND_REAL_MONEY_GoldChest_ofHackSilver)
 			{
-				Logger.Print("REAL MONEY: " + LayoutSharedData.realmoneyToBeSpent);
+				Logger.Print("GOLD COST: " + LayoutSharedData.realmoneyToBeSpent);
 				Logger.Print("GET HACKSILVER: " + LayoutSharedData.hacksilverToBePurchased);
-				if (Game1.iapmanager == null)
-				{
-					Game1.iapmanager = new IAPManager();
-				}
 				VikingsPType purchasetype = VikingsPType.None;
 				switch (buttonResult)
 				{
@@ -116,10 +114,16 @@ internal class PremiumCurrencyManager
 					purchasetype = VikingsPType.GoldChest_ofHackSilver;
 					break;
 				}
-				if (!Game1.iapmanager.StartPurchase(purchasetype))
+				int goldCost = PurchaseData.GetGoldCost(purchasetype);
+				if (goldCost != int.MaxValue && player.inventory.SpendGold(goldCost, player.pvp_ticketsystem, LocationOfSpend.None))
 				{
-					ActivatePremiumSpendNow = false;
-					PremiumOverlayactive = false;
+					Game1.purchaseoverlay.StartPurchase();
+					Game1.purchaseoverlay.EndPPurchase(WasSuccess: true);
+					IAPManager.Ix = -(int)purchasetype;
+					Player.Bx = true;
+				}
+				else
+				{
 					player.player.touchinput.CancelNextTapRelease = true;
 					AddDefaultMessages.AddPurchaseErrorMessage(player);
 				}

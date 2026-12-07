@@ -24,8 +24,9 @@ campos aparecem entre crases para facilitar a busca no código.
 | **Dinheiro real** | compra de HS e pacotes FTB | loja (Android) |
 
 **No port Desktop:** `IAPCanBuy()` retorna `false`, `AttemptPurchase` cancela, e
-`AdvertManager.ThereAreVideoAdsToShow()` retorna `false`. Ou seja, nenhuma compra
-ou anúncio funciona hoje; os botões de HS mostram `"..."`.
+`AdvertManager.ThereAreVideoAdsToShow()` retorna `false`. As compras de HS já
+foram convertidas para **ouro** (ver §2.1); os packs FTB e os anúncios continuam
+desativados.
 
 ---
 
@@ -37,25 +38,30 @@ Aparecem na **loja de HackSilver**, aberta por qualquer diálogo de “faltam HS
 (e pelo botão de compra da moeda). O SKU vem de `IAPIdentifiers.IAPSKUList` e o
 crédito é feito em `Player.Bx` (`Player.cs`, switch de `VikingPType`).
 
-| Pacote | SKU | Preço de tabela | HS normal | HS variante CNY | Bônus CNY |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Pile of HackSilver | `...google.t05_hard` | US$ 4,99 | **495** | **695** | +40% |
-| Sack of Hack | `...google.t10_hard` | US$ 9,99 | **1040** | **1495** | +45% |
-| Stash of Hacksilver | `...google.t20_hard` | US$ 19,99 | **2215** | **3315** | +50% |
-| Chest of HackSilver | `...google.t50_hard` | US$ 49,99 | **5925** | **9185** | +55% |
-| GoldChest of HackSilver | `...google.t60_hard` | US$ 99,99 | **12750** | **20400** | +60% |
+| Pacote | SKU | Preço de tabela | Preço desktop (ouro) | HS normal | HS variante CNY | Bônus CNY |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Pile of HackSilver | `...google.t05_hard` | US$ 4,99 | **12.500** | **495** | **695** | +40% |
+| Sack of Hack | `...google.t10_hard` | US$ 9,99 | **25.000** | **1040** | **1495** | +45% |
+| Stash of Hacksilver | `...google.t20_hard` | US$ 19,99 | **50.000** | **2215** | **3315** | +50% |
+| Chest of HackSilver | `...google.t50_hard` | US$ 49,99 | **125.000** | **5925** | **9185** | +55% |
+| GoldChest of HackSilver | `...google.t60_hard` | US$ 99,99 | **250.000** | **12750** | **20400** | +60% |
 
 Observações:
 
-- `PurchaseData.HACKSIVER_PURCHASE_OPTIONS` tem os preços `$4.99`…`$99.99`, mas a
-  UI usa `Game1.iaprealcostholder.Costs[]`. Sem loja, ficam `"..."`.
+- No desktop, `PurchaseData.HACKSIVER_PURCHASE_OPTIONS` guarda `goldCost`; a UI
+  mostra o custo em ouro + ícone. A compra usa `PlayerInventory.SpendGold` e o
+  crédito reaproveita o switch do `Player.Bx` (via `IAPManager.Ix`).
+- Os packs são **repetíveis**: cada clique desconta o ouro e credita o HS. O
+  botão fica cinza (`bActive = false`) quando o ouro é insuficiente.
 - A variante CNY só é usada se `GameFlags.IsCNY || GameFlags.IsCNYTwo`; no
-  desktop normalmente é `false`, então valem os valores “normal”.
+  desktop normalmente é `false`, então valem os valores “normal”. Se ativada,
+  usa o mesmo preço em ouro do pack normal (o bônus de HS vira lucro).
 - No **Stash CNY**, além dos 3315 HS: se o herói 54 nunca foi encontrado, ele é
   desbloqueado; caso contrário, são dadas **1500 almas de herói** (`1503 - 3`).
-- O crédito é aplicado no `Player.Bx`; `IAPManager.OnPurchaseResult` só liga
-  `Player.Bx = true`. O tipo comprado vem de `IAPManager.Ix` (negativo), definido
-  em `StartPurchase`.
+- **Atenção:** o gold ball do Black Hand (30 HS → 4.000–5.000 ouro) vira lucro
+  com packs a ~20–25 ouro/HS. Como os packs são repetíveis, isso permite ouro
+  infinito. Pendente de decisão: aceitar como sandbox ou rebalancear o gold ball
+  numa próxima passada.
 
 ### 2.2 Pacotes “First Time Buyer” (FTB)
 

@@ -8,13 +8,16 @@ internal class PurchaseObject
 
 	private int hacksilverAmt;
 
+	public int goldCost;
+
 	public string cost;
 
-	public PurchaseObject(IconData.SPRITE _icon, int _hacksilverAmt, string _cost)
+	public PurchaseObject(IconData.SPRITE _icon, int _hacksilverAmt, int _goldCost)
 	{
 		icon = _icon;
 		hacksilverAmt = _hacksilverAmt;
-		cost = _cost;
+		goldCost = _goldCost;
+		cost = _goldCost.ToString("N0");
 	}
 
 	public int GetHacksilverAmt(out int NonSaleAmmount, out int BonusPercentForSale)

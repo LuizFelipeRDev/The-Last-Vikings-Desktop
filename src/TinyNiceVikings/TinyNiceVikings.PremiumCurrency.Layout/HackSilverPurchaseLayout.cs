@@ -61,8 +61,13 @@ internal class HackSilverPurchaseLayout : BaseLayout
 
 	public override BUTTON_RESULT UpdateButtons(float DeltaTime, Player player)
 	{
-		coinsLabel.label = player.inventory.GetItemCount(LootType.Gold).ToString() ?? "";
+		int gold = player.inventory.GetItemCount(LootType.Gold);
+		coinsLabel.label = gold.ToString() ?? "";
 		hacksilverLabel.label = player.inventory.Gipc().ToString();
+		for (int j = 0; j < purchaseButtons.Count; j++)
+		{
+			purchaseButtons[j].bActive = gold >= PurchaseData.HACKSIVER_PURCHASE_OPTIONS[j].goldCost;
+		}
 		TouchInput touchinput = player.player.touchinput;
 		if (lerpComplete)
 		{
