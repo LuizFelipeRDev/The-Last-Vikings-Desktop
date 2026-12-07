@@ -58,10 +58,9 @@ Observações:
   usa o mesmo preço em ouro do pack normal (o bônus de HS vira lucro).
 - No **Stash CNY**, além dos 3315 HS: se o herói 54 nunca foi encontrado, ele é
   desbloqueado; caso contrário, são dadas **1500 almas de herói** (`1503 - 3`).
-- **Atenção:** o gold ball do Black Hand (30 HS → 4.000–5.000 ouro) vira lucro
-  com packs a ~20–25 ouro/HS. Como os packs são repetíveis, isso permite ouro
-  infinito. Pendente de decisão: aceitar como sandbox ou rebalancear o gold ball
-  numa próxima passada.
+- **Gold ball rebalanceado:** o Black Hand pagava 4.000–5.000 ouro por 30 HS;
+  com packs a ~20–25 ouro/HS isso virava ouro infinito. Agora paga
+  **450/500/550** (esperado 500), abaixo de 30 × 19,6 = 588. Ver §11.
 
 ### 2.2 Pacotes “First Time Buyer” (FTB)
 
@@ -95,7 +94,7 @@ individualmente; comprar as três custa **480 HS**.
 | Bola | Tipo | Custo HS | Conteúdo |
 | --- | --- | ---: | --- |
 | Recurso | `GACHATYPE.Resource` | **100** | 80 unidades de 1 recurso aleatório (madeira, pregos, corda ou pano) |
-| Ouro | `GACHATYPE.Gold` | **30** | 4000, 4500 ou 5000 de ouro (1/3 cada) |
+| Ouro | `GACHATYPE.Gold` | **30** | 450, 500 ou 550 de ouro (1/3 cada) |
 | Herói ou arma | `GACHATYPE.WeaponOrHero` | **350** | herói ou arma do pool raro |
 | **Total (3 bolas)** | | **480** | |
 
@@ -103,9 +102,9 @@ Detalhes:
 
 - `GetCostForBlackHand`: `WeaponOrHero = 175*2 = 350`, `Hero = 350`,
   `Weapon = 350`, `Gold = 15*2 = 30`, `Resource = 25*4 = 100`.
-- A bola de ouro **nunca** cai no tier de 3000: `GetGoldSeed` sorteia 0–8 e só
-  retorna Rare/VeryRare/UltraRare (4000/4500/5000). O valor 3000 existe no
-  código, mas é inalcançável nesse caminho.
+- A bola de ouro **nunca** cai no tier Normal: `GetGoldSeed` sorteia 0–8 e só
+  retorna Rare/VeryRare/UltraRare (450/500/550). Os valores foram reduzidos no
+  desktop para a bola não virar loop com os packs em ouro (ver §11).
 - A bola de recurso força `UltraRare` e sempre dá 80.
 - A primeira bola de herói/arma (`GachaC_GachaWeaponHero_Opened == 0` e índice 0)
   garante o **herói de índice 1, raro**.
@@ -474,3 +473,48 @@ trabalho, mas o jogador precisa conhecer as teclas.
 | Anúncio (Valhalla) | `TinyNiceVikings.Vallhalla/VallhallaGameOverManager.cs` |
 | Stub desktop IAP | `Platform.Desktop/IAPAndroid/IAPHandlerAndroid.cs` |
 | Stub desktop ads | `Platform.Desktop/SpringAdvert/AdvertManager.cs` |
+
+---
+
+## 11. Referência de balanceamento: 1 HS em ouro
+
+Preços implementados no desktop (packs repetíveis, §2.1):
+
+| Pacote | HS | Ouro | Ouro por HS |
+| --- | ---: | ---: | ---: |
+| Pile | 495 | 12.500 | 25,25 |
+| Sack | 1.040 | 25.000 | 24,04 |
+| Stash | 2.215 | 50.000 | 22,57 |
+| Chest | 5.925 | 125.000 | 21,10 |
+| GoldChest | 12.750 | 250.000 | 19,61 |
+
+**Valor canônico para balancear:** **1 HS ≈ 22 ouro** (faixa 20–25).
+Use 20 como piso conservador e 25 como teto para packs pequenos.
+
+Custo de 30 HS em ouro: **588** (pack maior) a **758** (pack menor).
+O gold ball do Black Hand paga **450/500/550** (esperado 500), então é sink em
+todos os packs e não permite ouro infinito.
+
+Regras práticas:
+
+- **Gold ball do Black Hand:** custa 30 HS. Para não dar lucro, o prêmio
+  máximo deve ficar abaixo de `30 × 19,61 ≈ 588` ouro. Valores atuais:
+  **450/500/550** (esperado 500).
+- **Alquimista (§3.5):** usa **10 ouro/HS**, mas é um topping limitado a
+  1.000 HS e só para compras específicas; não é câmbio geral.
+- **Câmbio HS→ouro escondido:** 1 HS → 3.500 ouro (≈ 150× o valor dos packs).
+  Manter `BlockConvertingCurrenyToGold = true`.
+- **Se os packs mudarem:** recalcular o teto do gold ball com
+  `prêmio_max < 30 × (ouro_do_maior_pack / HS_do_maior_pack)`.
+
+Tabela rápida (referência 22 ouro/HS):
+
+| HS | Ouro |
+| ---: | ---: |
+| 1 | 22 |
+| 10 | 220 |
+| 30 | 660 |
+| 100 | 2.200 |
+| 495 | 10.890 |
+| 1.000 | 22.000 |
+| 12.750 | 280.500 |

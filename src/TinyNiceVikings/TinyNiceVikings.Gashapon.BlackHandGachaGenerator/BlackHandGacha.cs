@@ -73,21 +73,23 @@ internal class BlackHandGacha
 	{
 		GP.SetGachaType(GACHATYPE.Gold);
 		GP.rarity_droptype = GetGoldSeed();
+		// Desktop: 30 HS ~= 600-760 gold (1 HS ~= 20-25 gold).
+		// Keep the max below 30 * 19.6 ~= 588 so this ball can't be a gold loop.
 		if (GP.rarity_droptype == RarityDropType.Normal)
 		{
-			GP.CountOrIndex = 3000;
+			GP.CountOrIndex = 400;
 		}
 		else if (GP.rarity_droptype == RarityDropType.Rare)
 		{
-			GP.CountOrIndex = 4000;
+			GP.CountOrIndex = 450;
 		}
 		else if (GP.rarity_droptype == RarityDropType.VeryRare)
 		{
-			GP.CountOrIndex = 4500;
+			GP.CountOrIndex = 500;
 		}
 		else
 		{
-			GP.CountOrIndex = 5000;
+			GP.CountOrIndex = 550;
 		}
 	}
 
