@@ -5,10 +5,10 @@ na interface, o custo exato e a recompensa. Valores extraídos do código
 decompilado em `src/TinyNiceVikings` (build Android 1.4.0). Nomes de classes e
 campos aparecem entre crases para facilitar a busca no código.
 
-> Resumo: a única moeda premium é **HackSilver**. Ela pode ser comprada com
-> dinheiro real, gasta em 6 lugares e ganha de forma limitada no jogo. Existem
-> também **2 pacotes de dinheiro real** (FTB) e **3 anúncios recompensados**.
-> No port atual, IAP e anúncios são no-op, então os preços aparecem como `"..."`.
+> Resumo: a única moeda premium é **HackSilver**. No desktop ela é comprada com
+> **ouro**, gasta em 6 lugares e ganha de forma limitada no jogo. Os **2 pacotes
+> FTB** viraram recompensas por 10/20 batalhas terrestres e os **3 anúncios**
+> continuam no-op.
 
 ---
 
@@ -24,9 +24,9 @@ campos aparecem entre crases para facilitar a busca no código.
 | **Dinheiro real** | compra de HS e pacotes FTB | loja (Android) |
 
 **No port Desktop:** `IAPCanBuy()` retorna `false`, `AttemptPurchase` cancela, e
-`AdvertManager.ThereAreVideoAdsToShow()` retorna `false`. As compras de HS já
-foram convertidas para **ouro** (ver §2.1); os packs FTB e os anúncios continuam
-desativados.
+`AdvertManager.ThereAreVideoAdsToShow()` retorna `false`. As compras de HS foram
+convertidas para **ouro** (ver §2.1); os packs FTB agora são resgatados por
+progresso (ver §2.2); os anúncios continuam desativados.
 
 ---
 
@@ -64,7 +64,14 @@ Observações:
 
 ### 2.2 Pacotes “First Time Buyer” (FTB)
 
-Vendidos pelo **mercador viajante** (não são HS; são pacotes de conteúdo).
+Entregues pelo **mercador viajante** (não são HS; são pacotes de conteúdo). No
+desktop não há compra em dinheiro: cada pacote virou uma **recompensa por
+progresso**, resgatável uma única vez.
+
+| Requisito | Pacote liberado |
+| --- | --- |
+| **10 batalhas terrestres vencidas** (`LandBattlesWon >= 10`) | `FirstTimeBuyerPack_t05` |
+| **20 batalhas terrestres vencidas** (`LandBattlesWon >= 20`), depois do primeiro | `SecondTimeBuyerPack_t09` |
 
 | Pacote interno | SKU | Conteúdo |
 | --- | --- | --- |
@@ -73,9 +80,16 @@ Vendidos pelo **mercador viajante** (não são HS; são pacotes de conteúdo).
 
 - Valores vêm de `tmcd.GetValues(0)` / `GetValues(1)`: `700-(50+0)=650` e
   `1400-(100+100)=1200` HS.
-- O preço em dinheiro é o que a loja devolver; sem loja, `"..."`.
-- O mercador só aparece de **quinta a domingo** (`Mbox`: `DayOfWeek` 4, 5, 6, 0)
-  e `MboxIsAvailable` exige **hora do servidor**. Offline, o mercador não abre.
+- O ícone do pacote fica **cinza** até o requisito. O painel mostra o título
+  “LEVEL MILESTONE”, o texto “N LEVELS CLEARED” e o botão **CLAIM / LEVEL N**.
+- O resgate usa o mesmo crédito do `Player.Bx` (`IAPManager.Ix`), sem loja e sem
+  chamar o IAP; o pacote não pode ser resgatado duas vezes.
+- Os limites ficam em `TravellingSalesmanScheduler.FirstPackLevelRequirement` e
+  `SecondPackLevelRequirement` (10 e 20); mude ali para rebalancear.
+- Ao atingir o marco, além do balão do mercador, aparece o atalho
+  `SHORTCUT.Nomad_IAP` na barra (`Nomad_HasBuyerPack`), que abre direto o pacote.
+- A caixa de herói (`Mbox`) continua separada: só aparece de **quinta a domingo**
+  e exige **hora do servidor**. Offline, apenas os FTB e o presente funcionam.
 - O mesmo mercador vende uma **caixa de herói por 1150 HS** (ver §3.3).
 
 ---
@@ -137,7 +151,7 @@ Local: **mercador viajante** (quinta a domingo, com hora do servidor). Código:
 | Item | Custo HS | Resultado |
 | --- | ---: | --- |
 | Caixa de herói da semana | **1150** | 1 herói da lista da semana, nível 2 ou 3 |
-| Pacotes FTB | dinheiro real | ver §2.2 |
+| Pacotes FTB | 10/20 batalhas terrestres | ver §2.2 |
 
 - `Mbox.Cost = 1150`; o botão chama `inventory.Spc(1150, PcLoc.MerchantHeroBox)`.
 - A lista de heróis muda por semana (`mbps`, 6 opções por semana).
@@ -391,7 +405,8 @@ Mantém o ritmo e todos os textos originais; só remove o dinheiro e o servidor.
 - `IAPHandlerAndroid.IAPCanBuy()` → `true`.
 - `AttemptPurchase(...)` → chamar
   `OnFinishPurchaseFlow(ServerPurchaseResult.SUCCED, iapIdentifier, "desktop", "")`.
-  Isso dispara `Player.Bx` e concede HS/FTB exatamente como no Android.
+  Isso dispara `Player.Bx` e concede os pacotes de HS; os FTB já têm fluxo
+  próprio por progresso (§2.2).
 - `GetAllProductsFromStore(...)` → devolver `IAPObject` com preço `"FREE"` (opcional).
 - `AdvertManager.ThereAreVideoAdsToShow()` → `true`.
 - `AdvertManager.PlayVideoAd()` → iniciar um timer curto (2–3 s).

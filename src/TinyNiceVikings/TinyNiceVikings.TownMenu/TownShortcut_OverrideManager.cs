@@ -3,6 +3,7 @@ using TinyNiceVikings.PremiumCurrency;
 using TinyNiceVikings.TownMenu.Options;
 using TinyNiceVikings.TownMenu.RoutePicker;
 using TinyNiceVikings.TownMenu.ShortCuts;
+using TinyNiceVikings.VikingCharacters.VillagePeople.TravellingMerchent;
 
 namespace TinyNiceVikings.TownMenu;
 
@@ -72,13 +73,18 @@ internal class TownShortcut_OverrideManager
 			break;
 		case SHORTCUT.Nomad_IAP:
 			ForceToThisMenuState = MenuState.CampFire;
-			ForceOpenNomad = true;
-			if (!player.travellingmerchentData.HasPurchasedFTBP0)
+			ForceOpenNomad = false;
+			if (!player.travellingmerchentData.HasPurchasedFTBP0
+				&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement)
 			{
+				ForceOpenNomad = true;
 				ForceThisNomadSubMenu = ShopIconType.FTBP01;
 			}
-			else
+			else if (player.travellingmerchentData.HasPurchasedFTBP0
+				&& !player.travellingmerchentData.IAPIndexesPurchased.Contains(1)
+				&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement)
 			{
+				ForceOpenNomad = true;
 				ForceThisNomadSubMenu = ShopIconType.FTBP02;
 			}
 			break;

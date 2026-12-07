@@ -10,13 +10,12 @@ internal class IAPButton : GameObject
 {
 	private GameObject textclr;
 
-	private VikingsPType costbase;
+	private VikingsPType packtype;
 
 	private bool IsActive;
 
 	public IAPButton(TravellingGuyMessageDisplayHandler displayhandler)
 	{
-		Game1.iaprealcostholder.CheckCosts();
 		DrawRect = new Rectangle(511, 82, 51, 65);
 		IsActive = true;
 		vLocation = new Vector2(750f, 600f);
@@ -26,10 +25,10 @@ internal class IAPButton : GameObject
 		textclr.scale = 4f;
 		textclr.vLocation = new Vector2(0f, 73f * Sengine.ScreenRatioUpwardsMultiplier.Y);
 		textclr.SetColoursToXNAColours(TargetColoursOnly: false, Color.YellowGreen);
-		costbase = VikingsPType.FirstTimeBuyerPack_t05;
+		packtype = VikingsPType.FirstTimeBuyerPack_t05;
 		if (displayhandler.apytype == VikingsPType.SecondTimeBuyerPack_t09)
 		{
-			costbase = VikingsPType.SecondTimeBuyerPack_t09;
+			packtype = VikingsPType.SecondTimeBuyerPack_t09;
 		}
 	}
 
@@ -64,8 +63,11 @@ internal class IAPButton : GameObject
 		Draw(pointspritebatch, AssetContainer.UISheet, Offset);
 		if (IsActive)
 		{
-			TextFunctions.DrawJustifiedText("BUY", textclr.scale, vLocation + new Vector2(0f, -65f) + Offset, textclr.GetColour(), textclr.fAlpha, AssetContainer.PixelFont, pointspritebatch);
-			TextFunctions.DrawJustifiedText(Game1.iaprealcostholder.Costs[(int)costbase], textclr.scale, vLocation + textclr.vLocation + Offset, textclr.GetColour(), textclr.fAlpha, AssetContainer.PixelFont, pointspritebatch);
+			int requiredLevels = (packtype == VikingsPType.SecondTimeBuyerPack_t09)
+				? TravellingSalesmanScheduler.SecondPackLevelRequirement
+				: TravellingSalesmanScheduler.FirstPackLevelRequirement;
+			TextFunctions.DrawJustifiedText("CLAIM", textclr.scale, vLocation + new Vector2(0f, -65f) + Offset, textclr.GetColour(), textclr.fAlpha, AssetContainer.PixelFont, pointspritebatch);
+			TextFunctions.DrawJustifiedText("LEVEL " + requiredLevels, textclr.scale, vLocation + textclr.vLocation + Offset, textclr.GetColour(), textclr.fAlpha, AssetContainer.PixelFont, pointspritebatch);
 		}
 	}
 }

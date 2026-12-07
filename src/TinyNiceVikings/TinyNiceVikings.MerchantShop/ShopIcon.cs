@@ -74,6 +74,11 @@ internal class ShopIcon : GameObject
 				Tick.bActive = true;
 				middlepiece.SetAllColours(num, num, num);
 			}
+			else if (player.stats.LandBattlesWon < TravellingSalesmanScheduler.FirstPackLevelRequirement)
+			{
+				Blocked = true;
+				middlepiece.SetAllColours(num, num, num);
+			}
 			break;
 		case ShopIconType.FTBP02:
 		{
@@ -95,6 +100,13 @@ internal class ShopIcon : GameObject
 			{
 				Tick.bActive = true;
 				Blocked = true;
+			}
+			else if (!player.travellingmerchentData.HasPurchasedFTBP0
+				|| player.stats.LandBattlesWon < TravellingSalesmanScheduler.SecondPackLevelRequirement)
+			{
+				Blocked = true;
+				ExMiddlePiece.SetAllColours(num, num, num);
+				middlepiece.SetAllColours(num, num, num);
 			}
 			if (Tick.bActive)
 			{

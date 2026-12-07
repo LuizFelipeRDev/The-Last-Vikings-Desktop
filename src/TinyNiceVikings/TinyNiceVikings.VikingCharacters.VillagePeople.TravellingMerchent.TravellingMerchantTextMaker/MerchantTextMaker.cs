@@ -19,6 +19,16 @@ internal class MerchantTextMaker
 
 	internal static string GetIAPText(TravellingGuyMessageDisplayHandler travellingmerchanttextboxhandler)
 	{
+		// Desktop: FTB packs are progress rewards, so the merchant does not
+		// advertise a real-money discount for them.
+		if (travellingmerchanttextboxhandler.apytype == VikingsPType.FirstTimeBuyerPack_t05)
+		{
+			return "YOU CLEARED 10 LEVELS! CLAIM YOUR REWARD!";
+		}
+		if (travellingmerchanttextboxhandler.apytype == VikingsPType.SecondTimeBuyerPack_t09)
+		{
+			return "YOU CLEARED 20 LEVELS! CLAIM YOUR REWARD!";
+		}
 		string text = Localization.GetText(2347);
 		if (travellingmerchanttextboxhandler.PremiumCurrency > 0)
 		{
@@ -133,6 +143,16 @@ internal class MerchantTextMaker
 		return Localization.GetText(2367);
 	}
 
+	private static bool IsFtbpOfferAvailable(Player player)
+	{
+		if (!player.travellingmerchentData.HasPurchasedFTBP0)
+		{
+			return player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement;
+		}
+		return !player.petinventory.petstatuses[1].GetUnlcoked()
+			&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement;
+	}
+
 	internal static string GetText(SalesmanMessageType salesman_wares_Type, Player player)
 	{
 		if (randomizerForGiftfferText == null)
@@ -174,7 +194,7 @@ internal class MerchantTextMaker
 				_ => Localization.GetText(2393), 
 			};
 		}
-		else if (!player.travellingmerchentData.HasPurchasedFTBP0 || !player.petinventory.petstatuses[1].GetUnlcoked())
+		else if (IsFtbpOfferAvailable(player))
 		{
 			switch (randomizerForIAPOfferText.GetNextIndex(Game1.Rnd))
 			{

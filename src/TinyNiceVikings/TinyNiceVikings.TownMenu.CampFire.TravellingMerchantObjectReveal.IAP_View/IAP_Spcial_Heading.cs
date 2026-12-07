@@ -42,11 +42,14 @@ internal class IAP_Spcial_Heading : GameObject
 		vikingptype = _vikingptype;
 		if (vikingptype == VikingsPType.FirstTimeBuyerPack_t05)
 		{
-			TextTwo = Localization.GetText(2156);
+			// Desktop: the pack is a progress reward, not a real-money offer.
+			Text = "LEVEL MILESTONE!";
+			TextTwo = "10 LEVELS CLEARED!";
 		}
 		else if (vikingptype == VikingsPType.SecondTimeBuyerPack_t09)
 		{
-			TextTwo = Localization.GetText(2157);
+			Text = "LEVEL MILESTONE!";
+			TextTwo = "20 LEVELS CLEARED!";
 		}
 		else
 		{
@@ -67,7 +70,7 @@ internal class IAP_Spcial_Heading : GameObject
 		UpdateColours(DeltaTime);
 		if (HasMadePurchase && !PremiumCurrencyManager.PremiumOverlayactive && ((vikingptype == VikingsPType.SecondTimeBuyerPack_t09 && player.petinventory.petstatuses[1].GetUnlcoked()) || (vikingptype == VikingsPType.FirstTimeBuyerPack_t05 && player.travellingmerchentData.HasPurchasedFTBP0)))
 		{
-			Text = Localization.GetText(2159);
+			Text = "REWARD CLAIMED!!";
 			TextTwo = Localization.GetText(2160);
 			IsSuccess = true;
 		}

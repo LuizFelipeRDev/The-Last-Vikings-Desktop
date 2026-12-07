@@ -72,11 +72,14 @@ internal class IAPViewManager
 		bool flag = iapbutton.UpdateIAPButton(player, Exiting, Offset, DeltaTime);
 		if (flag)
 		{
-			if (Game1.iapmanager == null)
+			if (CanClaimPack(player, inap))
 			{
-				Game1.iapmanager = new IAPManager();
+				Game1.purchaseoverlay.StartPurchase();
+				Game1.purchaseoverlay.EndPPurchase(WasSuccess: true);
+				IAPManager.Ix = -(int)inap;
+				Player.Bx = true;
 			}
-			if (!Game1.iapmanager.StartPurchase(inap))
+			else
 			{
 				AddDefaultMessages.AddPurchaseErrorMessage(player);
 			}
@@ -105,6 +108,19 @@ internal class IAPViewManager
 			result = true;
 		}
 		return result;
+	}
+
+	private static bool CanClaimPack(Player player, VikingsPType pack)
+	{
+		bool firstPackClaimed = player.travellingmerchentData.HasPurchasedFTBP0 || player.travellingmerchentData.IAPIndexesPurchased.Contains(0);
+		if (pack == VikingsPType.SecondTimeBuyerPack_t09)
+		{
+			return firstPackClaimed
+				&& !player.travellingmerchentData.IAPIndexesPurchased.Contains(1)
+				&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement;
+		}
+		return !firstPackClaimed
+			&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement;
 	}
 
 	public void DrawIAPViewManager(SpriteBatch pointspritebatch)

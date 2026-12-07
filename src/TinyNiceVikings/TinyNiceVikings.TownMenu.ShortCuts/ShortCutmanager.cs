@@ -165,6 +165,17 @@ internal class ShortCutmanager
 				Nomad_HasMonsterBox = true;
 			}
 		}
+		Nomad_HasBuyerPack = IsBuyerPackReady(player);
+	}
+
+	private static bool IsBuyerPackReady(Player player)
+	{
+		if (!player.travellingmerchentData.HasPurchasedFTBP0)
+		{
+			return player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement;
+		}
+		return !player.travellingmerchentData.IAPIndexesPurchased.Contains(1)
+			&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement;
 	}
 
 	private static void CheckForDaily(Player player)
@@ -427,6 +438,8 @@ internal class ShortCutmanager
 	{
 		if (Nomad_HasBuyerPack && TownTutorialManager.activetowntutorial == ActiveTownTutorial.None)
 		{
+			ShorCutIcon item = new ShorCutIcon(SHORTCUT.Nomad_IAP, Added);
+			shortcuticons.Add(item);
 			Added++;
 		}
 		if (Nomad_HasGift && TownTutorialManager.activetowntutorial == ActiveTownTutorial.None)

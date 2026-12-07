@@ -12,6 +12,11 @@ internal class TravellingSalesmanScheduler
 {
 	internal static int Tm = 8;
 
+	// Desktop: the FTB packs are progress rewards, not real-money purchases.
+	internal const int FirstPackLevelRequirement = 10;
+
+	internal const int SecondPackLevelRequirement = 20;
+
 	public bool ShowingTravelingSalesManGuy;
 
 	public TarvellingMerchandCurrentGCPack datapack;
@@ -26,28 +31,20 @@ internal class TravellingSalesmanScheduler
 		{
 			ShowingTravelingSalesManGuy = true;
 			travellingguy_textbox_displayhandler = new TravellingGuyMessageDisplayHandler();
-			int nextIAPIndex = player.travellingmerchentData.GetNextIAPIndex();
-			bool flag2 = false;
-			if (player.travellingmerchentData.IAPIndexesPurchased.Count != 0 || nextIAPIndex == 1)
-			{
-			}
-			bool flag3 = false;
-			if (player.travellingmerchentData.IAPIndexesPurchased.Count <= 0 || nextIAPIndex != 0 || player.stats.LandBattlesWon < player.travellingmerchentData.NumberOfLandBattlesWonOnLastPurchase + 5)
-			{
-			}
-			if (player.travellingmerchentData.IAPIndexesPurchased.Count == 0 && player.stats.TotalRaidsAttempted > 6 && !flag3)
+			bool firstPackClaimed = player.travellingmerchentData.HasPurchasedFTBP0 || player.travellingmerchentData.IAPIndexesPurchased.Contains(0);
+			bool secondPackClaimed = player.travellingmerchentData.IAPIndexesPurchased.Contains(1);
+			if (!firstPackClaimed && player.stats.LandBattlesWon >= FirstPackLevelRequirement)
 			{
 				ForceLootList(ShopIconType.FTBP01, player, ref travellingguy_textbox_displayhandler);
 				flag = true;
 			}
-			else if (player.travellingmerchentData.IAPIndexesPurchased.Count == 1 && (flag2 || player.stats.LandBattlesWon > player.travellingmerchentData.NumberOfLandBattlesWonOnLastPurchase + 5))
+			else if (firstPackClaimed && !secondPackClaimed && player.stats.LandBattlesWon >= SecondPackLevelRequirement)
 			{
 				ForceLootList(ShopIconType.FTBP02, player, ref travellingguy_textbox_displayhandler);
 				flag = true;
 			}
-			bool flag4 = false;
 			mbox = new Mbox(player);
-			if (mbox.MboxIsAvailable && (!flag || player.checkInSystem.TotalUniqueDaysCheckedIn >= 15))
+			if (mbox.MboxIsAvailable && !flag)
 			{
 				ShowingTravelingSalesManGuy = true;
 				TravellingMerchantRevealManager.CanRevealSomething = true;
