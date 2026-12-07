@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SEngine.Localization;
+using TinyNiceVikings.Gashapon.BlackHandGachaGenerator;
 using TinyNiceVikings.LootUsage;
 
 namespace TinyNiceVikings.TownMenu.MercenaryGacha.BarrysStuff;
@@ -22,9 +23,9 @@ internal class ResourceGachaDisplay
 		else
 		{
 			text = string.Format(Localization.GetText(2736), 33);
-			resources.Add(new ResourceEntry(LootType.Gold, "4000 " + LootTypes.GetLootTypeToString(LootType.Gold) + " - " + text, 0));
-			resources.Add(new ResourceEntry(LootType.Gold, "4500 " + LootTypes.GetLootTypeToString(LootType.Gold) + " - " + text, 1));
-			resources.Add(new ResourceEntry(LootType.Gold, "5000 " + LootTypes.GetLootTypeToString(LootType.Gold) + " - " + text, 2));
+			resources.Add(new ResourceEntry(LootType.Gold, BlackHandGacha.GoldRewardRare + " " + LootTypes.GetLootTypeToString(LootType.Gold) + " - " + text, 0));
+			resources.Add(new ResourceEntry(LootType.Gold, BlackHandGacha.GoldRewardVeryRare + " " + LootTypes.GetLootTypeToString(LootType.Gold) + " - " + text, 1));
+			resources.Add(new ResourceEntry(LootType.Gold, BlackHandGacha.GoldRewardUltraRare + " " + LootTypes.GetLootTypeToString(LootType.Gold) + " - " + text, 2));
 		}
 	}
 

@@ -119,6 +119,8 @@ Detalhes:
 - A bola de ouro **nunca** cai no tier Normal: `GetGoldSeed` sorteia 0–8 e só
   retorna Rare/VeryRare/UltraRare (450/500/550). Os valores foram reduzidos no
   desktop para a bola não virar loop com os packs em ouro (ver §11).
+- O painel do Barry (`ResourceGachaDisplay`) usa as mesmas constantes do prêmio,
+  então mostra 450/500/550 — e não mais os 4.000–5.000 do build Android.
 - A bola de recurso força `UltraRare` e sempre dá 80.
 - A primeira bola de herói/arma (`GachaC_GachaWeaponHero_Opened == 0` e índice 0)
   garante o **herói de índice 1, raro**.
