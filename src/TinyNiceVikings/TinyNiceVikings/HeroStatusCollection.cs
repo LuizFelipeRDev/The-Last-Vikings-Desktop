@@ -305,11 +305,7 @@ internal class HeroStatusCollection
 
 	public void AddXP_AfterSinglePlayerMission(Player player)
 	{
-		int num = player.livestats.CurrentDistainceForRun;
-		if (player.stats.IsUsingAutoFire)
-		{
-			num = (int)((float)num * 0.5f);
-		}
+		int num = HeroXPData.GetXPForRaidDistance(player.livestats.CurrentDistainceForRun, player.stats.IsUsingAutoFire);
 		while (num > 0)
 		{
 			bool CurrentlyAtTopeLevel;

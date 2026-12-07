@@ -121,6 +121,11 @@ PC battle shortcuts:
 - In the beach battle, the town gate has spinning targets. Any click, `Space`
   press or `E` press hits the next target without having to aim at it.
 
+## Desktop balance changes
+
+- **Auto-fire:** no longer reduces hero XP. A sea raid finished with auto-fire
+  off grants a **+10% XP** bonus, shown on the results screen.
+
 ## Save files
 
 The port keeps the Android save format, including its encryption. Saves live in

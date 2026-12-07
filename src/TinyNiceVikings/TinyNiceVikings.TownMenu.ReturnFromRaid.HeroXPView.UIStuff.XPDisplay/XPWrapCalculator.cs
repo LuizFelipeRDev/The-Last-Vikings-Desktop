@@ -28,7 +28,7 @@ internal class XPWrapCalculator
 	{
 		StartingXP = player.herostatusinfo.herostatuses[HeroIndex].XP;
 		TotalXPGivenToPlayer = 0f;
-		NewXPToBeAdded = player.livestats.CurrentDistainceForRun;
+		NewXPToBeAdded = HeroXPData.GetXPForRaidDistance(player.livestats.CurrentDistainceForRun, player.stats.IsUsingAutoFire);
 		SubAssencion_XPLevel = player.herostatusinfo.herostatuses[HeroIndex].SubAssencion_XPLevel;
 		AsscensionLevel = player.herostatusinfo.herostatuses[HeroIndex].GetAsscensionLevel();
 		CurrentTargetValueForThisLevel = HeroXPData.GetXPTarget_ForNextLevel(SubAssencion_XPLevel, AsscensionLevel, out IsAtLevelCap);
@@ -46,10 +46,6 @@ internal class XPWrapCalculator
 		else
 		{
 			PercentThroughLastFrame = PercentageThrough;
-			if (player.stats.IsUsingAutoFire)
-			{
-				NewXPToBeAdded *= 0.5f;
-			}
 			float num = NewXPToBeAdded * PercentThroughLastFrame;
 			CurrentValue = (num + StartingXP - TotalXPGivenToPlayer) / CurrentTargetValueForThisLevel;
 			if (CurrentValue > 1f)

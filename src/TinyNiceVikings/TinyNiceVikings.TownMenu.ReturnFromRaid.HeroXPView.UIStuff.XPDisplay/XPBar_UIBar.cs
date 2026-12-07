@@ -47,14 +47,7 @@ internal class XPBar_UIBar
 		SubAssencion_XPLevel = player.herostatusinfo.herostatuses[HeroIndex].SubAssencion_XPLevel;
 		IsAtFullMax_CanNeverLevelAgain = false;
 		StartingXP = player.herostatusinfo.herostatuses[HeroIndex].XP;
-		if (player.stats.IsUsingAutoFire)
-		{
-			NewXPToBeAdded = (int)((float)player.livestats.CurrentDistainceForRun * 0.5f);
-		}
-		else
-		{
-			NewXPToBeAdded = player.livestats.CurrentDistainceForRun;
-		}
+		NewXPToBeAdded = HeroXPData.GetXPForRaidDistance(player.livestats.CurrentDistainceForRun, player.stats.IsUsingAutoFire);
 		TotaTargetlXP = HeroXPData.GetXPTarget_ForNextLevel(SubAssencion_XPLevel, AsscensionLevel, out var CurrentlyAtTopeLevel);
 		ColourData.SetGreenBar(uibar);
 		float percentageFull_ZeroToOne = StartingXP / TotaTargetlXP;

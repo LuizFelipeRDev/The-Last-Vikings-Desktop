@@ -22,7 +22,7 @@ internal class CurrentXPText : GameObject
 
 	private Vector3 TextClr;
 
-	private bool PlayerIsOnHalfXP;
+	private bool PlayerGetsManualAimBonus;
 
 	private Vector2 PositionForSecondString;
 
@@ -60,7 +60,7 @@ internal class CurrentXPText : GameObject
 		{
 			IsReadyToAscend = true;
 		}
-		PlayerIsOnHalfXP = player.stats.IsUsingAutoFire;
+		PlayerGetsManualAimBonus = !player.stats.IsUsingAutoFire;
 	}
 
 	public void XPWrap_LevelUp()
@@ -81,15 +81,15 @@ internal class CurrentXPText : GameObject
 		{
 			scalelerper.SetLerp(SetStartingSize: true, 1f, 0f, 4f);
 			int num = NumberLerperStartVal - NumberLerperValue;
-			if (PlayerIsOnHalfXP)
+			if (PlayerGetsManualAimBonus)
 			{
-				StartingXPAsFloat += (float)num * 0.5f;
+				StartingXPAsFloat += (float)num * (1f + HeroXPData.ManualAimXPBonus);
 			}
 			else
 			{
 				StartingXPAsFloat += num;
 			}
-			StartingXP = (int)StartingXPAsFloat;
+			StartingXP = (int)(StartingXPAsFloat + 0.5001f);
 			NumberLerperStartVal = NumberLerperValue;
 			if (StartingXP >= MaxXP)
 			{

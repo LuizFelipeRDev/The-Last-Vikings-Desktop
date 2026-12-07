@@ -2,6 +2,18 @@ namespace TinyNiceVikings.HeroInfo;
 
 internal class HeroXPData
 {
+	// Desktop: manual aim is rewarded instead of punishing auto-fire.
+	internal const float ManualAimXPBonus = 0.10f;
+
+	internal static int GetXPForRaidDistance(int Distance, bool IsUsingAutoFire)
+	{
+		if (IsUsingAutoFire)
+		{
+			return Distance;
+		}
+		return (int)((float)Distance * (1f + ManualAimXPBonus) + 0.5f);
+	}
+
 	internal static bool HeroIsAtAssencionCap(int CurrentLevel, int CurrentAssensionLevel, out bool IsBelowTopAscension)
 	{
 		bool result = false;

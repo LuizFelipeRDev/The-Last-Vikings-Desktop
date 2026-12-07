@@ -25,9 +25,9 @@ internal class RouteProgressManager
 
 	public bool LerpOnIsComplete;
 
-	private HalfXP halfXP;
+	private XPBonusBanner xpbonusbanner;
 
-	private bool SHowingHalf;
+	private bool ShowXPBonus;
 
 	public RouteProgressManager(Player player)
 	{
@@ -45,10 +45,10 @@ internal class RouteProgressManager
 		barholder = new BarHolder(player, IsNewBest);
 		header = new ProgressHeader(IsNewBest, player);
 		LerpOnIsComplete = false;
-		SHowingHalf = player.stats.IsUsingAutoFire;
-		if (SHowingHalf)
+		ShowXPBonus = !player.stats.IsUsingAutoFire;
+		if (ShowXPBonus)
 		{
-			halfXP = new HalfXP();
+			xpbonusbanner = new XPBonusBanner();
 		}
 	}
 
@@ -83,9 +83,9 @@ internal class RouteProgressManager
 			routeBG.DrawRouteProgressBGFrame(pointspritebatch, Offset);
 			barholder.DrawBarHolder(pointspritebatch, Offset);
 			header.DrawProgressHeader(pointspritebatch, Offset);
-			if (SHowingHalf)
+			if (ShowXPBonus)
 			{
-				halfXP.DrawHalfXP(Offset, pointspritebatch);
+				xpbonusbanner.DrawXPBonusBanner(Offset, pointspritebatch);
 			}
 		}
 	}
