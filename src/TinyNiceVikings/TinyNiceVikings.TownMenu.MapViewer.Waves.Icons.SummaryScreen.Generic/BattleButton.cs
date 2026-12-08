@@ -74,7 +74,9 @@ internal class BattleButton
 					CanAffordWithHackSIlver = true;
 				}
 			}
-			title = ((!IsForSeaBattle) ? Localization.GetText(460) : Localization.GetText(2100));
+			// Desktop: there are no rewarded ads, so both battle types offer the
+			// same hacksilver stamina refill instead of "watch advert".
+			title = Localization.GetText(460);
 			ShowingGetStaminaText = true;
 			titleSizeMod = 0.666666f;
 		}

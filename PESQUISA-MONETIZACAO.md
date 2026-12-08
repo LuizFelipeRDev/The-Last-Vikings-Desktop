@@ -20,7 +20,7 @@ campos aparecem entre crases para facilitar a busca no código.
 | **Ouro** | moeda macia | batalhas, check-in, gacha, comércio |
 | **Madeira / Corda / Pano / Pregos** | recursos de construção | batalhas, gacha, check-in, anúncio |
 | **Almas de herói** | evolução de herói | gacha, FTB, duplicatas |
-| **Stamina** | portão de batalha | regeneração por tempo, 20 HS, anúncio |
+| **Stamina** | portão de batalha | regeneração por tempo, 20 HS (no PC não há anúncio) |
 | **Dinheiro real** | compra de HS e pacotes FTB | loja (Android) |
 
 **No port Desktop:** `IAPCanBuy()` retorna `false`, `AttemptPurchase` cancela, e
@@ -132,17 +132,15 @@ Detalhes:
 ### 3.2 Estamina
 
 Local: painel de estamina no **resumo do mapa** (`SummaryHolder` →
-`IAPType.ReclaimStaminaForHackSilver`). Código: `HackSilverForStaminaLayout`,
-`Stam.AddStaminaFromAd`.
+`IAPType.ReclaimStaminaForHackSilver`). Código: `HackSilverForStaminaLayout`.
 
 | Ação | Custo | Resultado |
 | --- | ---: | --- |
-| Recarregar estamina | **20 HS** | enche até `max(cap, 20)` |
-| Anúncio de estamina | grátis | `ceil(cap/4)`, mínimo 10 (ver §4.2) |
+| Recarregar estamina | **20 HS** | enche até `max(cap, 20)`; garante pelo menos +10 pontos |
 
-- O refill de 20 HS só é oferecido em **batalha terrestre**; na batalha marítima
-  o botão é só de anúncio (`IsForHackSilverStamins` só é ligado em
-  `LandSideManager`).
+- No port Desktop o refill de 20 HS é oferecido em **batalha terrestre e
+  marítima**; o antigo botão de anúncio marítimo foi removido (não há SDK de
+  anúncios).
 - Se você não tem 20 HS, o botão vira `"+"` e abre a loja de HS.
 
 ### 3.3 Mercador viajante
@@ -247,20 +245,25 @@ Local: **Options → Túnel do Tempo** (`ADVERTLOCATION.LootCave`). Código:
   quando passa de 10 e o sorteio `Next(0,10)==0`, dá 5 HS.
 - É o mesmo gacha usado pelo **Loot Cave**.
 
-### 4.2 Estamina por anúncio
+### 4.2 Estamina sem anúncio (Desktop)
 
-Local: **resumo do mapa**, ao tentar iniciar batalha sem estamina
-(`ADVERTLOCATION.Stamina`). Código: `Stam.AddStaminaFromAd`,
-`SummaryScreenManager`, `TunnelOfTimeManager`.
+Local: **resumo do mapa**, ao tentar iniciar batalha sem estamina. No Android o
+botão oferecia um anúncio (`ADVERTLOCATION.Stamina`); no port Desktop não há
+anúncios, então **batalha marítima e terrestre** abrem o mesmo painel de recarga
+por HS (`IAPType.ReclaimStaminaForHackSilver`).
 
 | Custo | Recompensa |
 | --- | --- |
-| 1 anúncio | `ceil(cap/4)` de estamina; se isso passar do que falta, corta para o que falta; depois, se ficar abaixo de 10, sobe para **10** |
+| **20 HS** | enche até `max(cap, 20)`; se isso render menos de 10 pontos, sobe para `atual + 10` |
 
-- Ou seja: normalmente dá 1/4 da barra, com piso de 10; com a barra quase cheia,
-  ainda pode dar 10 e **passar do cap** em até 8.
-- Na batalha terrestre o jogador escolhe entre anúncio e 20 HS; na marítima só
-  anúncio.
+- O piso de +10 substitui a antiga recompensa de anúncio (`ceil(cap/4)`, mínimo
+  10) e evita pagar 20 HS por 1 ponto quando a barra está quase cheia.
+- Sem anúncios, a alternativa gratuita é esperar a regeneração (1 ponto a cada
+  6 minutos).
+- **Por que HS e não ouro:** o jogo já usa 20 HS para encher a barra, então
+  manter um preço só evita arbitragem; HS começa em **375** e o calendário
+  offline dá 50/dia, enquanto o ouro começa em 2 e é a moeda de progressão
+  (níveis de herói custam 500–50.000).
 
 ### 4.3 Valhalla (reviver herói)
 

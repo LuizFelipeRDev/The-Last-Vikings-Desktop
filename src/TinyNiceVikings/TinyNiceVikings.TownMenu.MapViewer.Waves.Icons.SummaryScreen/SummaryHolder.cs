@@ -226,12 +226,18 @@ internal class SummaryHolder
 				PressedPlayLandBattle = false;
 			}
 			ResetNowFromStaminaCountChange = staminabar.UpdateStaminaBar(DeltaTime, player);
-			if (IsForHackSilverStamins)
+			// Desktop: both sea and land battles offer the hacksilver stamina refill.
+			// There are no rewarded ads to send the player to.
+			if (IsForAds || IsForHackSilverStamins)
 			{
+				PressedPlay = false;
 				PressedPlayLandBattle = false;
 				IsForAds = false;
-				IsWaitingForHackSIlverSpend = true;
-				PremiumCurrencyManager.ActivatePremiumCurrencyManager(IAPType.ReclaimStaminaForHackSilver);
+				if (!IsWaitingForHackSIlverSpend)
+				{
+					IsWaitingForHackSIlverSpend = true;
+					PremiumCurrencyManager.ActivatePremiumCurrencyManager(IAPType.ReclaimStaminaForHackSilver);
+				}
 			}
 		}
 		return result;

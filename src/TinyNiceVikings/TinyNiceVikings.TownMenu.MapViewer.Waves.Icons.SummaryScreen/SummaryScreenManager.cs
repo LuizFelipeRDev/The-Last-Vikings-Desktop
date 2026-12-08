@@ -51,52 +51,38 @@ internal class SummaryScreenManager
 			}
 			if (PressedPlayLandBattle | PressedPlay)
 			{
-				if (IsForAds)
+				// Desktop: there are no rewarded stamina ads. SummaryHolder opens
+				// the hacksilver refill overlay when stamina is too low.
+				bool flag = false;
+				if (!IsForAds && !IsSwitchingToGame)
 				{
-					player.player.touchinput.EmptyTouchInput();
-					TunnelOfTimeManager.CameFromMapScreen = true;
-					Game1.screenfade.BeginFade(FadeToBlack: false);
-					Game1.nextgamestate = GameState.AdvertisingSetUp;
-					TunnelOfTimeManager.location = ADVERTLOCATION.Stamina;
-					Game1.gamestate = GameState.AdvertisingSetUp;
-					LastCameraPosition = Sengine.TargetWorldOriginandScale;
-					WaitingToResetCameraFromAdverts = true;
-					Sengine.TargetWorldOriginandScale.Z = 1f;
-					Sengine.WorldOriginandScale.Z = 1f;
+					StaminaCosts staminaCosts = new StaminaCosts();
+					int costForPlay = staminaCosts.GetCostForPlay(PressedPlayLandBattle, RouteSelectionManager.GetIndexForTown(), RouteSelectionManager.CurrentWave);
+					if (player.stam.GetCurrentStamina(QuickGet: false) >= costForPlay)
+					{
+						flag = true;
+					}
+					if (!PressedPlayLandBattle)
+					{
+						flag = player.stam.UseStamina(costForPlay);
+					}
+				}
+				if (flag)
+				{
+					IsSwitchingToGame = true;
+					if (PressedPlay)
+					{
+						player.annalyicsSaveFlags.StartedveryFirstRowingMission(player);
+					}
+					else if (PressedPlayLandBattle)
+					{
+						player.annalyicsSaveFlags.LBTL_SelectedLandBattle(player);
+					}
 				}
 				else
 				{
-					bool flag = false;
-					if (!IsSwitchingToGame)
-					{
-						StaminaCosts staminaCosts = new StaminaCosts();
-						int costForPlay = staminaCosts.GetCostForPlay(PressedPlayLandBattle, RouteSelectionManager.GetIndexForTown(), RouteSelectionManager.CurrentWave);
-						if (player.stam.GetCurrentStamina(QuickGet: false) >= costForPlay)
-						{
-							flag = true;
-						}
-						if (!PressedPlayLandBattle)
-						{
-							flag = player.stam.UseStamina(costForPlay);
-						}
-					}
-					if (flag)
-					{
-						IsSwitchingToGame = true;
-						if (PressedPlay)
-						{
-							player.annalyicsSaveFlags.StartedveryFirstRowingMission(player);
-						}
-						else if (PressedPlayLandBattle)
-						{
-							player.annalyicsSaveFlags.LBTL_SelectedLandBattle(player);
-						}
-					}
-					else
-					{
-						PressedPlayLandBattle = false;
-						PressedPlay = false;
-					}
+					PressedPlayLandBattle = false;
+					PressedPlay = false;
 				}
 			}
 			if ((player.player.touchinput.MultiTouchTapArray[0].X >= 0f || player.inputmap.BackTapped) && !IsExiting && !IsSwitchingToGame && !summaryholder.IsDoingLandBattleReveal)

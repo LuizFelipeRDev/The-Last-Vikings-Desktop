@@ -125,6 +125,9 @@ PC battle shortcuts:
 
 - **Auto-fire:** no longer reduces hero XP. A sea raid finished with auto-fire
   off grants a **+10% XP** bonus, shown on the results screen.
+- **Stamina:** rewarded ads are gone, so sea and land battles both offer the
+  **20 HS** bar refill when stamina is too low. It always restores at least 10
+  points.
 
 ## Save files
 

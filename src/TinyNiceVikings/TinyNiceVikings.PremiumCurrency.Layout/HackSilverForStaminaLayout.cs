@@ -95,7 +95,11 @@ internal class HackSilverForStaminaLayout : BaseLayout
 				SummaryHolder.PremiumCurrencyJustExited = true;
 				result = BUTTON_RESULT.BACK;
 				StartedExit = true;
-				player.stam.GiveStamina(Math.Max(player.stam.GetStamcap(QuickGet: false), 20) - player.stam.GetCurrentStamina(QuickGet: false));
+				// Desktop: this replaced the rewarded-ad refill, so guarantee at
+				// least 10 stamina even when the bar is already nearly full.
+				int currentStamina = player.stam.GetCurrentStamina(QuickGet: false);
+				int refillTarget = Math.Max(Math.Max(player.stam.GetStamcap(QuickGet: false), 20), currentStamina + 10);
+				player.stam.GiveStamina(refillTarget - currentStamina);
 			}
 			else
 			{
