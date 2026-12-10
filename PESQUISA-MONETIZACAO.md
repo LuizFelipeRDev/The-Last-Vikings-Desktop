@@ -80,16 +80,25 @@ progresso**, resgatável uma única vez.
 
 - Valores vêm de `tmcd.GetValues(0)` / `GetValues(1)`: `700-(50+0)=650` e
   `1400-(100+100)=1200` HS.
-- O ícone do pacote fica **cinza** até o requisito. O painel mostra o título
-  “LEVEL MILESTONE”, o texto “N LEVELS CLEARED” e o botão **CLAIM / LEVEL N**.
+- O ícone do pacote fica **cinza** até o requisito e mostra um progresso
+  compacto embaixo do ícone (`7/10 BATTLES`; o segundo mostra `PACK 1 FIRST`
+  ou `12/20 BATTLES`). O painel mostra o título “LEVEL MILESTONE”, o texto
+  “N LEVELS CLEARED” e o botão **CLAIM / LEVEL N**.
 - O resgate usa o mesmo crédito do `Player.Bx` (`IAPManager.Ix`), sem loja e sem
   chamar o IAP; o pacote não pode ser resgatado duas vezes.
 - Os limites ficam em `TravellingSalesmanScheduler.FirstPackLevelRequirement` e
   `SecondPackLevelRequirement` (10 e 20); mude ali para rebalancear.
 - Ao atingir o marco, além do balão do mercador, aparece o atalho
   `SHORTCUT.Nomad_IAP` na barra (`Nomad_HasBuyerPack`), que abre direto o pacote.
-- A caixa de herói (`Mbox`) continua separada: só aparece de **quinta a domingo**
-  e exige **hora do servidor**. Offline, apenas os FTB e o presente funcionam.
+- A loja do mercador abre **todo dia** (o NPC aparece depois de 3 raids
+  tentados), então dá para conferir o progresso dos pacotes sem esperar o fim
+  de semana. Quando não há outra oferta, a fala do mercador informa quantas
+  batalhas terrestres faltam para o próximo pacote.
+- A caixa de herói (`Mbox`) continua separada: só pode ser comprada de
+  **quinta a domingo** e exige **hora do servidor**. No port, o “horário do
+  servidor” é `DateTime.UtcNow` (ver §3.3).
+- O presente grátis mantém o cooldown de **8 h** e agora pode ser resgatado em
+  qualquer dia, não só no fim de semana.
 - O mesmo mercador vende uma **caixa de herói por 1150 HS** (ver §3.3).
 
 ---
@@ -145,8 +154,14 @@ Local: painel de estamina no **resumo do mapa** (`SummaryHolder` →
 
 ### 3.3 Mercador viajante
 
-Local: **mercador viajante** (quinta a domingo, com hora do servidor). Código:
-`Mbox`, `SpendSomeHackSilverButton`.
+Local: **mercador viajante**. A loja abre todo dia (o NPC aparece depois de 3
+raids tentados); a **caixa de herói** só pode ser comprada de **quinta a
+domingo**. Código: `Mbox`, `SpendSomeHackSilverButton`.
+
+> No port, `FlagSettings.UseLocalTime_NotServer = true` faz o “horário do
+> servidor” ser `DateTime.UtcNow`. A janela de quinta a domingo é em UTC: no
+> fuso de Brasília (UTC−3) ela começa na quarta às 21:00 e termina no domingo
+> às 20:59.
 
 | Item | Custo HS | Resultado |
 | --- | ---: | --- |

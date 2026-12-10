@@ -30,6 +30,8 @@ internal class ShopIcon : GameObject
 
 	private bool Blocked;
 
+	private string ProgressText;
+
 	public ShopIcon(ShopIconType icontype, Player player, FreeStuff freeestuff)
 	{
 		Blocked = false;
@@ -78,6 +80,7 @@ internal class ShopIcon : GameObject
 			{
 				Blocked = true;
 				middlepiece.SetAllColours(num, num, num);
+				ProgressText = player.stats.LandBattlesWon + "/" + TravellingSalesmanScheduler.FirstPackLevelRequirement + " BATTLES";
 			}
 			break;
 		case ShopIconType.FTBP02:
@@ -107,6 +110,9 @@ internal class ShopIcon : GameObject
 				Blocked = true;
 				ExMiddlePiece.SetAllColours(num, num, num);
 				middlepiece.SetAllColours(num, num, num);
+				ProgressText = player.travellingmerchentData.HasPurchasedFTBP0
+					? player.stats.LandBattlesWon + "/" + TravellingSalesmanScheduler.SecondPackLevelRequirement + " BATTLES"
+					: "PACK 1 FIRST";
 			}
 			if (Tick.bActive)
 			{
@@ -173,6 +179,11 @@ internal class ShopIcon : GameObject
 		if (countdown != null)
 		{
 			countdown.DrawCountDown(Offset + vLocation);
+		}
+		if (ProgressText != null)
+		{
+			Vector2 progressLocation = Offset + vLocation + new Vector2(0f, 50f * Sengine.ScreenRatioUpwardsMultiplier.Y);
+			TextFunctions.DrawJustifiedText(ProgressText, 2f, progressLocation, Color.Goldenrod, 0.85f, AssetContainer.RevisedPixelFont, AssetContainer.pointspritebatch, DrawWithDropShadow: true);
 		}
 	}
 }

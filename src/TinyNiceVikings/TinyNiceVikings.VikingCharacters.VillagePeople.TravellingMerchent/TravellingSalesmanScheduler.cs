@@ -71,6 +71,9 @@ internal class TravellingSalesmanScheduler
 		}
 		if (ShowingTravelingSalesManGuy && travellingguy_textbox_displayhandler != null)
 		{
+			// Desktop: keep the merchant shop open every day so the player can
+			// check pack requirements and progress without waiting for the weekend.
+			TravellingMerchantRevealManager.CanRevealSomething = true;
 		}
 	}
 

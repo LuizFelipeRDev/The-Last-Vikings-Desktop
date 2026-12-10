@@ -281,6 +281,16 @@ internal class MerchantTextMaker
 				break;
 			}
 		}
+		else if (!player.travellingmerchentData.HasPurchasedFTBP0)
+		{
+			int remaining = TravellingSalesmanScheduler.FirstPackLevelRequirement - player.stats.LandBattlesWon;
+			result = "Win " + remaining + " more land battles to claim my first pack!";
+		}
+		else if (!player.petinventory.petstatuses[1].GetUnlcoked())
+		{
+			int remaining = TravellingSalesmanScheduler.SecondPackLevelRequirement - player.stats.LandBattlesWon;
+			result = "Win " + remaining + " more land battles to claim my next pack!";
+		}
 		else
 		{
 			switch (randomizerForNothingToSay.GetNextIndex(Game1.Rnd))
