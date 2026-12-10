@@ -15,6 +15,7 @@ semântico.
 ### Alterado
 
 - Black Hand: a bola de ouro passou de **30 HS** para **50 HS**.
+- Loot Cave: a chance de ganhar **250 ouro** caiu de **10%** para **5%**.
 
 ## [0.1.0] - 2026-12-10
 

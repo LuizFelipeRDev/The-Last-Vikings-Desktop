@@ -247,23 +247,31 @@ Local: tela de ouro/equipamento. Código: `PurchaseData.GetPurchaseOptions(GOLD_
 O desktop atual retorna `false` em `ThereAreVideoAdsToShow()` e `None` em
 `GetAdvertResult()`. No Android eram três locais:
 
-### 4.1 Loot Cave / Túnel do Tempo (gacha por anúncio)
+### 4.1 Loot Cave / Túnel do Tempo (giro pago)
 
 Local: **Options → Túnel do Tempo** (`ADVERTLOCATION.LootCave`). Código:
-`TunnelOfTimeManager`, `TunnelOfTimeGacha`.
+`TunnelOfTimeManager`, `TunnelOfTimeGacha`, `TunnelOfTimeDesktopRules`.
+
+No Android cada giro exigia um anúncio. No desktop o giro custa **50 ouro** e
+só acontece se houver saldo; sem ouro, o botão fica desabilitado.
 
 | Resultado | Chance | Recompensa |
 | --- | ---: | --- |
-| Recurso normal | 70% | 4 de um recurso |
-| Recurso raro | 20% | 6 de um recurso |
-| Recurso muito raro | 10% | 8 de um recurso |
-| Recurso sorteado | 80% | corda/pregos/madeira/pano (20% cada) |
-| Ouro | 20% | 250 de ouro |
-| Bônus escondido | após >10 vídeos, 10% | **5 HS** e zera o contador |
+| Recurso normal | 70% | 5 unidades de um recurso |
+| Recurso raro | 20% | 10 unidades |
+| Recurso muito raro | 10% | 20 unidades |
+| Recurso sorteado | — | corda/pregos/madeira/pano (25% cada) |
+| Ouro | **5%** | **250 de ouro** |
+| Bônus de HS | todo 11º giro | **100 HS** (substitui o prêmio sorteado e zera o contador) |
 
-- O contador é `stats.VideoViewer_PremiumStacker`, incrementado a cada gacha;
-  quando passa de 10 e o sorteio `Next(0,10)==0`, dá 5 HS.
-- É o mesmo gacha usado pelo **Loot Cave**.
+- O contador é `stats.VideoViewer_PremiumStacker`, incrementado a cada giro; ao
+  chegar a 11, o prêmio vira 100 HS e o contador zera.
+- O sorteio de ouro roda antes do bônus, então no 11º giro a chance de ouro é
+  zero. No longo prazo, a chance efetiva de 250 ouro é `(10/11) × 5% ≈ 4,5%`.
+- O ouro é um **sorvedouro**: o retorno esperado é `0,045 × 250 ≈ 11,4` ouro por
+  giro, contra **50** de custo.
+- No build Android os valores eram 4/6/8 recursos, 20% de ouro e 5 HS após
+  mais de 10 vídeos; o port trocou para os valores acima.
 
 ### 4.2 Estamina sem anúncio (Desktop)
 
@@ -319,7 +327,7 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Check-in diário | calendário de 28 dias | 10 / 15 / 25 / 50 HS | dias 7, 14, 21 e 28 |
 | Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
-| Gacha por anúncio | Túnel do Tempo | 5 HS | após >10 vídeos, 10% (§4.1) |
+| Loot Cave | Túnel do Tempo | **100 HS** | todo 11º giro (§4.1) |
 
 Detalhes:
 

@@ -11,7 +11,9 @@ internal static class TunnelOfTimeDesktopRules
 
 	// A 20% gold chance would refund the 50 gold spin cost on average
 	// (0.20 * 250 = 50), turning the gacha into an infinite gold/HS loop.
-	internal const int GoldPrizeChancePercent = 10;
+	// At 5% the expected return is ~11 gold per spin (the 11th spin is always
+	// HS), so gold is a sink.
+	internal const int GoldPrizeChancePercent = 5;
 
 	internal const int GoldPrizeAmount = 250;
 

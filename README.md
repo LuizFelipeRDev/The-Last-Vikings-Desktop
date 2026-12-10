@@ -131,6 +131,9 @@ PC battle shortcuts:
 - **Black Hand:** the gold ball costs **50 HS** and pays **450/500/550 gold**.
   Legacy saves that still hold the old 3,000–5,000 predictions are repaired
   when Barry opens, so the old payout cannot happen again.
+- **Loot Cave:** a spin costs **50 gold**. The **250 gold** prize has a **5%**
+  chance, and every **11th spin** grants **100 HS** instead of the rolled
+  prize (otherwise it gives 5/10/20 resources).
 - **Travelling merchant:** the shop opens every day after 3 raids attempted;
   the weekly hero box is still Thursday–Sunday (UTC). Locked FTB pack icons
   show a compact progress label (for example `7/10 BATTLES`), and the
