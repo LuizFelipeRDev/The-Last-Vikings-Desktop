@@ -1,0 +1,46 @@
+# Changelog
+
+Todas as mudanças relevantes do port desktop. Formato baseado em
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
+semântico.
+
+## [0.1.0] - 2026-12-10
+
+Primeira versão jogável totalmente offline do port desktop.
+
+### Adicionado
+
+- Port nativo para MonoGame 3.8.6.1 DesktopGL / .NET 8.
+- Controles de desktop: `Space` segura o ROW, `E` atira e alvos de gate não
+  exigem mira.
+- Calendário offline: **50 HS por dia**.
+- Compra de pacotes de HackSilver com ouro.
+- Loja do mercador viajante aberta **todos os dias** após 3 raids.
+- Progresso compacto nos ícones dos pacotes FTB (ex.: `7/10 BATTLES`) e dica
+  na fala do mercador com o número de batalhas restantes.
+- `AGENTS.md` com regras de commit, tag e release para agentes de IA.
+
+### Alterado
+
+- Loot Cave: giros de **50 ouro** no lugar de anúncios.
+- Pacotes FTB: recompensas por progresso, uma vez cada.
+  - Pack 1: **10 batalhas terrestres** vencidas.
+  - Pack 2: **20 batalhas terrestres** vencidas, depois do Pack 1.
+- Black Hand: bola de ouro rebalanceada para **400/450/500/550**; painel do
+  Barry sincronizado com os mesmos valores.
+- Auto-fire: sem penalidade de XP; **+10% de XP** quando o auto-fire está
+  desligado.
+- Stamina: refill de **20 HS** em batalhas terrestres e marítimas, sempre
+  restaurando pelo menos **10 pontos**.
+- Caixa de herói do mercador: **1150 HS**, disponível de quinta a domingo
+  (UTC no port).
+- Presente grátis do mercador: cooldown de **8 h**, resgatável em qualquer dia.
+
+### Removido
+
+- Dependência de IAP, anúncios, servidor e integrações sociais. No desktop
+  esses serviços são stubs em `src/Platform.Desktop`.
+
+### Documentação
+
+- `PESQUISA-MONETIZACAO.md` e `README.md` atualizados com as decisões do port.
