@@ -59,8 +59,10 @@ Observações:
 - No **Stash CNY**, além dos 3315 HS: se o herói 54 nunca foi encontrado, ele é
   desbloqueado; caso contrário, são dadas **1500 almas de herói** (`1503 - 3`).
 - **Gold ball rebalanceado:** o Black Hand pagava 4.000–5.000 ouro por 30 HS;
-  com packs a ~20–25 ouro/HS isso virava ouro infinito. Agora paga
-  **450/500/550** (esperado 500), abaixo de 30 × 19,6 = 588. Ver §11.
+  com packs a ~20–25 ouro/HS isso virava ouro infinito. Agora custa **50 HS** e
+  paga **450/500/550** (esperado 500). Previsões antigas salvas no save
+  (3.000–5.000) são regeneradas ao abrir o navio, então não pagam mais o valor
+  antigo. Ver §11.
 
 ### 2.2 Pacotes “First Time Buyer” (FTB)
 
@@ -112,24 +114,27 @@ fantasma** no mapa. Código: `BlackHandGacha.SetUpANewGacha`,
 `EconomyData.GetCostForBlackHand`, `VomitBallManager`.
 
 São **3 bolas por rodada** (recurso, ouro, herói/arma). Cada bola é comprada
-individualmente; comprar as três custa **480 HS**.
+individualmente; comprar as três custa **500 HS**.
 
 | Bola | Tipo | Custo HS | Conteúdo |
 | --- | --- | ---: | --- |
 | Recurso | `GACHATYPE.Resource` | **100** | 80 unidades de 1 recurso aleatório (madeira, pregos, corda ou pano) |
-| Ouro | `GACHATYPE.Gold` | **30** | 450, 500 ou 550 de ouro (1/3 cada) |
+| Ouro | `GACHATYPE.Gold` | **50** | 450, 500 ou 550 de ouro (1/3 cada) |
 | Herói ou arma | `GACHATYPE.WeaponOrHero` | **350** | herói ou arma do pool raro |
-| **Total (3 bolas)** | | **480** | |
+| **Total (3 bolas)** | | **500** | |
 
 Detalhes:
 
 - `GetCostForBlackHand`: `WeaponOrHero = 175*2 = 350`, `Hero = 350`,
-  `Weapon = 350`, `Gold = 15*2 = 30`, `Resource = 25*4 = 100`.
+  `Weapon = 350`, `Gold = 25*2 = 50`, `Resource = 25*4 = 100`.
 - A bola de ouro **nunca** cai no tier Normal: `GetGoldSeed` sorteia 0–8 e só
   retorna Rare/VeryRare/UltraRare (450/500/550). Os valores foram reduzidos no
   desktop para a bola não virar loop com os packs em ouro (ver §11).
 - O painel do Barry (`ResourceGachaDisplay`) usa as mesmas constantes do prêmio,
   então mostra 450/500/550 — e não mais os 4.000–5.000 do build Android.
+- O pagamento usa a previsão salva (`bpred_Gold`), não a constante: por isso
+  `SetUpANewGacha` regenera qualquer previsão de ouro fora de 400–550 antes de
+  exibir as bolas.
 - A bola de recurso força `UltraRare` e sempre dá 80.
 - A primeira bola de herói/arma (`GachaC_GachaWeaponHero_Opened == 0` e índice 0)
   garante o **herói de índice 1, raro**.

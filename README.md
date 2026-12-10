@@ -128,6 +128,9 @@ PC battle shortcuts:
 - **Stamina:** rewarded ads are gone, so sea and land battles both offer the
   **20 HS** bar refill when stamina is too low. It always restores at least 10
   points.
+- **Black Hand:** the gold ball costs **50 HS** and pays **450/500/550 gold**.
+  Legacy saves that still hold the old 3,000–5,000 predictions are repaired
+  when Barry opens, so the old payout cannot happen again.
 - **Travelling merchant:** the shop opens every day after 3 raids attempted;
   the weekly hero box is still Thursday–Sunday (UTC). Locked FTB pack icons
   show a compact progress label (for example `7/10 BATTLES`), and the

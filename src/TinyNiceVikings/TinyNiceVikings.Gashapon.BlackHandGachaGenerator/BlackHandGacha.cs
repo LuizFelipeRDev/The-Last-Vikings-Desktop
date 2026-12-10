@@ -9,7 +9,7 @@ namespace TinyNiceVikings.Gashapon.BlackHandGachaGenerator;
 
 internal class BlackHandGacha
 {
-	// Desktop: 30 HS ~= 600-760 gold (1 HS ~= 20-25 gold).
+	// Desktop: 50 HS ~= 1.000-1.250 gold when bought (1 HS ~= 20-25 gold).
 	internal const int GoldRewardNormal = 400;
 
 	internal const int GoldRewardRare = 450;
@@ -60,6 +60,17 @@ internal class BlackHandGacha
 			Bpredict item3 = new Bpredict(gachaPair3);
 			player.checkInSystem.bpred_Hero.Add(item3);
 		}
+		// Older saves still hold gold predictions with the pre-rebalance
+		// values (3.000-5.000). They are paid from the saved pair, so repair
+		// any out-of-range reward before it reaches the shop.
+		for (int m = 0; m < player.checkInSystem.bpred_Gold.Count; m++)
+		{
+			GachaPair savedGold = player.checkInSystem.bpred_Gold[m].Gac;
+			if (savedGold.GetGachaType() == GACHATYPE.Gold && (savedGold.CountOrIndex < GoldRewardNormal || savedGold.CountOrIndex > GoldRewardUltraRare))
+			{
+				GetGold(savedGold);
+			}
+		}
 		gachapairs = new List<GachaPair>();
 		for (int l = 0; l < num; l++)
 		{
@@ -82,7 +93,7 @@ internal class BlackHandGacha
 	{
 		GP.SetGachaType(GACHATYPE.Gold);
 		GP.rarity_droptype = GetGoldSeed();
-		// Keep the max below 30 * 19.6 ~= 588 so this ball can't be a gold loop.
+		// Keep the max below 50 * 19.6 ~= 980 so this ball can't be a gold loop.
 		if (GP.rarity_droptype == RarityDropType.Normal)
 		{
 			GP.CountOrIndex = GoldRewardNormal;

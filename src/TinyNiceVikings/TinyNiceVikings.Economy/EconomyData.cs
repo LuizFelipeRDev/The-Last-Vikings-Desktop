@@ -57,7 +57,7 @@ internal class EconomyData
 			result *= 2;
 			break;
 		case GACHATYPE.Gold:
-			result = 15;
+			result = 25;
 			result *= 2;
 			break;
 		case GACHATYPE.Resource:

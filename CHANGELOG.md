@@ -4,6 +4,18 @@ Todas as mudanças relevantes do port desktop. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 semântico.
 
+## [Não lançado]
+
+### Corrigido
+
+- Black Hand: previsões de ouro antigas salvas no save (3.000–5.000) eram
+  pagas de verdade; agora são regeneradas ao abrir o navio e a bola paga
+  **450/500/550** de ouro.
+
+### Alterado
+
+- Black Hand: a bola de ouro passou de **30 HS** para **50 HS**.
+
 ## [0.1.0] - 2026-12-10
 
 Primeira versão jogável totalmente offline do port desktop.
