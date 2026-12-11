@@ -6,6 +6,13 @@ semântico.
 
 ## [Não lançado]
 
+### Adicionado
+
+- Primeira vitória terrestre em cada cidade: o painel de recompensa sorteia
+  **10 HS (60%)**, **20 HS (30%)** ou **30 HS (10%)**, mostrados numa faixa
+  escura abaixo dos três espaços. Cada cidade paga uma única vez e os três
+  espaços continuam recebendo as mesmas recompensas de antes.
+
 ### Corrigido
 
 - Black Hand: previsões de ouro antigas salvas no save (3.000–5.000) eram

@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using TinyNiceVikings.Annalytics.gpgs;
+using TinyNiceVikings.Economy;
 using TinyNiceVikings.Gashapon.GashaponCalculator;
 using TinyNiceVikings.HeroInfo;
 using TinyNiceVikings.Pets.InGame;
@@ -32,10 +34,18 @@ internal class GashaponPanelManager
 		{
 			gachagen.OverrideForLandBattle(herotypefound, IsHeroStone, pettypefound, _HeroSTonesFound);
 		}
+		if (IsForLandBattle && IsFirstLandBattleVictoryInCity(player, TownIndex, Wave))
+		{
+			gachagen.CaptureHackSilver = FirstCaptureHackSilverReward.Roll();
+		}
 		gashaponframe = new GashaponFrame(gachagen);
 		if (IsForLandBattle)
 		{
 			player.BattleCompleteGiveGacha(gachagen, Wave, TownIndex);
+			if (gachagen.CaptureHackSilver > 0)
+			{
+				player.inventory.Gipc(gachagen.CaptureHackSilver, PCSource.CompletingWave);
+			}
 			return;
 		}
 		player.achievements.BeatenStage(TownIndex, Wave);
@@ -75,6 +85,20 @@ internal class GashaponPanelManager
 			result = true;
 		}
 		return result;
+	}
+
+	private static bool IsFirstLandBattleVictoryInCity(Player player, int TownIndex, int Wave)
+	{
+		if (Wave < 0 || Wave >= player.trophy_andworldprogress.trophiesandprogress_FullWave.Count)
+		{
+			return false;
+		}
+		RelicStatus[] relicstatuses = player.trophy_andworldprogress.trophiesandprogress_FullWave[Wave].relicstatuses;
+		if (TownIndex < 0 || TownIndex >= relicstatuses.Length)
+		{
+			return false;
+		}
+		return relicstatuses[TownIndex].TimesThisLandBattleBeaten == 1;
 	}
 
 	private void Finish()

@@ -335,6 +335,7 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
 | Loot Cave | Túnel do Tempo | **100 HS** | todo 11º giro (§4.1) |
+| Primeira vitória terrestre | painel de recompensa da cidade | 10 / 20 / 30 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
 
 Detalhes:
 
@@ -345,6 +346,13 @@ Detalhes:
 - No evento idle, a conta `NumberOfRewardsCollectedEvar % 10 == 0` sempre cai em
   `num2 = 1`, então o prêmio é **1 HS** (o código permite 1–10, mas o caminho
   usado dá 1).
+- A primeira vitória terrestre em cada cidade (por onda) sorteia HS ponderado:
+  **10 HS em 60%**, **20 HS em 30%** e **30 HS em 10%**. Vale só quando
+  `TimesThisLandBattleBeaten` chega a **1**, então recapturar uma cidade perdida
+  não paga de novo. O valor aparece numa faixa escura abaixo dos três espaços de
+  recompensa (`CaptureHackSilverBanner`), sem ocupar nem alterar os três slots.
+  Os três slots do painel já vêm sempre preenchidos (ouro, recurso e
+  herói/pet/recrutas), então não há espaço livre para recursos extras.
 - **PvP não dá HS.** Recompensas de PvP são só recursos/ouro.
 - **Achievements não dão HS** (só ouro/recursos).
 - **World boss** não foi encontrado dando HS.

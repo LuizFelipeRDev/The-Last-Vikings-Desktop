@@ -42,6 +42,12 @@ internal class GachaGen
 
 	public bool IsLandBattleGacha;
 
+	/// <summary>
+	/// HackSilver shown under the reward panel when this land battle captured a
+	/// city for the first time. Zero means no extra banner.
+	/// </summary>
+	public int CaptureHackSilver;
+
 	public void GenerateGacha(Player player, int TownIndex, int Wave)
 	{
 		IsLandBattleGacha = false;

@@ -18,6 +18,8 @@ internal class GashaponFrame : GameObject
 
 	private int Activated;
 
+	private CaptureHackSilverBanner capturehacksilverbanner;
+
 	public GashaponFrame(GachaGen gachagen)
 	{
 		DrawRect = new Rectangle(0, 0, 184, 91);
@@ -36,6 +38,10 @@ internal class GashaponFrame : GameObject
 			{
 				miniframes[i] = new GashaponMiniFrame((GashaponCategories)i, gachagen);
 			}
+		}
+		if (gachagen.CaptureHackSilver > 0)
+		{
+			capturehacksilverbanner = new CaptureHackSilverBanner(gachagen.CaptureHackSilver);
 		}
 	}
 
@@ -60,6 +66,10 @@ internal class GashaponFrame : GameObject
 		for (int i = 0; i < 3; i++)
 		{
 			miniframes[i].UpdateMiniFrame(DeltaTime, vLocation + Offset);
+		}
+		if (capturehacksilverbanner != null)
+		{
+			capturehacksilverbanner.Update(DeltaTime);
 		}
 		if (Activated < 3)
 		{
@@ -99,6 +109,10 @@ internal class GashaponFrame : GameObject
 				miniframes[2].BigFrame.DrawRect = new Rectangle(112, 540, 43, 51);
 			}
 			miniframes[j].postdraw(pointspritebatch, vLocation + Offset);
+		}
+		if (capturehacksilverbanner != null)
+		{
+			capturehacksilverbanner.Draw(pointspritebatch, vLocation + Offset);
 		}
 	}
 }
