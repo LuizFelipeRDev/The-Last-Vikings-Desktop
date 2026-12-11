@@ -7,6 +7,7 @@ using SEngine.Localization;
 using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Iap;
 using TinyNiceVikings.PremiumCurrency;
+using TinyNiceVikings.VikingCharacters.VillagePeople.TravellingMerchent;
 
 namespace TinyNiceVikings.TownMenu.CampFire.TravellingMerchantObjectReveal.IAP_View;
 
@@ -42,13 +43,14 @@ internal class IAP_Spcial_Heading : GameObject
 		vikingptype = _vikingptype;
 		if (vikingptype == VikingsPType.FirstTimeBuyerPack_t05)
 		{
-			// Desktop: the pack is a progress reward, not a real-money offer.
+			// Desktop: first pack, the Wolf pet reward for 10 land battles.
 			Text = "LEVEL MILESTONE!";
 			TextTwo = "10 LEVELS CLEARED!";
 		}
 		else if (vikingptype == VikingsPType.SecondTimeBuyerPack_t09)
 		{
-			Text = "LEVEL MILESTONE!";
+			// Desktop: repeatable supply pack; the milestone updates per claim.
+			Text = "SUPPLY PACK!";
 			TextTwo = "20 LEVELS CLEARED!";
 		}
 		else
@@ -68,7 +70,13 @@ internal class IAP_Spcial_Heading : GameObject
 	{
 		AlphaCycle(0.3f, 1f, 0.7f);
 		UpdateColours(DeltaTime);
-		if (HasMadePurchase && !PremiumCurrencyManager.PremiumOverlayactive && ((vikingptype == VikingsPType.SecondTimeBuyerPack_t09 && player.petinventory.petstatuses[1].GetUnlcoked()) || (vikingptype == VikingsPType.FirstTimeBuyerPack_t05 && player.travellingmerchentData.HasPurchasedFTBP0)))
+		if (!IsSuccess && vikingptype == VikingsPType.SecondTimeBuyerPack_t09)
+		{
+			TextTwo = TravellingSalesmanScheduler.GetNextSupplyPackLevelRequirement(player) + " LEVELS CLEARED!";
+		}
+		if (HasMadePurchase && !PremiumCurrencyManager.PremiumOverlayactive
+			&& ((vikingptype == VikingsPType.FirstTimeBuyerPack_t05 && player.travellingmerchentData.HasPurchasedFTBP0)
+				|| vikingptype == VikingsPType.SecondTimeBuyerPack_t09))
 		{
 			Text = "REWARD CLAIMED!!";
 			TextTwo = Localization.GetText(2160);

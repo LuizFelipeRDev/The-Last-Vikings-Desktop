@@ -16,6 +16,13 @@ semântico.
 
 - Black Hand: a bola de ouro passou de **30 HS** para **50 HS**.
 - Loot Cave: a chance de ganhar **250 ouro** caiu de **10%** para **5%**.
+- Mercador viajante: o **pacote do pet (lobo)** virou o primeiro resgate, na
+  vitória 10, com **500 ouro**, **400 almas** e **600 HS** (antes eram 5.000
+  ouro e 1.200 HS). O pacote de suprimentos (25 madeira/pregos/corda/pano,
+  250 ouro e 250 HS) passou a ser **repetível** a cada 10 vitórias a partir da
+  vitória 20.
+- Save v63: a migração mantém o pet já adquirido e reinicia a contagem do
+  pacote de suprimentos no novo formato.
 
 ## [0.1.0] - 2026-12-10
 

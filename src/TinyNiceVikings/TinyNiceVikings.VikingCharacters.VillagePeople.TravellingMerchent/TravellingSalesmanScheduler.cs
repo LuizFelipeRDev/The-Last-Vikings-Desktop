@@ -13,9 +13,13 @@ internal class TravellingSalesmanScheduler
 	internal static int Tm = 8;
 
 	// Desktop: the FTB packs are progress rewards, not real-money purchases.
+	// The first pack is the Wolf pet reward; the second is the repeatable
+	// supply pack that unlocks every SupplyPackRepeatInterval land battles.
 	internal const int FirstPackLevelRequirement = 10;
 
 	internal const int SecondPackLevelRequirement = 20;
+
+	internal const int SupplyPackRepeatInterval = 10;
 
 	public bool ShowingTravelingSalesManGuy;
 
@@ -31,16 +35,14 @@ internal class TravellingSalesmanScheduler
 		{
 			ShowingTravelingSalesManGuy = true;
 			travellingguy_textbox_displayhandler = new TravellingGuyMessageDisplayHandler();
-			bool firstPackClaimed = player.travellingmerchentData.HasPurchasedFTBP0 || player.travellingmerchentData.IAPIndexesPurchased.Contains(0);
-			bool secondPackClaimed = player.travellingmerchentData.IAPIndexesPurchased.Contains(1);
-			if (!firstPackClaimed && player.stats.LandBattlesWon >= FirstPackLevelRequirement)
-			{
-				ForceLootList(ShopIconType.FTBP01, player, ref travellingguy_textbox_displayhandler);
-				flag = true;
-			}
-			else if (firstPackClaimed && !secondPackClaimed && player.stats.LandBattlesWon >= SecondPackLevelRequirement)
+			if (!IsPetPackClaimed(player) && player.stats.LandBattlesWon >= FirstPackLevelRequirement)
 			{
 				ForceLootList(ShopIconType.FTBP02, player, ref travellingguy_textbox_displayhandler);
+				flag = true;
+			}
+			else if (IsSupplyPackReady(player))
+			{
+				ForceLootList(ShopIconType.FTBP01, player, ref travellingguy_textbox_displayhandler);
 				flag = true;
 			}
 			mbox = new Mbox(player);
@@ -77,12 +79,43 @@ internal class TravellingSalesmanScheduler
 		}
 	}
 
+	internal static bool IsPetPackClaimed(Player player)
+	{
+		return player.travellingmerchentData.HasPurchasedFTBP0
+			|| player.travellingmerchentData.IAPIndexesPurchased.Contains(0);
+	}
+
+	internal static int GetSupplyPacksClaimed(Player player)
+	{
+		int claimed = 0;
+		for (int i = 0; i < player.travellingmerchentData.IAPIndexesPurchased.Count; i++)
+		{
+			if (player.travellingmerchentData.IAPIndexesPurchased[i] == 1)
+			{
+				claimed++;
+			}
+		}
+		return claimed;
+	}
+
+	internal static int GetNextSupplyPackLevelRequirement(Player player)
+	{
+		return SecondPackLevelRequirement + SupplyPackRepeatInterval * GetSupplyPacksClaimed(player);
+	}
+
+	internal static bool IsSupplyPackReady(Player player)
+	{
+		return IsPetPackClaimed(player)
+			&& player.stats.LandBattlesWon >= GetNextSupplyPackLevelRequirement(player);
+	}
+
 	public void ForceLootList(ShopIconType IAPType, Player player, ref TravellingGuyMessageDisplayHandler travellingguy_textbox_displayhandler)
 	{
 		switch (IAPType)
 		{
-		case ShopIconType.FTBP01:
+		case ShopIconType.FTBP02:
 		{
+			// First pack: Wolf pet, unlocks at 10 land battles.
 			tmcd tmcd2 = new tmcd();
 			int pc = 0;
 			LootList values = tmcd2.GetValues(0, ref pc);
@@ -92,8 +125,9 @@ internal class TravellingSalesmanScheduler
 			TravellingMerchantRevealManager.CanRevealSomething = true;
 			break;
 		}
-		case ShopIconType.FTBP02:
+		case ShopIconType.FTBP01:
 		{
+			// Repeatable supply pack, unlocks every 10 land battles from 20.
 			tmcd tmcd3 = new tmcd();
 			int pc2 = 0;
 			LootList values2 = tmcd3.GetValues(1, ref pc2);

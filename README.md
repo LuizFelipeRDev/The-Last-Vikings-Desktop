@@ -135,9 +135,12 @@ PC battle shortcuts:
   chance, and every **11th spin** grants **100 HS** instead of the rolled
   prize (otherwise it gives 5/10/20 resources).
 - **Travelling merchant:** the shop opens every day after 3 raids attempted;
-  the weekly hero box is still Thursday–Sunday (UTC). Locked FTB pack icons
-  show a compact progress label (for example `7/10 BATTLES`), and the
-  merchant's dialogue says how many land battles are still needed.
+  the weekly hero box is still Thursday–Sunday (UTC). The first FTB pack is the
+  **Wolf pet** at 10 land-battle wins (500 gold, 400 hero souls and 600 HS).
+  After that, a **repeatable supply pack** (25 wood/nails/rope/cloth + 250 gold
+  + 250 HS) unlocks at 20 wins and again every 10 wins. Locked pack icons show
+  a compact progress label (for example `7/10 BATTLES` or `22/30 BATTLES`), and
+  the merchant's dialogue says how many land battles are still needed.
 
 ## Save files
 

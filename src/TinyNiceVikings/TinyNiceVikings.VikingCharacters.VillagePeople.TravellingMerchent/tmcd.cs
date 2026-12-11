@@ -35,22 +35,22 @@ internal class tmcd
 		switch (Pindex)
 		{
 		case 0:
-			pc = 0;
+			// Desktop: first milestone pack (Wolf pet), unlocks at 10 land battles.
+			pc = 600;
+			lootList = new LootList(UseCon: true);
+			lootList.AddLootEntry(LootType.Gold, 500);
+			lootList.AddLootEntry(LootType.heroSoul, 400);
+			lootList.AddLootEntry(LootType.Pet, 1);
+			break;
+		case 1:
+			// Desktop: repeatable supply pack, unlocks every 10 land battles from 20.
+			pc = 250;
 			lootList = new LootList(UseCon: true);
 			lootList.AddLootEntry(LootType.Wood, 25);
 			lootList.AddLootEntry(LootType.Nails, 25);
 			lootList.AddLootEntry(LootType.Rope, 25);
 			lootList.AddLootEntry(LootType.Cloth, 25);
 			lootList.AddLootEntry(LootType.Gold, 250);
-			pc = 700 - (50 + pc);
-			break;
-		case 1:
-			pc = 100;
-			lootList = new LootList(UseCon: true);
-			lootList.AddLootEntry(LootType.Gold, 5000);
-			lootList.AddLootEntry(LootType.heroSoul, 400);
-			lootList.AddLootEntry(LootType.Pet, 1);
-			pc = 1400 - (100 + pc);
 			break;
 		}
 		return lootList;

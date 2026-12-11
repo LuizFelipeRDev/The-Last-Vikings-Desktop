@@ -112,14 +112,12 @@ internal class IAPViewManager
 
 	private static bool CanClaimPack(Player player, VikingsPType pack)
 	{
-		bool firstPackClaimed = player.travellingmerchentData.HasPurchasedFTBP0 || player.travellingmerchentData.IAPIndexesPurchased.Contains(0);
 		if (pack == VikingsPType.SecondTimeBuyerPack_t09)
 		{
-			return firstPackClaimed
-				&& !player.travellingmerchentData.IAPIndexesPurchased.Contains(1)
-				&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement;
+			// Desktop: repeatable supply pack, every 10 land battles from 20.
+			return TravellingSalesmanScheduler.IsSupplyPackReady(player);
 		}
-		return !firstPackClaimed
+		return !TravellingSalesmanScheduler.IsPetPackClaimed(player)
 			&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement;
 	}
 

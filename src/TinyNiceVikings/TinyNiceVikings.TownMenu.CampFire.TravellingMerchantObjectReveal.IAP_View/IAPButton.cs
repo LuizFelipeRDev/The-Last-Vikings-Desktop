@@ -12,6 +12,8 @@ internal class IAPButton : GameObject
 
 	private VikingsPType packtype;
 
+	private int requiredLevels;
+
 	private bool IsActive;
 
 	public IAPButton(TravellingGuyMessageDisplayHandler displayhandler)
@@ -30,11 +32,17 @@ internal class IAPButton : GameObject
 		{
 			packtype = VikingsPType.SecondTimeBuyerPack_t09;
 		}
+		requiredLevels = (packtype == VikingsPType.SecondTimeBuyerPack_t09)
+			? TravellingSalesmanScheduler.SecondPackLevelRequirement
+			: TravellingSalesmanScheduler.FirstPackLevelRequirement;
 	}
 
 	public bool UpdateIAPButton(Player player, bool Exiting, Vector2 Offset, float DeltaTime)
 	{
 		bool flag = false;
+		requiredLevels = (packtype == VikingsPType.SecondTimeBuyerPack_t09)
+			? TravellingSalesmanScheduler.GetNextSupplyPackLevelRequirement(player)
+			: TravellingSalesmanScheduler.FirstPackLevelRequirement;
 		textclr.AlphaCycle(0.4f, 1f, 0.7f);
 		textclr.UpdateColours(DeltaTime);
 		if (IsActive && player.player.touchinput.MultiTouchTapArray[0].X >= 0f && !Exiting && Offset.Y == 0f)
@@ -63,9 +71,6 @@ internal class IAPButton : GameObject
 		Draw(pointspritebatch, AssetContainer.UISheet, Offset);
 		if (IsActive)
 		{
-			int requiredLevels = (packtype == VikingsPType.SecondTimeBuyerPack_t09)
-				? TravellingSalesmanScheduler.SecondPackLevelRequirement
-				: TravellingSalesmanScheduler.FirstPackLevelRequirement;
 			TextFunctions.DrawJustifiedText("CLAIM", textclr.scale, vLocation + new Vector2(0f, -65f) + Offset, textclr.GetColour(), textclr.fAlpha, AssetContainer.PixelFont, pointspritebatch);
 			TextFunctions.DrawJustifiedText("LEVEL " + requiredLevels, textclr.scale, vLocation + textclr.vLocation + Offset, textclr.GetColour(), textclr.fAlpha, AssetContainer.PixelFont, pointspritebatch);
 		}

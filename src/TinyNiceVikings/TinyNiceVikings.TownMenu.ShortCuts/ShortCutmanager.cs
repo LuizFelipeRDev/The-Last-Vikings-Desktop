@@ -170,12 +170,11 @@ internal class ShortCutmanager
 
 	private static bool IsBuyerPackReady(Player player)
 	{
-		if (!player.travellingmerchentData.HasPurchasedFTBP0)
+		if (!TravellingSalesmanScheduler.IsPetPackClaimed(player))
 		{
 			return player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement;
 		}
-		return !player.travellingmerchentData.IAPIndexesPurchased.Contains(1)
-			&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement;
+		return TravellingSalesmanScheduler.IsSupplyPackReady(player);
 	}
 
 	private static void CheckForDaily(Player player)

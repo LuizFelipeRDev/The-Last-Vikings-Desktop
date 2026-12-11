@@ -36,6 +36,20 @@ internal class TravellingMerchentData
 		NumberOfRaidsAttemptedOnLastPurchase = (int)player.stats.TotalRaidsAttempted;
 	}
 
+	// Desktop: v63 swapped the first FTB pack (now the Wolf pet pack) with the
+	// repeatable supply pack. Normalise saves created before the swap so the
+	// pet is kept and the supply pack counts from zero.
+	public void MigrateToSwappedPacks()
+	{
+		bool petClaimed = IAPIndexesPurchased.Contains(1);
+		IAPIndexesPurchased.Clear();
+		HasPurchasedFTBP0 = petClaimed;
+		if (petClaimed)
+		{
+			IAPIndexesPurchased.Add(0);
+		}
+	}
+
 	public int GetNextIAPIndex()
 	{
 		bool flag = false;

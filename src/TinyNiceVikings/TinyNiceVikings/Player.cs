@@ -406,6 +406,7 @@ internal class Player
 				break;
 			case VikingsPType.FirstTimeBuyerPack_t05:
 			{
+				// Desktop: first milestone pack, unlocks at 10 land battles and grants the Wolf pet.
 				tmcd tmcd2 = new tmcd();
 				int pc2 = 0;
 				travellingmerchentData.HasPurchasedFTBP0 = true;
@@ -418,14 +419,21 @@ internal class Player
 				{
 					inventory.Gipc(pc2, PCSource.FTBP);
 				}
+				if (petinventory.EquipedPets.Count == 0)
+				{
+					petinventory.EquipThisPet(PETTYPE.Wolf, this);
+				}
 				tmcd2.Set(ref travellingmerchentData.IAPIndexesPurchased);
 				travellingmerchentData.NumberOfLandBattlesWonOnLastPurchase = stats.LandBattlesWon;
 				travellingmerchentData.NumberOfRaidsAttemptedOnLastPurchase = (int)stats.TotalRaidsAttempted;
+				HintManager.ShowHintAbovePetShop = true;
 				SetMerch = true;
+				IAPViewManager.JustMadePurchaselOfFTB = true;
 				break;
 			}
 			case VikingsPType.SecondTimeBuyerPack_t09:
 			{
+				// Desktop: repeatable supply pack, unlocks every 10 land battles from 20.
 				tmcd tmcd = new tmcd();
 				int pc = 0;
 				LootList values = tmcd.GetValues(1, ref pc);
@@ -437,14 +445,9 @@ internal class Player
 				{
 					inventory.Gipc(pc, PCSource.FTBP);
 				}
-				if (petinventory.EquipedPets.Count == 0)
-				{
-					petinventory.EquipThisPet(PETTYPE.Wolf, this);
-				}
 				tmcd.Set(ref travellingmerchentData.IAPIndexesPurchased);
 				travellingmerchentData.NumberOfLandBattlesWonOnLastPurchase = stats.LandBattlesWon;
 				travellingmerchentData.NumberOfRaidsAttemptedOnLastPurchase = (int)stats.TotalRaidsAttempted;
-				HintManager.ShowHintAbovePetShop = true;
 				SetMerch = true;
 				IAPViewManager.JustMadePurchaselOfFTB = true;
 				break;
@@ -1108,6 +1111,13 @@ internal class Player
 		if (_out > 61)
 		{
 			Game1.timemanager.LoadTimeDifferences(reader);
+		}
+		if (_out <= 62)
+		{
+			// Desktop v63 swapped the first FTB pack (now the Wolf pet pack)
+			// with the repeatable supply pack. Rebuild the purchase list so
+			// saves created before the swap keep the pet and the new order.
+			travellingmerchentData.MigrateToSwappedPacks();
 		}
 		if (_out <= 38)
 		{

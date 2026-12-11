@@ -64,27 +64,33 @@ internal class ShopIcon : GameObject
 			middlepiece.SetAllColours(num, num, num);
 			break;
 		case ShopIconType.FTBP01:
+			// Desktop: repeatable supply pack, unlocks every 10 battles from 20.
 			middlepiece.DrawRect = new Rectangle(518, 100, 36, 34);
 			if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowMerchantForFirstTime)
 			{
 				Blocked = true;
 				middlepiece.SetAllColours(num, num, num);
 			}
-			else if (player.travellingmerchentData.HasPurchasedFTBP0)
+			else if (!TravellingSalesmanScheduler.IsPetPackClaimed(player))
 			{
 				Blocked = true;
-				Tick.bActive = true;
 				middlepiece.SetAllColours(num, num, num);
+				ProgressText = "PET PACK FIRST";
 			}
-			else if (player.stats.LandBattlesWon < TravellingSalesmanScheduler.FirstPackLevelRequirement)
+			else
 			{
-				Blocked = true;
-				middlepiece.SetAllColours(num, num, num);
-				ProgressText = player.stats.LandBattlesWon + "/" + TravellingSalesmanScheduler.FirstPackLevelRequirement + " BATTLES";
+				int nextRequirement = TravellingSalesmanScheduler.GetNextSupplyPackLevelRequirement(player);
+				if (player.stats.LandBattlesWon < nextRequirement)
+				{
+					Blocked = true;
+					middlepiece.SetAllColours(num, num, num);
+					ProgressText = player.stats.LandBattlesWon + "/" + nextRequirement + " BATTLES";
+				}
 			}
 			break;
 		case ShopIconType.FTBP02:
 		{
+			// Desktop: first pack, the Wolf pet reward for 10 land battles.
 			ExMiddlePiece = new AnimatedGameObject();
 			int Farmes = 0;
 			Weapon weapon = Weapon.None;
@@ -99,26 +105,19 @@ internal class ShopIcon : GameObject
 				ExMiddlePiece.SetAllColours(num, num, num);
 				middlepiece.SetAllColours(num, num, num);
 			}
-			else if (player.petinventory.petstatuses[1].GetUnlcoked())
+			else if (TravellingSalesmanScheduler.IsPetPackClaimed(player))
 			{
 				Tick.bActive = true;
 				Blocked = true;
+				ExMiddlePiece.SetAllColours(num, num, num);
+				middlepiece.SetAllColours(num, num, num);
 			}
-			else if (!player.travellingmerchentData.HasPurchasedFTBP0
-				|| player.stats.LandBattlesWon < TravellingSalesmanScheduler.SecondPackLevelRequirement)
+			else if (player.stats.LandBattlesWon < TravellingSalesmanScheduler.FirstPackLevelRequirement)
 			{
 				Blocked = true;
 				ExMiddlePiece.SetAllColours(num, num, num);
 				middlepiece.SetAllColours(num, num, num);
-				ProgressText = player.travellingmerchentData.HasPurchasedFTBP0
-					? player.stats.LandBattlesWon + "/" + TravellingSalesmanScheduler.SecondPackLevelRequirement + " BATTLES"
-					: "PACK 1 FIRST";
-			}
-			if (Tick.bActive)
-			{
-				Blocked = true;
-				ExMiddlePiece.SetAllColours(num, num, num);
-				middlepiece.SetAllColours(num, num, num);
+				ProgressText = player.stats.LandBattlesWon + "/" + TravellingSalesmanScheduler.FirstPackLevelRequirement + " BATTLES";
 			}
 			break;
 		}

@@ -6,9 +6,9 @@ decompilado em `src/TinyNiceVikings` (build Android 1.4.0). Nomes de classes e
 campos aparecem entre crases para facilitar a busca no código.
 
 > Resumo: a única moeda premium é **HackSilver**. No desktop ela é comprada com
-> **ouro**, gasta em 6 lugares e ganha de forma limitada no jogo. Os **2 pacotes
-> FTB** viraram recompensas por 10/20 batalhas terrestres e os **3 anúncios**
-> continuam no-op.
+> **ouro**, gasta em 6 lugares e ganha de forma limitada no jogo. O **pacote do
+> pet** virou recompensa por 10 batalhas terrestres; o **pacote de suprimentos**
+> se repete a cada 10 batalhas a partir da 20. Os **3 anúncios** continuam no-op.
 
 ---
 
@@ -67,29 +67,36 @@ Observações:
 ### 2.2 Pacotes “First Time Buyer” (FTB)
 
 Entregues pelo **mercador viajante** (não são HS; são pacotes de conteúdo). No
-desktop não há compra em dinheiro: cada pacote virou uma **recompensa por
-progresso**, resgatável uma única vez.
+desktop não há compra em dinheiro: os pacotes viraram **recompensas por
+progresso**. O primeiro (pet) é resgatável uma única vez; o de suprimentos se
+repete a cada 10 batalhas terrestres.
 
-| Requisito | Pacote liberado |
-| --- | --- |
-| **10 batalhas terrestres vencidas** (`LandBattlesWon >= 10`) | `FirstTimeBuyerPack_t05` |
-| **20 batalhas terrestres vencidas** (`LandBattlesWon >= 20`), depois do primeiro | `SecondTimeBuyerPack_t09` |
+| Requisito | Pacote liberado | Repetível? |
+| --- | --- | --- |
+| **10 batalhas terrestres vencidas** (`LandBattlesWon >= 10`) | `FirstTimeBuyerPack_t05` (pet) | Não, uma vez |
+| **20 batalhas terrestres vencidas** (`LandBattlesWon >= 20`), depois do pacote do pet | `SecondTimeBuyerPack_t09` (suprimentos) | **Sim**, a cada 10 batalhas |
 
 | Pacote interno | SKU | Conteúdo |
 | --- | --- | --- |
-| `FirstTimeBuyerPack_t05` | `...google.ftb.t10_hard` | 25 madeira, 25 pregos, 25 corda, 25 pano, 250 ouro, **650 HS** |
-| `SecondTimeBuyerPack_t09` | `...google.ftb.t09_hard` | 5000 ouro, 400 almas, 1 pet, **1200 HS**; equipa o lobo (Wolf) se não houver pet |
+| `FirstTimeBuyerPack_t05` | `...google.ftb.t10_hard` | 500 ouro, 400 almas, 1 pet (lobo/Wolf), **600 HS**; equipa o lobo se não houver pet |
+| `SecondTimeBuyerPack_t09` | `...google.ftb.t09_hard` | 25 madeira, 25 pregos, 25 corda, 25 pano, 250 ouro, **250 HS** |
 
-- Valores vêm de `tmcd.GetValues(0)` / `GetValues(1)`: `700-(50+0)=650` e
-  `1400-(100+100)=1200` HS.
+- Valores vêm de `tmcd.GetValues(0)` (pet: 600 HS) e `GetValues(1)`
+  (suprimentos: 250 HS).
+- O pacote de suprimentos é **repetível**: libera na vitória 20 e depois a cada
+  10 vitórias (20, 30, 40…). O próximo marco é
+  `SecondPackLevelRequirement + 10 × compras já feitas`; a contagem usa os
+  índices `1` em `IAPIndexesPurchased`.
 - O ícone do pacote fica **cinza** até o requisito e mostra um progresso
-  compacto embaixo do ícone (`7/10 BATTLES`; o segundo mostra `PACK 1 FIRST`
-  ou `12/20 BATTLES`). O painel mostra o título “LEVEL MILESTONE”, o texto
+  compacto embaixo do ícone (`7/10 BATTLES`; o de suprimentos mostra
+  `PET PACK FIRST` ou `22/30 BATTLES`). O painel mostra o título, o texto
   “N LEVELS CLEARED” e o botão **CLAIM / LEVEL N**.
 - O resgate usa o mesmo crédito do `Player.Bx` (`IAPManager.Ix`), sem loja e sem
-  chamar o IAP; o pacote não pode ser resgatado duas vezes.
-- Os limites ficam em `TravellingSalesmanScheduler.FirstPackLevelRequirement` e
-  `SecondPackLevelRequirement` (10 e 20); mude ali para rebalancear.
+  chamar o IAP. O pacote do pet só pode ser resgatado uma vez; o de suprimentos
+  pode ser resgatado de novo ao atingir o próximo marco.
+- Os limites ficam em `TravellingSalesmanScheduler.FirstPackLevelRequirement`,
+  `SecondPackLevelRequirement` e `SupplyPackRepeatInterval` (10, 20 e 10);
+  mude ali para rebalancear.
 - Ao atingir o marco, além do balão do mercador, aparece o atalho
   `SHORTCUT.Nomad_IAP` na barra (`Nomad_HasBuyerPack`), que abre direto o pacote.
 - A loja do mercador abre **todo dia** (o NPC aparece depois de 3 raids
@@ -171,7 +178,7 @@ domingo**. Código: `Mbox`, `SpendSomeHackSilverButton`.
 | Item | Custo HS | Resultado |
 | --- | ---: | --- |
 | Caixa de herói da semana | **1150** | 1 herói da lista da semana, nível 2 ou 3 |
-| Pacotes FTB | 10/20 batalhas terrestres | ver §2.2 |
+| Pacotes FTB | 10 (pet) / 20+ (suprimentos) batalhas terrestres | ver §2.2 |
 
 - `Mbox.Cost = 1150`; o botão chama `inventory.Spc(1150, PcLoc.MerchantHeroBox)`.
 - A lista de heróis muda por semana (`mbps`, 6 opções por semana).

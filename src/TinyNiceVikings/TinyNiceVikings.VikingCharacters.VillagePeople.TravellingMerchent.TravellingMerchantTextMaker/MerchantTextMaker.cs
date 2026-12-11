@@ -23,11 +23,11 @@ internal class MerchantTextMaker
 		// advertise a real-money discount for them.
 		if (travellingmerchanttextboxhandler.apytype == VikingsPType.FirstTimeBuyerPack_t05)
 		{
-			return "YOU CLEARED 10 LEVELS! CLAIM YOUR REWARD!";
+			return "YOU CLEARED 10 LEVELS! CLAIM YOUR WOLF REWARD!";
 		}
 		if (travellingmerchanttextboxhandler.apytype == VikingsPType.SecondTimeBuyerPack_t09)
 		{
-			return "YOU CLEARED 20 LEVELS! CLAIM YOUR REWARD!";
+			return "A NEW SUPPLY PACK IS READY! CLAIM YOUR REWARD!";
 		}
 		string text = Localization.GetText(2347);
 		if (travellingmerchanttextboxhandler.PremiumCurrency > 0)
@@ -145,12 +145,11 @@ internal class MerchantTextMaker
 
 	private static bool IsFtbpOfferAvailable(Player player)
 	{
-		if (!player.travellingmerchentData.HasPurchasedFTBP0)
+		if (!TravellingSalesmanScheduler.IsPetPackClaimed(player))
 		{
 			return player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement;
 		}
-		return !player.petinventory.petstatuses[1].GetUnlcoked()
-			&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement;
+		return TravellingSalesmanScheduler.IsSupplyPackReady(player);
 	}
 
 	internal static string GetText(SalesmanMessageType salesman_wares_Type, Player player)
@@ -281,14 +280,14 @@ internal class MerchantTextMaker
 				break;
 			}
 		}
-		else if (!player.travellingmerchentData.HasPurchasedFTBP0)
+		else if (!TravellingSalesmanScheduler.IsPetPackClaimed(player))
 		{
 			int remaining = TravellingSalesmanScheduler.FirstPackLevelRequirement - player.stats.LandBattlesWon;
-			result = "Win " + remaining + " more land battles to claim my first pack!";
+			result = "Win " + remaining + " more land battles to claim my wolf pack!";
 		}
-		else if (!player.petinventory.petstatuses[1].GetUnlcoked())
+		else if (!TravellingSalesmanScheduler.IsSupplyPackReady(player))
 		{
-			int remaining = TravellingSalesmanScheduler.SecondPackLevelRequirement - player.stats.LandBattlesWon;
+			int remaining = TravellingSalesmanScheduler.GetNextSupplyPackLevelRequirement(player) - player.stats.LandBattlesWon;
 			result = "Win " + remaining + " more land battles to claim my next pack!";
 		}
 		else

@@ -74,18 +74,16 @@ internal class TownShortcut_OverrideManager
 		case SHORTCUT.Nomad_IAP:
 			ForceToThisMenuState = MenuState.CampFire;
 			ForceOpenNomad = false;
-			if (!player.travellingmerchentData.HasPurchasedFTBP0
+			if (!TravellingSalesmanScheduler.IsPetPackClaimed(player)
 				&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.FirstPackLevelRequirement)
 			{
 				ForceOpenNomad = true;
-				ForceThisNomadSubMenu = ShopIconType.FTBP01;
+				ForceThisNomadSubMenu = ShopIconType.FTBP02;
 			}
-			else if (player.travellingmerchentData.HasPurchasedFTBP0
-				&& !player.travellingmerchentData.IAPIndexesPurchased.Contains(1)
-				&& player.stats.LandBattlesWon >= TravellingSalesmanScheduler.SecondPackLevelRequirement)
+			else if (TravellingSalesmanScheduler.IsSupplyPackReady(player))
 			{
 				ForceOpenNomad = true;
-				ForceThisNomadSubMenu = ShopIconType.FTBP02;
+				ForceThisNomadSubMenu = ShopIconType.FTBP01;
 			}
 			break;
 		case SHORTCUT.Nomad_MonsterBox:
