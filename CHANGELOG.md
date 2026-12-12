@@ -15,6 +15,10 @@ semântico.
 
 ### Corrigido
 
+- Portão na batalha terrestre: depois do primeiro acerto, o alvo já atingido
+  (invisível, mas ainda ativo) consumia os cliques seguintes. Com isso só um
+  viking disparava. Agora cada clique, `Space` ou `E` acerta o próximo alvo e
+  **cada membro da tripulação dispara uma vez**.
 - Herói da cidade: agora o personagem que anda pela cidade é o **herói
   selecionado**, não mais sempre o Eric. Ao partir para uma expedição o herói da
   cidade é ocultado, então ele não aparece duplicado com o herói que salta no

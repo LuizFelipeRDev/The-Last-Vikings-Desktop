@@ -148,6 +148,10 @@ PC battle shortcuts:
 
 ## Desktop fixes
 
+- Gate targets in the beach battle: a target that was already hit stays active
+  only while fading out, but it used to swallow the following clicks. After the
+  first shot no other viking could fire. Now each click, `Space` or `E` hits the
+  next target, so every crew member fires once.
 - The hero walking around the town is now the **selected hero** instead of
   always Eric. When a raid starts, the town hero is hidden while the same hero
   jumps into the boat, so the hero never appears twice. Changing or evolving the
