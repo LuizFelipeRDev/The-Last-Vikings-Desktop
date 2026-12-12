@@ -25,7 +25,7 @@ internal class menuStateManager
 
 	public void UpdatemenuStateManager(Player player, float DeltaTime)
 	{
-		menupositionhandler.UpdateMenuPositionHandler(player.player.touchinput, player);
+		menupositionhandler.UpdateMenuPositionHandler(player.player.touchinput, player, DeltaTime);
 		screenheadingmanager.UpdateScreenHeadingManager(DeltaTime);
 	}
 

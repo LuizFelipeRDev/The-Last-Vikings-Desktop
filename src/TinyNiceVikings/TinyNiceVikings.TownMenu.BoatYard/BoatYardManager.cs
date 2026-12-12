@@ -54,7 +54,7 @@ internal class BoatYardManager
 	public void UpdateBoatYardManager(TouchInput touchinput, float DeltaTime, Player player, HeroManager heromanager, WorldCharacterManager worldcharactermanager)
 	{
 		boatyardguy.UpdateBoatYardGuy(DeltaTime);
-		bool flag = false;
+		bool flag = TownShopFocusManager.ConsumeRequest(TownShopKind.BoatYardBoatHouse);
 		if (!OverlayIsActive && ShopIsOpen)
 		{
 			if (heromanager.LastButtonPressed == ButtonType.Yes)

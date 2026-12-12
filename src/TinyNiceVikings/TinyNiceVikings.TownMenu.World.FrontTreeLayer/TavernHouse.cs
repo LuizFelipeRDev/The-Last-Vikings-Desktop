@@ -49,13 +49,23 @@ internal class TavernHouse : GameObject
 
 	public bool CheckTavernForClicks(Player player)
 	{
-		bool result = false;
-		if (player.petinventory.IsShopOpen(player) && menuStateManager.menustate == MenuState.TownHub && !FlagSettings.HideTavernLadyText && !ShortCutmanager.IsInShop && Math.Abs(Sengine.WorldOriginandScale.X - Sengine.TargetWorldOriginandScale.X) < 15f && player.player.touchinput.ReleaseTapArray[0].X > 0f)
+		if (!CanOpen(player) || !(player.player.touchinput.ReleaseTapArray[0].X > 0f))
 		{
-			Vector2 vector = RenderMath.TranslateWorldOffsetDistanceToScreenSpace(AnimatedTavernLight);
-			result = MathStuff.CheckPointCollision(CollisionFromCentre: false, vector - AnimatedTavernLight.DrawOrigin * scale, scale, (int)((float)AnimatedTavernLight.DrawRect.Width * 1.5f), Sengine.ScreenRatioUpwardsMultiplier.Y * (float)AnimatedTavernLight.DrawRect.Height, player.player.touchinput.ReleaseTapArray[0]);
+			return false;
 		}
-		return result;
+		Vector2 vector = RenderMath.TranslateWorldOffsetDistanceToScreenSpace(AnimatedTavernLight);
+		return MathStuff.CheckPointCollision(CollisionFromCentre: false, vector - AnimatedTavernLight.DrawOrigin * scale, scale, (int)((float)AnimatedTavernLight.DrawRect.Width * 1.5f), Sengine.ScreenRatioUpwardsMultiplier.Y * (float)AnimatedTavernLight.DrawRect.Height, player.player.touchinput.ReleaseTapArray[0]);
+	}
+
+	internal bool CanOpen(Player player)
+	{
+		return player.petinventory.IsShopOpen(player) && menuStateManager.menustate == MenuState.TownHub && !FlagSettings.HideTavernLadyText && !ShortCutmanager.IsInShop && Math.Abs(Sengine.WorldOriginandScale.X - Sengine.TargetWorldOriginandScale.X) < 15f;
+	}
+
+	internal Rectangle GetFocusScreenRect()
+	{
+		RenderMath.TranslateWorldOffsetDistanceToScreenSpace(AnimatedTavernLight, out var TopLeft, out var BottomRight);
+		return new Rectangle((int)TopLeft.X, (int)TopLeft.Y, (int)(BottomRight.X - TopLeft.X), (int)(BottomRight.Y - TopLeft.Y));
 	}
 
 	public void DrawTavernHouse(SpriteBatch pointspritebatch)

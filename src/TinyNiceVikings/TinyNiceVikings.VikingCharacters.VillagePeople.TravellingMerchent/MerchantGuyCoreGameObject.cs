@@ -108,7 +108,11 @@ internal class MerchantGuyCoreGameObject : GameObject
 		{
 			textbox.UpdateTextBoxWithAnchor(DeltaTime);
 		}
-		if (TownShortcut_OverrideManager.ForceOpenNomad)
+		if (TownShopFocusManager.ConsumeRequest(TownShopKind.CampFireMerchant))
+		{
+			flag = true;
+		}
+		else if (TownShortcut_OverrideManager.ForceOpenNomad)
 		{
 			Vector2 vector = RenderMath.TranslateWorldSpaceToScreenSpace(vLocation);
 			if (vector.X < 1000f && vector.X > 100f && vector.Y < 768f)
@@ -170,6 +174,13 @@ internal class MerchantGuyCoreGameObject : GameObject
 			}
 		}
 		return flag;
+	}
+
+	internal static Rectangle GetFocusScreenRect()
+	{
+		Vector2 anchor = RenderMath.TranslateWorldSpaceToScreenSpace(new Vector2(-200f, 0f));
+		float scale = 3f;
+		return new Rectangle((int)(anchor.X - 29f * scale), (int)(anchor.Y - 58f * scale), (int)(58f * scale), (int)(58f * scale));
 	}
 
 	public void DrawMerchantGuyCoreGameObject(SpriteBatch pointspritebatch)

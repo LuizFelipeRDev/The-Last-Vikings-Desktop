@@ -8,17 +8,26 @@ teclado cobre a navegação principal.
 
 | Tecla | Ação |
 | --- | --- |
-| `←` | Vai para a tela anterior da cidade |
-| `→` | Vai para a próxima tela da cidade |
+| `←` | Marca a loja anterior na tela; na borda, vai para a tela anterior |
+| `→` | Marca a próxima loja na tela; na borda, vai para a próxima tela |
+| `E` | Abre a loja marcada pela mira |
 | `↑` / `↓` | Rola painéis verticais abertos (detalhes de herói, mapa, listas, seleção de armas etc.) |
 | `A` / `D` | Arrasta a tela lateralmente, como um dedo (rolagem fina) |
 | `Espaço` | Toca no ponto onde o mouse está |
 | `Esc` / botão direito | Volta / fecha a tela aberta |
 
-As setas `←` e `→` trocam de tela mesmo sem segurar o botão do mouse. `A` e `D`
-continuam existindo para rolagem lateral contínua em painéis que precisam de
-arrasto livre. `↑` e `↓` simulam o arrasto vertical do dedo: para ver o que está
-**acima**, pressione `↑`.
+As setas `←` e `→` primeiro movem uma mira dourada entre as lojas físicas da
+tela: casa de recrutamento e taverna no centro da cidade, estaleiro no cais e
+mercador viajante na fogueira. A primeira seta marca a loja mais próxima do lado
+para onde você está indo; ao chegar numa tela vindo da direita, a loja mais à
+direita já aparece marcada. Só quando a mira está na última loja daquele lado é
+que a mesma tecla troca de tela. `E` abre a loja marcada.
+
+A mira some quando o mouse se move, quando uma loja ou painel está aberto e
+durante tutoriais ou transições de câmera. `A` e `D` continuam existindo para
+rolagem lateral contínua em painéis que precisam de arrasto livre. `↑` e `↓`
+simulam o arrasto vertical do dedo: para ver o que está **acima**, pressione
+`↑`.
 
 ## Batalha de navegação (mar)
 

@@ -18,7 +18,8 @@ internal class PotionTavernManager
 
 	public void UpdatePotionTavernManager(WorldManager_Menu worldmanager, Player player, float DeltaTime, HeroManager heromanager, BarLady barlady, RecruitGuy recruitguy)
 	{
-		if (!PlayerIsInPotionShop && worldmanager.treelayermanager.tavernhouse.CheckTavernForClicks(player))
+		bool flag = TownShopFocusManager.ConsumeRequest(TownShopKind.TownHubTavern);
+		if (!PlayerIsInPotionShop && (worldmanager.treelayermanager.tavernhouse.CheckTavernForClicks(player) || (flag && worldmanager.treelayermanager.tavernhouse.CanOpen(player))))
 		{
 			ShortCutmanager.TappedPetSHop = true;
 			ShortCutmanager.IsInShop = true;

@@ -34,8 +34,9 @@ internal class MenuPositionHandler
 		BlockMenuDrag = false;
 	}
 
-	public void UpdateMenuPositionHandler(TouchInput touchinput, Player player)
+	public void UpdateMenuPositionHandler(TouchInput touchinput, Player player, float DeltaTime)
 	{
+		TownShopFocusManager.BeginFrame(menuStateManager.menustate, player, DeltaTime);
 		if (TownShortcut_OverrideManager.ForceToThisMenuState != MenuState.None)
 		{
 			Vector2 screenOriginForThisScreenType = ScreenOriginData.GetScreenOriginForThisScreenType(TownShortcut_OverrideManager.ForceToThisMenuState);
@@ -69,6 +70,10 @@ internal class MenuPositionHandler
 		}
 		if (!AutoTransitionActive)
 		{
+			if (TryKeyboardShopActivation(player))
+			{
+				return;
+			}
 			if (TryKeyboardMenuNavigation(player))
 			{
 				return;
@@ -110,6 +115,20 @@ internal class MenuPositionHandler
 	}
 
 	/// <summary>
+	/// E opens the shop currently marked by the keyboard focus. The request is
+	/// consumed by the manager that owns that shop, so the normal tutorial and
+	/// availability guards keep working.
+	/// </summary>
+	private bool TryKeyboardShopActivation(Player player)
+	{
+		if (!PC_KeyState.E_PressedThisFrame)
+		{
+			return false;
+		}
+		return TownShopFocusManager.TryRequestOpenFocusedShop(player);
+	}
+
+	/// <summary>
 	/// Left/Right (and the arrow keys) move one town screen at a time, so the
 	/// town can be browsed without holding a mouse drag. A/D still emulates the
 	/// drag itself for panels that need free sideways scrolling.
@@ -133,8 +152,16 @@ internal class MenuPositionHandler
 		{
 			return false;
 		}
+		if (TownShopFocusManager.IsFocusAllowed(player) && TownShopFocusManager.MoveFocus(movingRight, player))
+		{
+			return true;
+		}
 		MenuState menuState = GetMenuStateNextToThisOne(movingRight, menuStateManager.menustate);
 		menuState = ApplyMenuRestrictions(menuState, player);
+		if (!menuStateManager.AreTheseTheSameState(menuState, menuStateManager.menustate))
+		{
+			TownShopFocusManager.PrepareForScreenSwitch(movingRight);
+		}
 		if (menuStateManager.lastmenustate == MenuState.CampFire && MusicManager.CurrentlyPlayingSong == SongTitle.IntroTrack)
 		{
 			MusicManager.BeginFadeOut(2f, SongTitle.RandomMenu);

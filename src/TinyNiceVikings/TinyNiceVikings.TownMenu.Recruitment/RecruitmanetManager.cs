@@ -72,7 +72,7 @@ internal class RecruitmanetManager
 		potionmanager.UpdatePotionTavernManager(worldmanager, player, DeltaTime, heromanager, barlady, recruitguy);
 		if (!OverlayIsActive && StoreIsOpen && !PotionTavernManager.PlayerIsInPotionShop)
 		{
-			bool flag = false;
+			bool flag = TownShopFocusManager.ConsumeRequest(TownShopKind.TownHubWeaponHut);
 			if (heromanager.LastButtonPressed == ButtonType.Yes)
 			{
 				flag = true;

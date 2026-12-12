@@ -8,7 +8,9 @@ semântico.
 
 ### Adicionado
 
-- Navegação por teclado na cidade: `←`/`→` trocam de tela e `↑`/`↓` rolam
+- Navegação por teclado na cidade: `←`/`→` movem uma mira dourada entre as
+  lojas físicas da tela (casa de recrutamento, taverna, estaleiro e mercador
+  viajante) e só trocam de tela na borda; `E` abre a loja marcada. `↑`/`↓` rolam
   painéis verticais (detalhes de herói, mapa, listas e seleção de armas). `A`/`D`
   continuam rolando a tela lateralmente. A lista completa de teclas está em
   `CONTROLES-TECLADO.md`.

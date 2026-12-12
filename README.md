@@ -98,7 +98,8 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | E / Q | Fire weapon (sea battle) |
 | E (sea battle) | Enter the city when a port is in the clickable area |
 | Click / E / Space (gate) | Hit the gate target without aiming |
-| Left / Right | Previous / next town screen |
+| Left / Right | Move the town shop focus, then previous / next town screen |
+| E (town) | Open the shop marked by the gold reticle |
 | Up / Down | Scroll a vertical panel (hero details, map, weapon lists) |
 | A / D | Drag the screen sideways (free scrolling) |
 | Escape / Right-click | Back / close menu (also skips the intro cutscene) |
@@ -113,9 +114,11 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 
 The original game has no keyboard movement: it is a touch game. Mouse drags are
 translated into the same swipe gestures the Android build used. Space emulates a
-tap at the cursor. In the town, `Left` and `Right` switch screens directly and
-`Up`/`Down` scroll vertical panels, so the town can be browsed without holding
-the mouse. `A` and `D` still emulate the horizontal drag for free scrolling.
+tap at the cursor. In the town, `Left` and `Right` first move a pulsing gold
+reticle between the physical shops of the current screen and only switch screens
+at the edges; `E` opens the marked shop. `Up`/`Down` scroll vertical panels, so
+the town can be browsed without holding the mouse. `A` and `D` still emulate the
+horizontal drag for free scrolling.
 
 The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
 

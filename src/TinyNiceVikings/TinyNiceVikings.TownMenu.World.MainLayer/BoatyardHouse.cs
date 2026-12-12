@@ -29,6 +29,17 @@ internal class BoatyardHouse : GameObject
 	{
 	}
 
+	internal static Rectangle GetFocusScreenRect()
+	{
+		float zDepth = SceneData.ZDepthOfFrontTrees;
+		Vector2 horizonOffset = Sengine.ZoomOrigin - Sengine.ReferenceScreenRes * 0.5f;
+		horizonOffset *= zDepth / (1f - zDepth);
+		Vector2 anchor = RenderMath.TranslateWorldOffsetDistanceToScreenSpace(BoatHouseLocation + horizonOffset, 1f - zDepth);
+		float scale = SceneData.PixelScale;
+		Vector2 drawOrigin = new Vector2((float)BoatHouseRect.Width * 0.5f, BoatHouseRect.Height);
+		return new Rectangle((int)(anchor.X - drawOrigin.X * scale), (int)(anchor.Y - drawOrigin.Y * scale), (int)((float)BoatHouseRect.Width * scale), (int)((float)BoatHouseRect.Height * scale));
+	}
+
 	public void DrawBoatyardHouse(SpriteBatch pointspritebatch)
 	{
 		WorldOffsetDistanceDraw(pointspritebatch, AssetContainer.SpriteSheet, CheckCull: false);

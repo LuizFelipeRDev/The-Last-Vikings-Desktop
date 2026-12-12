@@ -619,6 +619,7 @@ internal class MenuManager
 		{
 			returnfromraidmanager.DrawReturnFromRaidManager(pointspritebatch, player);
 		}
+		TownShopFocusManager.Draw(pointspritebatch, player);
 		worldcharactermanager.DrawWorldCharacterManager(pointspritebatch);
 		townuimanager.DrawTownUIManager(pointspritebatch);
 		worldmanager.PostDrawWorld(pointspritebatch);

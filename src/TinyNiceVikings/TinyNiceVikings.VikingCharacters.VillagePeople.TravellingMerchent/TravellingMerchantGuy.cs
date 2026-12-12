@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using TinyNiceVikings.MerchantShop;
 using TinyNiceVikings.TownMenu.CampFire;
@@ -21,6 +22,8 @@ internal class TravellingMerchantGuy
 	internal static TravellingGuyMessageDisplayHandler travellingmerchanttextboxhandler;
 
 	private bool MerchantGuyIsActive;
+
+	internal static bool MerchantIsPresent;
 
 	private MerchantTimeDisplay merchanttimedisplay;
 
@@ -83,6 +86,12 @@ internal class TravellingMerchantGuy
 		{
 			merchantobject.SayThis(MerchantTextMaker.GetText(travellingmerchanttextboxhandler.salesmanMessageType, player));
 		}
+		MerchantIsPresent = MerchantGuyIsActive;
+	}
+
+	internal static Rectangle GetMerchantFocusRect()
+	{
+		return MerchantGuyCoreGameObject.GetFocusScreenRect();
 	}
 
 	public void UpdateTravellingMerchantGuy(float DeltaTime, Player player, TravellingMerchantRevealManager merchantreveal)
