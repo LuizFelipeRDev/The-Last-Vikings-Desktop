@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using SEngine.Input;
 using TinyNiceVikings.Game.AttackButton;
 using TinyNiceVikings.Game.Camera;
 using TinyNiceVikings.Game.Colossus;
@@ -178,6 +180,35 @@ internal class TownAttackIconManager
 			if (flag2)
 			{
 				gamecameramanager.CancelZoomOutForTownIcon();
+			}
+			// Keyboard-only sailing: E enters the city that is currently in the
+			// clickable area, using the same target as a tap. The icon closest
+			// to the centre of the screen is chosen when several are available.
+			if (!GameIsOver && PC_KeyState.E_PressedThisFrame)
+			{
+				TownAttackIcon_O closestIcon = null;
+				float closestDistance = float.MaxValue;
+				for (int num3 = 0; num3 < townattackicons.Count; num3++)
+				{
+					if (townattackicons[num3].CanBeEnteredWithKeyboard())
+					{
+						float distance = Math.Abs(townattackicons[num3].vLocation.X - 512f);
+						if (distance < closestDistance)
+						{
+							closestDistance = distance;
+							closestIcon = townattackicons[num3];
+						}
+					}
+				}
+				if (closestIcon != null)
+				{
+					closestIcon.EnterTownWithKeyboard();
+					result = true;
+					if (GameTutorialChecker.GameTutorialState == GameTutorialState.SelectFirstPortToBattle)
+					{
+						player.annalyicsSaveFlags.TappedTownAttackIcon();
+					}
+				}
 			}
 		}
 		return result;

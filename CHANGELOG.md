@@ -8,6 +8,12 @@ semântico.
 
 ### Adicionado
 
+- Navegação por teclado na cidade: `←`/`→` trocam de tela e `↑`/`↓` rolam
+  painéis verticais (detalhes de herói, mapa, listas e seleção de armas). `A`/`D`
+  continuam rolando a tela lateralmente. A lista completa de teclas está em
+  `CONTROLES-TECLADO.md`.
+- Batalha de navegação: quando um porto entra na área clicável, `E` entra na
+  cidade usando o mesmo alvo de um toque.
 - Primeira vitória terrestre em cada cidade: o painel de recompensa sorteia
   **10 HS (60%)**, **20 HS (30%)** ou **30 HS (10%)**, mostrados numa faixa
   escura abaixo dos três espaços. Cada cidade paga uma única vez e os três

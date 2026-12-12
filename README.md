@@ -95,10 +95,12 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | Mouse | Acts as a finger: click buttons, drag to swipe/scroll |
 | Space | Click / tap at the mouse cursor |
 | Space (sea battle) | Hold the ROW button |
-| E | Fire weapon (sea battle) |
+| E / Q | Fire weapon (sea battle) |
+| E (sea battle) | Enter the city when a port is in the clickable area |
 | Click / E / Space (gate) | Hit the gate target without aiming |
-| Left / A | Drag the screen right (previous town menu) |
-| Right / D | Drag the screen left (next town menu) |
+| Left / Right | Previous / next town screen |
+| Up / Down | Scroll a vertical panel (hero details, map, weapon lists) |
+| A / D | Drag the screen sideways (free scrolling) |
 | Escape / Right-click | Back / close menu (also skips the intro cutscene) |
 | F11 | Toggle fullscreen |
 | P | Debug pause |
@@ -111,13 +113,17 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 
 The original game has no keyboard movement: it is a touch game. Mouse drags are
 translated into the same swipe gestures the Android build used. Space emulates a
-tap at the cursor, and the arrow keys / `A` and `D` emulate a horizontal drag so
-the town menu can be navigated without holding the mouse button.
+tap at the cursor. In the town, `Left` and `Right` switch screens directly and
+`Up`/`Down` scroll vertical panels, so the town can be browsed without holding
+the mouse. `A` and `D` still emulate the horizontal drag for free scrolling.
+
+The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
 
 PC battle shortcuts:
 
 - In the sea battle, hold `Space` to work the ROW button (release it to choose
-  the option) and press `E` to fire.
+  the option) and press `E` or `Q` to fire. When a port enters the clickable
+  area, `E` also enters that city.
 - In the beach battle, the town gate has spinning targets. Any click, `Space`
   press or `E` press hits the next target without having to aim at it.
 

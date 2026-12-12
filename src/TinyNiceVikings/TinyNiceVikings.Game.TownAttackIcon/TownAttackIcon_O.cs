@@ -155,6 +155,21 @@ internal class TownAttackIcon_O : GameObject
 		return result;
 	}
 
+	internal bool CanBeEnteredWithKeyboard()
+	{
+		return bActive
+			&& whiteline.bActive
+			&& !BlockThisIcon
+			&& !elementscontainer.IsBlockedForTutorial
+			&& vLocation.X > 0f
+			&& vLocation.X < 900f;
+	}
+
+	internal void EnterTownWithKeyboard()
+	{
+		BeachBattleManager.townnameUnderAttack = townname;
+	}
+
 	public void Deactivate()
 	{
 		Deactivating = true;

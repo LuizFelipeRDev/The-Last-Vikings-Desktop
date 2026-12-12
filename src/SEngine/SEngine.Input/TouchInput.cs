@@ -95,6 +95,8 @@ public class TouchInput
 
 	private const float DesktopKeyboardDragScreenWidthsPerSecond = 0.9f;
 
+	private const float DesktopKeyboardDragScreenHeightsPerSecond = 0.9f;
+
 	private int CurrentNumberofTouchesThisFrame;
 
 	private int releasecounter;
@@ -396,19 +398,31 @@ public class TouchInput
 		desktopMouseWasDown = false;
 		desktopSpaceWasDown = false;
 
-		// Left/A drags the screen to the right (moves the view left), matching
-		// the mouse drag direction. Right/D does the opposite.
-		float direction = 0f;
-		if (keyboardState.IsKeyDown(Keys.Left) || keyboardState.IsKeyDown(Keys.A))
+		// A/D drags the screen sideways (previous/next menu); Up/Down drags it
+		// vertically so vertically scrolling panels (hero details, map, weapon
+		// lists) can be read without the mouse. The arrow keys are handled by
+		// the town menu as discrete left/right navigation instead.
+		float directionX = 0f;
+		if (keyboardState.IsKeyDown(Keys.A))
 		{
-			direction += 1f;
+			directionX += 1f;
 		}
-		if (keyboardState.IsKeyDown(Keys.Right) || keyboardState.IsKeyDown(Keys.D))
+		if (keyboardState.IsKeyDown(Keys.D))
 		{
-			direction -= 1f;
+			directionX -= 1f;
+		}
+		float directionY = 0f;
+		if (keyboardState.IsKeyDown(Keys.Up))
+		{
+			// Dragging the finger down reveals the content above it.
+			directionY += 1f;
+		}
+		if (keyboardState.IsKeyDown(Keys.Down))
+		{
+			directionY -= 1f;
 		}
 
-		bool dragActive = direction != 0f;
+		bool dragActive = directionX != 0f || directionY != 0f;
 		if (!dragActive && !desktopKeyboardDragWasActive)
 		{
 			desktopKeyboardDragTouchThisFrame = false;
@@ -424,9 +438,11 @@ public class TouchInput
 		}
 		else if (dragActive)
 		{
-			float step = Math.Min(DeltaTime, 0.05f) * Game1.ScreenResolution.X * DesktopKeyboardDragScreenWidthsPerSecond;
-			desktopKeyboardDragLocation.X += direction * step;
+			float elapsed = Math.Min(DeltaTime, 0.05f);
+			desktopKeyboardDragLocation.X += directionX * elapsed * Game1.ScreenResolution.X * DesktopKeyboardDragScreenWidthsPerSecond;
+			desktopKeyboardDragLocation.Y += directionY * elapsed * Game1.ScreenResolution.Y * DesktopKeyboardDragScreenHeightsPerSecond;
 			desktopKeyboardDragLocation.X = MathHelper.Clamp(desktopKeyboardDragLocation.X, 0f, Math.Max(0f, Game1.ScreenResolution.X - 1f));
+			desktopKeyboardDragLocation.Y = MathHelper.Clamp(desktopKeyboardDragLocation.Y, 0f, Math.Max(0f, Game1.ScreenResolution.Y - 1f));
 			dragState = TouchLocationState.Moved;
 		}
 		else

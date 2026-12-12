@@ -69,6 +69,10 @@ internal class MenuPositionHandler
 		}
 		if (!AutoTransitionActive)
 		{
+			if (TryKeyboardMenuNavigation(player))
+			{
+				return;
+			}
 			if (touchinput.DragActive && Sengine.WorldOriginandScale.Y > ScreenOriginData.DefaultY - 0.0001f)
 			{
 				PlayerIsDragging = true;
@@ -95,86 +99,147 @@ internal class MenuPositionHandler
 				{
 					menuState = GetMenuStateNextToThisOne(MovingRight: false, menuStateManager.menustate);
 				}
-				if (player.stats.TotalRaidsAttempted == 0)
-				{
-					switch (menuState)
-					{
-					case MenuState.BoatYard:
-						menuState = ((menuStateManager.menustate != MenuState.Pier) ? MenuState.Pier : MenuState.CampFire);
-						break;
-					case MenuState.TownHub:
-						menuState = MenuState.CampFire;
-						break;
-					}
-				}
-				else if (player.stats.TotalRaidsAttempted == 1 && menuStateManager.menustate == MenuState.BoatYard && menuState == MenuState.CampFire)
-				{
-					menuState = MenuState.BoatYard;
-				}
-				if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowHintAboveBoatShop && menuState != MenuState.BoatYard && menuStateManager.menustate == MenuState.BoatYard)
-				{
-					menuState = MenuState.BoatYard;
-				}
-				if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipWeapon)
-				{
-					if (menuStateManager.menustate == MenuState.Pier && menuState == MenuState.BoatYard)
-					{
-						menuState = MenuState.Pier;
-					}
-					if (menuStateManager.menustate == MenuState.Recruitment)
-					{
-						menuState = MenuState.Recruitment;
-					}
-				}
-				if (!player.stats.PVPIsUnlocked && menuStateManager.menustate == MenuState.Options && menuState == MenuState.Vault)
-				{
-					menuState = MenuState.Options;
-				}
-				if ((TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowBarry || TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipHero_Seqyn_SeaBattle) && menuStateManager.menustate == MenuState.Pier && menuState == MenuState.BoatYard)
-				{
-					menuState = MenuState.Pier;
-				}
-				if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipHero_Seqyn_SeaBattle && menuStateManager.menustate == MenuState.CampFire)
-				{
-					switch (menuState)
-					{
-					case MenuState.TownHub:
-						menuState = MenuState.CampFire;
-						break;
-					case MenuState.BoatYard:
-						menuState = MenuState.Pier;
-						break;
-					}
-				}
-				if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowMerchantForFirstTime)
-				{
-					if (menuStateManager.menustate == MenuState.Pier && menuState == MenuState.BoatYard)
-					{
-						menuState = MenuState.CampFire;
-					}
-					else if (menuStateManager.menustate == MenuState.CampFire && menuState != MenuState.CampFire)
-					{
-						menuState = MenuState.CampFire;
-					}
-				}
-				if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.GoToFirstLandBattle && menuStateManager.menustate == MenuState.Pier && menuState != MenuState.Pier)
-				{
-					menuState = MenuState.Pier;
-				}
-				MenuCameraManager.GoToState(menuState);
-				MenuState menuState2 = menuState;
-				if (menuState2 != menuStateManager.menustate)
-				{
-					PierManager.ShowingPierFrechFromRaid = false;
-					menuStateManager.menustate = menuStateManager.GetThisStateToSetUpState(menuState);
-					SoundEffectsManager.PlaySpecificSound(SoundEffectType.SwitchPageInTown);
-				}
+				GoToMenuState(ApplyMenuRestrictions(menuState, player));
 				AutoTransitionActive = true;
 			}
 		}
 		else if (Sengine.WorldOriginandScale == Sengine.TargetWorldOriginandScale)
 		{
 			AutoTransitionActive = false;
+		}
+	}
+
+	/// <summary>
+	/// Left/Right (and the arrow keys) move one town screen at a time, so the
+	/// town can be browsed without holding a mouse drag. A/D still emulates the
+	/// drag itself for panels that need free sideways scrolling.
+	/// </summary>
+	private bool TryKeyboardMenuNavigation(Player player)
+	{
+		if (TownShortcut_OverrideManager.ForceToThisMenuState != MenuState.None || !IsHorizontalTownState(menuStateManager.menustate))
+		{
+			return false;
+		}
+		bool movingRight;
+		if (PC_KeyState.Right_Pressed)
+		{
+			movingRight = true;
+		}
+		else if (PC_KeyState.Left_Pressed)
+		{
+			movingRight = false;
+		}
+		else
+		{
+			return false;
+		}
+		MenuState menuState = GetMenuStateNextToThisOne(movingRight, menuStateManager.menustate);
+		menuState = ApplyMenuRestrictions(menuState, player);
+		if (menuStateManager.lastmenustate == MenuState.CampFire && MusicManager.CurrentlyPlayingSong == SongTitle.IntroTrack)
+		{
+			MusicManager.BeginFadeOut(2f, SongTitle.RandomMenu);
+		}
+		GoToMenuState(menuState);
+		AutoTransitionActive = true;
+		return true;
+	}
+
+	private static bool IsHorizontalTownState(MenuState state)
+	{
+		switch (state)
+		{
+		case MenuState.CampFire:
+		case MenuState.BoatYard:
+		case MenuState.Pier:
+		case MenuState.TownHub:
+		case MenuState.Options:
+		case MenuState.Vault:
+			return true;
+		default:
+			return false;
+		}
+	}
+
+	private static MenuState ApplyMenuRestrictions(MenuState menuState, Player player)
+	{
+		if (player.stats.TotalRaidsAttempted == 0)
+		{
+			switch (menuState)
+			{
+			case MenuState.BoatYard:
+				menuState = ((menuStateManager.menustate != MenuState.Pier) ? MenuState.Pier : MenuState.CampFire);
+				break;
+			case MenuState.TownHub:
+				menuState = MenuState.CampFire;
+				break;
+			}
+		}
+		else if (player.stats.TotalRaidsAttempted == 1 && menuStateManager.menustate == MenuState.BoatYard && menuState == MenuState.CampFire)
+		{
+			menuState = MenuState.BoatYard;
+		}
+		if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowHintAboveBoatShop && menuState != MenuState.BoatYard && menuStateManager.menustate == MenuState.BoatYard)
+		{
+			menuState = MenuState.BoatYard;
+		}
+		if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipWeapon)
+		{
+			if (menuStateManager.menustate == MenuState.Pier && menuState == MenuState.BoatYard)
+			{
+				menuState = MenuState.Pier;
+			}
+			if (menuStateManager.menustate == MenuState.Recruitment)
+			{
+				menuState = MenuState.Recruitment;
+			}
+		}
+		if (!player.stats.PVPIsUnlocked && menuStateManager.menustate == MenuState.Options && menuState == MenuState.Vault)
+		{
+			menuState = MenuState.Options;
+		}
+		if ((TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowBarry || TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipHero_Seqyn_SeaBattle) && menuStateManager.menustate == MenuState.Pier && menuState == MenuState.BoatYard)
+		{
+			menuState = MenuState.Pier;
+		}
+		if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipHero_Seqyn_SeaBattle && menuStateManager.menustate == MenuState.CampFire)
+		{
+			switch (menuState)
+			{
+			case MenuState.TownHub:
+				menuState = MenuState.CampFire;
+				break;
+			case MenuState.BoatYard:
+				menuState = MenuState.Pier;
+				break;
+			}
+		}
+		if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.ShowMerchantForFirstTime)
+		{
+			if (menuStateManager.menustate == MenuState.Pier && menuState == MenuState.BoatYard)
+			{
+				menuState = MenuState.CampFire;
+			}
+			else if (menuStateManager.menustate == MenuState.CampFire && menuState != MenuState.CampFire)
+			{
+				menuState = MenuState.CampFire;
+			}
+		}
+		if (TownTutorialManager.activetowntutorial == ActiveTownTutorial.GoToFirstLandBattle && menuStateManager.menustate == MenuState.Pier && menuState != MenuState.Pier)
+		{
+			menuState = MenuState.Pier;
+		}
+		return menuState;
+	}
+
+	private static void GoToMenuState(MenuState menuState)
+	{
+		MenuCameraManager.GoToState(menuState);
+		MenuState menuState2 = menuState;
+		if (menuState2 != menuStateManager.menustate)
+		{
+			PierManager.ShowingPierFrechFromRaid = false;
+			menuStateManager.menustate = menuStateManager.GetThisStateToSetUpState(menuState);
+			SoundEffectsManager.PlaySpecificSound(SoundEffectType.SwitchPageInTown);
 		}
 	}
 
