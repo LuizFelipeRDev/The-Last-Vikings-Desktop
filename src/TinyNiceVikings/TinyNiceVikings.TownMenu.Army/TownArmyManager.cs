@@ -110,32 +110,33 @@ internal class TownArmyManager
 		int num = boat.boatseats.Length;
 		List<Vector2> seatPositionsInWorldSpace = GameBoatUtil.GetSeatPositionsInWorldSpace(boat);
 		int num2 = Game1.Rnd.Next(0, seatPositionsInWorldSpace.Count);
+		Vector2 heroLocation = m_heroManager.herocharacter.vLocation;
 		if (player.herostatusinfo.PrimarySelectedHeroID == 0)
 		{
 			if (aicontrollers.Count > 0)
 			{
 				TownAIController townAIController = aicontrollers[0];
-				Rectangle heroPortraitRectangle = HeroData.GetHeroPortraitRectangle((HEROTYPE)player.herostatusinfo.PrimarySelectedHeroID, ref DrawWithThisTexture, player.herostatusinfo.herostatuses[player.herostatusinfo.PrimarySelectedHeroID].GetEvolutionLevel() > 0);
+				Rectangle heroPortraitRectangle = HeroData.GetHeroPortraitRectangle((HEROTYPE)player.herostatusinfo.PrimarySelectedHeroID, ref DrawWithThisTexture, player.herostatusinfo.herostatuses[player.herostatusinfo.PrimarySelectedHeroID].GetEvolutionLevel() == 1);
 				aicontrollers[0] = ReplaceWithExistingViking(new Character(heroPortraitRectangle, Game1.Rnd, SceneData.PixelScale), DrawWithThisTexture);
 				AddExistingViking(townAIController._characterRef, DrawWithThisTexture);
 			}
 			else
 			{
-				Rectangle heroPortraitRectangle2 = HeroData.GetHeroPortraitRectangle((HEROTYPE)player.herostatusinfo.PrimarySelectedHeroID, ref DrawWithThisTexture, player.herostatusinfo.herostatuses[player.herostatusinfo.PrimarySelectedHeroID].GetEvolutionLevel() > 0);
+				Rectangle heroPortraitRectangle2 = HeroData.GetHeroPortraitRectangle((HEROTYPE)player.herostatusinfo.PrimarySelectedHeroID, ref DrawWithThisTexture, player.herostatusinfo.herostatuses[player.herostatusinfo.PrimarySelectedHeroID].GetEvolutionLevel() == 1);
 				AddExistingViking(new Character(heroPortraitRectangle2, Game1.Rnd, SceneData.PixelScale), DrawWithThisTexture);
 			}
-			aicontrollers[0]._characterRef.vLocation = m_heroManager.herocharacter.vLocation;
+			aicontrollers[0]._characterRef.vLocation = heroLocation;
 			DontCullEric = true;
-			m_heroManager.EricSwitchToBoat(MakeVisable: true);
 			num2 = 0;
 			aicontrollers[0].texturetodrawherowith = DrawWithThisTexture;
 		}
 		else if (aicontrollers.Count == 0)
 		{
-			Rectangle heroPortraitRectangle3 = HeroData.GetHeroPortraitRectangle((HEROTYPE)player.herostatusinfo.PrimarySelectedHeroID, ref DrawWithThisTexture);
+			Rectangle heroPortraitRectangle3 = HeroData.GetHeroPortraitRectangle((HEROTYPE)player.herostatusinfo.PrimarySelectedHeroID, ref DrawWithThisTexture, player.herostatusinfo.herostatuses[player.herostatusinfo.PrimarySelectedHeroID].GetEvolutionLevel() == 1);
 			Character character = new Character(heroPortraitRectangle3, Game1.Rnd, SceneData.PixelScale);
 			character.texturePointer = DrawWithThisTexture;
 			AddExistingViking(character, DrawWithThisTexture);
+			aicontrollers[0]._characterRef.vLocation = heroLocation;
 			num2 = 0;
 		}
 		else
@@ -147,8 +148,10 @@ internal class TownArmyManager
 			aicontrollers[0] = ReplaceWithExistingViking(character2, DrawWithThisTexture);
 			aicontrollers[0].texturetodrawherowith = DrawWithThisTexture;
 			AddExistingViking(townAIController2._characterRef, DrawWithThisTexture);
+			aicontrollers[0]._characterRef.vLocation = heroLocation;
 			num2 = 0;
 		}
+		m_heroManager.HeroBoardedBoat(IsOnBoard: true);
 		int count = aicontrollers.Count;
 		if (num > 0 && count > 0)
 		{

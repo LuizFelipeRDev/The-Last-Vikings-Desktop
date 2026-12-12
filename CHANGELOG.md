@@ -15,6 +15,11 @@ semântico.
 
 ### Corrigido
 
+- Herói da cidade: agora o personagem que anda pela cidade é o **herói
+  selecionado**, não mais sempre o Eric. Ao partir para uma expedição o herói da
+  cidade é ocultado, então ele não aparece duplicado com o herói que salta no
+  navio. Trocar ou evoluir o herói atualiza o personagem ao sair da tela de
+  heróis.
 - Black Hand: previsões de ouro antigas salvas no save (3.000–5.000) eram
   pagas de verdade; agora são regeneradas ao abrir o navio e a bola paga
   **450/500/550** de ouro.

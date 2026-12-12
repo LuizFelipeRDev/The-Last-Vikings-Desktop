@@ -34,8 +34,15 @@ internal class HeroManager
 
 	private Texture2D texturetodrawherowith;
 
+	private readonly Player playerReference;
+
+	private int heroCharacterIndex = -1;
+
+	private bool heroCharacterIsEvolved;
+
 	public HeroManager(Player player)
 	{
+		playerReference = player;
 		MicroTextFrame = new GameObject();
 		MicroTextFrame.vLocation = new Vector2(120f, Sengine.ReferenceScreenRes.Y - 138f * Sengine.ScreenRatioUpwardsMultiplier.Y);
 		MicroTextFrame.DrawRect = new Rectangle(39, 111, 19, 12);
@@ -49,14 +56,14 @@ internal class HeroManager
 		Raidbtn.vLocation = new Vector2(150f, 675f);
 		IsInvisibleBecauseIsInBoat = false;
 		LastButtonPressed = ButtonType.None;
-		herocharacter = new Character(HeroData.GetHeroPortraitRectangle(HEROTYPE.EricBloodaxe, ref texturetodrawherowith, player.herostatusinfo.herostatuses[0].GetEvolutionLevel() == 1), Game1.Rnd, SceneData.PixelScale, 150f, 0.5f);
-		herocharacter.WillWorldOffsetDraw = true;
+		RefreshHeroCharacter();
 		DoTeleport = false;
 		herobuttonmanager = new HeroButtonManager();
 	}
 
 	public void SetNewLocation(MenuState previousLocation, MenuState newlocation, Player player)
 	{
+		RefreshHeroCharacter();
 		herocharacter.StopTalkingAndCloseTextBox(instantClose: true);
 		herobuttonmanager.textboxbuttonmanager.WaitingToActivateText = false;
 		Vector2 screenOriginForThisScreenType = ScreenOriginData.GetScreenOriginForThisScreenType(newlocation);
@@ -156,8 +163,39 @@ internal class HeroManager
 
 	public void ExitShop()
 	{
+		RefreshHeroCharacter();
 		herobuttonmanager.ExitShop(herocharacter);
 		ShortCutmanager.ExitShop();
+	}
+
+	private void RefreshHeroCharacter()
+	{
+		int heroIndex = playerReference.herostatusinfo.PrimarySelectedHeroID;
+		if (heroIndex < 0 || heroIndex >= playerReference.herostatusinfo.herostatuses.Length)
+		{
+			heroIndex = 0;
+		}
+		bool isEvolved = playerReference.herostatusinfo.herostatuses[heroIndex].GetEvolutionLevel() == 1;
+		if (herocharacter != null && heroIndex == heroCharacterIndex && isEvolved == heroCharacterIsEvolved)
+		{
+			return;
+		}
+		Vector2 location = herocharacter?.vLocation ?? Vector2.Zero;
+		Vector2 targetLocation = herocharacter?.TargetLocation ?? Vector2.Zero;
+		float walkSpeed = herocharacter?.WalkSpeed ?? 150f;
+		float frameRateMultiplier = herocharacter?.frameRateMultiplier ?? 0.5f;
+		heroCharacterIndex = heroIndex;
+		heroCharacterIsEvolved = isEvolved;
+		herocharacter = new Character(HeroData.GetHeroPortraitRectangle((HEROTYPE)heroIndex, ref texturetodrawherowith, isEvolved), Game1.Rnd, SceneData.PixelScale, walkSpeed, frameRateMultiplier);
+		herocharacter.WillWorldOffsetDraw = true;
+		herocharacter.vLocation = location;
+		herocharacter.TargetLocation = targetLocation;
+		if (herobuttonmanager != null)
+		{
+			// The old character (and its speech bubble) is gone, so the button manager
+			// must not keep waiting on it until a new bubble is set up.
+			herobuttonmanager.textboxbuttonmanager.IsWaitingForInput = false;
+		}
 	}
 
 	public void StopUsingButtonTextAndSayOtherText(string NewText)
@@ -167,9 +205,9 @@ internal class HeroManager
 		herocharacter.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, NewText, "XXXXXXXXXXXXXXXXXXXXXXXXXXX");
 	}
 
-	public void EricSwitchToBoat(bool MakeVisable)
+	public void HeroBoardedBoat(bool IsOnBoard)
 	{
-		IsInvisibleBecauseIsInBoat = MakeVisable;
+		IsInvisibleBecauseIsInBoat = IsOnBoard;
 		MicroTextFrame.SetAlpha(0f);
 		herocharacter.StopTalkingAndCloseTextBox(instantClose: true);
 	}

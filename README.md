@@ -146,6 +146,13 @@ PC battle shortcuts:
   strip under the three reward slots and is paid only once per city; the three
   regular slots are untouched.
 
+## Desktop fixes
+
+- The hero walking around the town is now the **selected hero** instead of
+  always Eric. When a raid starts, the town hero is hidden while the same hero
+  jumps into the boat, so the hero never appears twice. Changing or evolving the
+  selected hero updates the town character when the hero screen is closed.
+
 ## Save files
 
 The port keeps the Android save format, including its encryption. Saves live in
