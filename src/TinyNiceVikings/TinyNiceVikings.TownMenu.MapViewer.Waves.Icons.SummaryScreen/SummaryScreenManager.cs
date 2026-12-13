@@ -65,6 +65,11 @@ internal class SummaryScreenManager
 					if (!PressedPlayLandBattle)
 					{
 						flag = player.stam.UseStamina(costForPlay);
+						if (flag)
+						{
+							// Spending stamina reopens the Loot Cave.
+							TunnelOfTimeDesktopRules.OnStaminaSpent(player);
+						}
 					}
 				}
 				if (flag)

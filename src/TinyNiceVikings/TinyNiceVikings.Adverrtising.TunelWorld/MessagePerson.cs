@@ -53,7 +53,7 @@ internal class MessagePerson
 		MainGuy.UpdateCharacter(DeltaTime);
 		if (GoldMode)
 		{
-			UpdateGoldModeMessage(DeltaTime);
+			UpdateGoldModeMessage(DeltaTime, player);
 			return result;
 		}
 		if (WaitingToBringBackOnButtons)
@@ -134,7 +134,7 @@ internal class MessagePerson
 		return result;
 	}
 
-	private void UpdateGoldModeMessage(float DeltaTime)
+	private void UpdateGoldModeMessage(float DeltaTime, Player player)
 	{
 		if (IsSpeaking)
 		{
@@ -145,8 +145,21 @@ internal class MessagePerson
 		{
 			IsSpeaking = true;
 			textstate = TextState.None;
-			MainGuy.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, MessagePersonText.GetGoldModeIntroText(), "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+			string textToSay = (TunnelOfTimeDesktopRules.IsRecharging(player) ? MessagePersonText.GetGoldModeRechargingText() : MessagePersonText.GetGoldModeIntroText());
+			MainGuy.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, textToSay, "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
 		}
+	}
+
+	/// <summary>
+	/// Called when the Hacksilver bonus closes the cave while the player is still
+	/// inside, so the NPC immediately explains why the spin button stopped.
+	/// </summary>
+	internal void SayCaveIsRecharging()
+	{
+		MainGuy.StopTalkingAndCloseTextBox();
+		IsSpeaking = true;
+		Timer = 0f;
+		MainGuy.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, MessagePersonText.GetGoldModeRechargingText(), "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
 	}
 
 	public void DrawMessagePerson(SpriteBatch pointspritebatch)

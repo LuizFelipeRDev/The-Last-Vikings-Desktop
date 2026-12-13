@@ -12,6 +12,9 @@ namespace TinyNiceVikings;
 
 internal class PlayerStats
 {
+	// Save version that introduced LootCaveNeedsAdventure.
+	private const int LootCaveRechargeSaveVersion = 64;
+
 	public bool[] NEWTUTORIALS_Shown;
 
 	public int TutorialProgress;
@@ -141,6 +144,10 @@ internal class PlayerStats
 	public int VideoViewer_HeroStacker;
 
 	public int VideoViewer_WeaponStacker;
+
+	// Set when the Loot Cave pays its Hacksilver bonus. The cave stays closed
+	// until the player spends stamina on a raid. Added in save v64.
+	public bool LootCaveNeedsAdventure;
 
 	public int RaidsSinceWoodWasGiven;
 
@@ -644,6 +651,9 @@ internal class PlayerStats
 		writer.WriteInt("c", NumberOfTimesFishingVillageHarvested);
 		writer.WriteInt("c", HighestWaveEverReached);
 		SaveV4(writer);
+		// v64: Loot Cave recharge flag. Appended last so older saves simply
+		// leave the bool queue untouched.
+		writer.WriteBool("c", LootCaveNeedsAdventure);
 	}
 
 	public void SaveV4(Writer writer)
@@ -711,6 +721,11 @@ internal class PlayerStats
 		reader.ReadInt("c", ref KongCrosPromoWatched);
 		reader.ReadInt("c", ref KongCrossPromosClicked);
 		reader.ReadBool("c", ref RateOurGameClicked);
+		// v64 added the Loot Cave recharge flag after the original stats bools.
+		if (VersionNumber_ForLoad >= LootCaveRechargeSaveVersion)
+		{
+			reader.ReadBool("c", ref LootCaveNeedsAdventure);
+		}
 		reader.ReadInt("c", ref PotionsConsumedLvl0);
 		reader.ReadInt("c", ref PotionsConsumedLvl1);
 		reader.ReadInt("c", ref PotionsConsumedLvl2);

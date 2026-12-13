@@ -40,6 +40,13 @@ semântico.
 
 - Black Hand: a bola de ouro passou de **30 HS** para **50 HS**.
 - Loot Cave: a chance de ganhar **250 ouro** caiu de **10%** para **5%**.
+- Loot Cave: o bônus de **100 HS** agora sai no **10º giro** (antes era o 11º),
+  ou seja, **9 giros normais** e o 10º pagando HS. Depois do bônus a caverna
+  **recarrega**: o botão de girar fica desabilitado (`CAVE RECHARGING`) e o NPC
+  avisa que é preciso ir a uma aventura. Gastar estamina numa batalha (marítima
+  ou terrestre) libera os próximos 10 giros, então o ciclo fica: raid → 10
+  giros → raid. Como o sorteio de ouro acontece antes do bônus, a chance efetiva
+  do prêmio de 250 ouro passa a ser `(9/10) × 5% = 4,5%`.
 - Placa da Loot Cave: a gravação `FREE LOOT!` feita na madeira agora diz
   **LOOT CAVE**, no mesmo estilo. A placa, a tocha e a seta continuam iguais; a
   nova letra acompanha a luz e o veio da madeira originais.
@@ -50,6 +57,8 @@ semântico.
   vitória 20.
 - Save v63: a migração mantém o pet já adquirido e reinicia a contagem do
   pacote de suprimentos no novo formato.
+- Save v64: guarda se a Loot Cave está recarregando. Saves antigos abrem com a
+  caverna liberada.
 
 ## [0.1.0] - 2026-12-10
 

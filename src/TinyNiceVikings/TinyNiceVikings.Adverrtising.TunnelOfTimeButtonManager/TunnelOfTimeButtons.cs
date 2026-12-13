@@ -23,7 +23,9 @@ internal class TunnelOfTimeButtons
 
 	private bool GoldMode;
 
-	private bool CanAffordGoldSpin;
+	private bool CanSpin;
+
+	private bool CaveIsRecharging;
 
 	public TunnelOfTimeButtons(bool goldMode)
 	{
@@ -45,7 +47,8 @@ internal class TunnelOfTimeButtons
 		SCreenTimer += DeltaTime;
 		lerper.UpdateLerpHandler(DeltaTime);
 		Offset = new Vector2(lerper.Value, 0f);
-		CanAffordGoldSpin = !GoldMode || player.inventory.GetItemCount(LootType.Gold) >= TunnelOfTimeDesktopRules.SpinCostInGold;
+		CaveIsRecharging = GoldMode && TunnelOfTimeDesktopRules.IsRecharging(player);
+		CanSpin = !GoldMode || (!CaveIsRecharging && player.inventory.GetItemCount(LootType.Gold) >= TunnelOfTimeDesktopRules.SpinCostInGold);
 		if (Offset.X != 0f)
 		{
 			return;
@@ -60,7 +63,7 @@ internal class TunnelOfTimeButtons
 			}
 			if (GoldMode)
 			{
-				PressedPlay = CanAffordGoldSpin && PlayButton.IsClicked(player.player.touchinput, Vector2.Zero);
+				PressedPlay = CanSpin && PlayButton.IsClicked(player.player.touchinput, Vector2.Zero);
 			}
 			else if (AdvertManager.ThereAreVideoAdsToShow() || CanPlayInternalAdvert)
 			{
@@ -91,7 +94,7 @@ internal class TunnelOfTimeButtons
 		BackButton.DrawButton(pointspritebatch, -Offset);
 		if (GoldMode)
 		{
-			PlayButton.bActive = CanAffordGoldSpin;
+			PlayButton.bActive = CanSpin;
 			PlayButton.DrawButton(pointspritebatch, Offset);
 			DrawGoldSpinCost(pointspritebatch);
 			return;
@@ -110,8 +113,18 @@ internal class TunnelOfTimeButtons
 
 	private void DrawGoldSpinCost(SpriteBatch pointspritebatch)
 	{
-		string text = TunnelOfTimeDesktopRules.SpinCostInGold + " " + Localization.GetText((int)StringID.GoldCaps);
-		Color color = (CanAffordGoldSpin ? new Color(0.3f, 0.9f, 0.3f) : new Color(0.9f, 0.3f, 0.3f));
+		string text;
+		Color color;
+		if (CaveIsRecharging)
+		{
+			text = "CAVE RECHARGING";
+			color = new Color(0.95f, 0.72f, 0.25f);
+		}
+		else
+		{
+			text = TunnelOfTimeDesktopRules.SpinCostInGold + " " + Localization.GetText((int)StringID.GoldCaps);
+			color = (CanSpin ? new Color(0.3f, 0.9f, 0.3f) : new Color(0.9f, 0.3f, 0.3f));
+		}
 		Vector2 location = Offset + PlayButton.vLocation + new Vector2(0f, 38f * Sengine.ScreenRatioUpwardsMultiplier.Y);
 		TextFunctions.DrawJustifiedText(text, 4f * Sengine.UltraWideSreenDownardsMultiplier * FontHolder.PixelFontScaleMod, location, color, 1f, AssetContainer.PixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 	}

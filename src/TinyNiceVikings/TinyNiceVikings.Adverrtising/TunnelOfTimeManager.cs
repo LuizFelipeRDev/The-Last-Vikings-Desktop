@@ -100,6 +100,10 @@ internal class TunnelOfTimeManager
 				player.player.touchinput.ReleaseTapArray[0].X = -10000f;
 				GachaViewIsActive = false;
 				flag = true;
+				if (TunnelOfTimeDesktopRules.IsRecharging(player))
+				{
+					messageguy.SayCaveIsRecharging();
+				}
 			}
 		}
 		else if (staminarewardviewactive && staminarewardview.UpdateStaminaRewardScreenManager(DeltaTime, player))
@@ -122,6 +126,10 @@ internal class TunnelOfTimeManager
 		{
 			tunnelbuttons.UpdateTunnelOfTimeButtons(player, ref PressedBack, ref PressedPlay, DeltaTime, internallinksManager.CanPlayInternalAdvert);
 			if (BlockPlayButtonDueToComingFromMapScreenAndStaminaBeingAtCap && CameFromMapScreen)
+			{
+				PressedPlay = false;
+			}
+			if (TunnelOfTimeDesktopRules.IsRecharging(player))
 			{
 				PressedPlay = false;
 			}
