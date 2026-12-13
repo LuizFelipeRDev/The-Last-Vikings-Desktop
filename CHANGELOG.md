@@ -40,13 +40,13 @@ semântico.
 
 - Black Hand: a bola de ouro passou de **30 HS** para **50 HS**.
 - Loot Cave: a chance de ganhar **250 ouro** caiu de **10%** para **5%**.
-- Loot Cave: o bônus de **100 HS** agora sai no **10º giro** (antes era o 11º),
-  ou seja, **9 giros normais** e o 10º pagando HS. Depois do bônus a caverna
+- Loot Cave: o bônus de **50 HS** agora sai no **6º giro** (antes era o 11º),
+  ou seja, **5 giros normais** e o 6º pagando HS. Depois do bônus a caverna
   **recarrega**: o botão de girar fica desabilitado (`CAVE RECHARGING`) e o NPC
   avisa que é preciso ir a uma aventura. Gastar estamina numa batalha (marítima
-  ou terrestre) libera os próximos 10 giros, então o ciclo fica: raid → 10
+  ou terrestre) libera os próximos 6 giros, então o ciclo fica: raid → 6
   giros → raid. Como o sorteio de ouro acontece antes do bônus, a chance efetiva
-  do prêmio de 250 ouro passa a ser `(9/10) × 5% = 4,5%`.
+  do prêmio de 250 ouro passa a ser `(5/6) × 5% ≈ 4,2%`.
 - Placa da Loot Cave: a gravação `FREE LOOT!` feita na madeira agora diz
   **LOOT CAVE**, no mesmo estilo. A placa, a tocha e a seta continuam iguais; a
   nova letra acompanha a luz e o veio da madeira originais.

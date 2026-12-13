@@ -269,18 +269,18 @@ só acontece se houver saldo; sem ouro, o botão fica desabilitado.
 | Recurso muito raro | 10% | 20 unidades |
 | Recurso sorteado | — | corda/pregos/madeira/pano (25% cada) |
 | Ouro | **5%** | **250 de ouro** |
-| Bônus de HS | todo 10º giro | **100 HS** (substitui o prêmio sorteado e zera o contador) |
+| Bônus de HS | todo 6º giro | **50 HS** (substitui o prêmio sorteado e zera o contador) |
 
 - O contador é `stats.VideoViewer_PremiumStacker`, incrementado a cada giro; ao
-  chegar a 10, o prêmio vira 100 HS e o contador zera. São **9 giros normais** e
-  o 10º pagando HS.
-- O sorteio de ouro roda antes do bônus, então no 10º giro a chance de ouro é
-  zero. No longo prazo, a chance efetiva de 250 ouro é `(9/10) × 5% = 4,5%`.
+  chegar a 6, o prêmio vira 50 HS e o contador zera. São **5 giros normais** e
+  o 6º pagando HS.
+- O sorteio de ouro roda antes do bônus, então no 6º giro a chance de ouro é
+  zero. No longo prazo, a chance efetiva de 250 ouro é `(5/6) × 5% ≈ 4,2%`.
 - Depois do bônus a caverna **recarrega** (`stats.LootCaveNeedsAdventure`): o
   botão de girar fica desabilitado, a legenda mostra `CAVE RECHARGING` e o NPC
   pede para o jogador ir a uma aventura. Gastar estamina (batalha marítima ou
-  terrestre) libera os próximos 10 giros. Saves antigos abrem liberados.
-- O ouro é um **sorvedouro**: o retorno esperado é `0,045 × 250 ≈ 11,4` ouro por
+  terrestre) libera os próximos 6 giros. Saves antigos abrem liberados.
+- O ouro é um **sorvedouro**: o retorno esperado é `0,042 × 250 ≈ 10,4` ouro por
   giro, contra **50** de custo.
 - No build Android os valores eram 4/6/8 recursos, 20% de ouro e 5 HS após
   mais de 10 vídeos; o port trocou para os valores acima.
@@ -339,7 +339,7 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Check-in diário | calendário de 28 dias | 10 / 15 / 25 / 50 HS | dias 7, 14, 21 e 28 |
 | Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
-| Loot Cave | Túnel do Tempo | **100 HS** | todo 10º giro (depois gastar estamina, §4.1) |
+| Loot Cave | Túnel do Tempo | **50 HS** | todo 6º giro (depois gastar estamina, §4.1) |
 | Primeira vitória terrestre | painel de recompensa da cidade | 10 / 20 / 30 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
 
 Detalhes:

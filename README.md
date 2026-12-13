@@ -141,11 +141,11 @@ PC battle shortcuts:
   Legacy saves that still hold the old 3,000–5,000 predictions are repaired
   when Barry opens, so the old payout cannot happen again.
 - **Loot Cave:** a spin costs **50 gold**. The **250 gold** prize has a **5%**
-  chance, and the **10th spin** grants **100 HS** instead of the rolled prize
+  chance, and the **6th spin** grants **50 HS** instead of the rolled prize
   (otherwise it gives 5/10/20 resources). After that bonus the cave recharges:
   the spin button is disabled and the cave NPC says the cave is recharging. Spend
-  stamina in a sea or land battle to unlock the next 10 spins, so the loop is
-  raid → 10 spins → raid.
+  stamina in a sea or land battle to unlock the next 6 spins, so the loop is
+  raid → 6 spins → raid.
 - **Travelling merchant:** the shop opens every day after 3 raids attempted;
   the weekly hero box is still Thursday–Sunday (UTC). The first FTB pack is the
   **Wolf pet** at 10 land-battle wins (500 gold, 400 hero souls and 600 HS).

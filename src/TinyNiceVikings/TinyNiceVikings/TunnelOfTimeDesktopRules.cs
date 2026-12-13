@@ -11,20 +11,20 @@ internal static class TunnelOfTimeDesktopRules
 
 	// A 20% gold chance would refund the 50 gold spin cost on average
 	// (0.20 * 250 = 50), turning the gacha into an infinite gold/HS loop.
-	// At 5% the expected return is ~11 gold per spin and the 10th spin always
+	// At 5% the expected return is ~10 gold per spin and the sixth spin always
 	// pays HS, so gold is a sink.
 	internal const int GoldPrizeChancePercent = 5;
 
 	internal const int GoldPrizeAmount = 250;
 
-	// Nine paid spins, then the tenth pays the Hacksilver bonus.
-	internal const int SpinsPerHacksilverBonus = 10;
+	// Five paid spins, then the sixth pays the Hacksilver bonus.
+	internal const int SpinsPerHacksilverBonus = 6;
 
-	internal const int HacksilverBonus = 100;
+	internal const int HacksilverBonus = 50;
 
 	/// <summary>
 	/// Once the Hacksilver bonus is paid the cave closes until the player spends
-	/// stamina on an expedition, so a full cycle is: raid, 10 spins, raid again.
+	/// stamina on an expedition, so a full cycle is: raid, 6 spins, raid again.
 	/// </summary>
 	internal static bool IsRecharging(Player player)
 	{
