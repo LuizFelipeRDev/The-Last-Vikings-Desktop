@@ -211,5 +211,9 @@ building the stubs.
   128-bit block size. This only affects online packets, not local saves.
 - Missing event-specific music tracks (for example `SongKranTrackOne`) are not
   present in the APK; the game logs a message and continues without them.
+- The Loot Cave signboard has `FREE LOOT!` baked into its sprite, so the
+  desktop build repaints just that lettering band as `LOOT CAVE` while
+  `SpriteSheet` loads. The plank, torch, arrow and wood grain are untouched, and
+  the festival sheets are left alone.
 - IAP, ads and social calls are no-ops. `Platform.Desktop` exists only to
   satisfy the original platform call sites and keep the game logic intact.

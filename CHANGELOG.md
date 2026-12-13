@@ -40,6 +40,9 @@ semântico.
 
 - Black Hand: a bola de ouro passou de **30 HS** para **50 HS**.
 - Loot Cave: a chance de ganhar **250 ouro** caiu de **10%** para **5%**.
+- Placa da Loot Cave: a gravação `FREE LOOT!` feita na madeira agora diz
+  **LOOT CAVE**, no mesmo estilo. A placa, a tocha e a seta continuam iguais; a
+  nova letra acompanha a luz e o veio da madeira originais.
 - Mercador viajante: o **pacote do pet (lobo)** virou o primeiro resgate, na
   vitória 10, com **500 ouro**, **400 almas** e **600 HS** (antes eram 5.000
   ouro e 1.200 HS). O pacote de suprimentos (25 madeira/pregos/corda/pano,

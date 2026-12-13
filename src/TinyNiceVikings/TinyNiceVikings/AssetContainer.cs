@@ -185,6 +185,7 @@ internal class AssetContainer
 		if (DateTime.Now.Year != 2018 || DateTime.Now.Month != 2 || DateTime.Now.Day < 16 || DateTime.Now.Month != 2 || DateTime.Now.Day <= 25)
 		{
 		}
+		bool isDefaultSpriteSheet = false;
 		if (IsChristmas)
 		{
 			SpriteSheet = contentmanager.Load<Texture2D>("SpriteSheet_Xmas");
@@ -200,10 +201,16 @@ internal class AssetContainer
 		else
 		{
 			SpriteSheet = contentmanager.Load<Texture2D>("SpriteSheet");
+			isDefaultSpriteSheet = true;
 		}
 		if (GameFlags.IsEaster)
 		{
 			SpriteSheet = contentmanager.Load<Texture2D>("SpriteSheet_Easter");
+			isDefaultSpriteSheet = false;
+		}
+		if (isDefaultSpriteSheet)
+		{
+			LootCaveSignPatch.Apply(SpriteSheet);
 		}
 		SoundEffectsManager.LoadSplashSound();
 	}
