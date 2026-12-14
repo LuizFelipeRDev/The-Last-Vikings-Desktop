@@ -4,7 +4,7 @@ Todas as mudanças relevantes do port desktop. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 semântico.
 
-## [Não lançado]
+## [0.2.0] - 2026-12-14
 
 ### Adicionado
 
@@ -59,6 +59,12 @@ semântico.
   pacote de suprimentos no novo formato.
 - Save v64: guarda se a Loot Cave está recarregando. Saves antigos abrem com a
   caverna liberada.
+
+### Documentação
+
+- `README.md` reescrito com introdução de uso particular e uma seção
+  "How it works" explicando o pipeline de conteúdo, decompilação, controles de
+  desktop, stubs de plataforma e formato de save.
 
 ## [0.1.0] - 2026-12-10
 
