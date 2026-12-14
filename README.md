@@ -1,14 +1,35 @@
 # The Last Vikings — desktop port
 
 A native PC port of **The Last Vikings** (Android, MonoGame/XNA), built from the
-game's own .NET assemblies. The Android IL was decompiled to C# and retargeted
-to **MonoGame 3.8.6.1 DesktopGL** on **.NET 8**, so the game runs as a normal
-desktop executable instead of inside an emulator.
+game's own .NET assemblies.
 
-This is a personal preservation/compatibility project. *The Last Vikings* and
-all of its art, audio, text, and code are © Springloaded. The repository does
-not include the game, the APK, or extracted assets. You must own a copy of the
-game; do not redistribute the port or its content without permission.
+This is a **personal-use project**, created to help with some of my own work and
+studies. The Android IL was decompiled to C# and retargeted to **MonoGame
+3.8.6.1 DesktopGL** on **.NET 8**, so the game runs as a normal desktop
+executable instead of inside an emulator.
+
+> *The Last Vikings* and all of its art, audio, text, and code are
+> © Springloaded. The repository does not include the game, the APK, or
+> extracted assets. You must own a copy of the game; do not redistribute the
+> port or its content without permission.
+
+## How it works
+
+The port keeps the original game logic and replaces only the platform layer:
+
+1. `tools/Prepare-Content.ps1` unpacks the APK and copies `assets/Content` into
+   `extracted/`, creating the OGG music copies used by the desktop build.
+2. The game's .NET assemblies are decompiled to C# with `ilspycmd` and compiled
+   as SDK-style projects against MonoGame DesktopGL; the old MonoAndroid project
+   files are not used.
+3. `SEngine.Input.TouchInput` turns the left mouse button (plus the keyboard
+   shortcuts) into the touch gestures the original UI expects, so the menus, map
+   and battles keep working without a rewrite.
+4. Everything that needs a server or a mobile store (IAP, ads, analytics,
+   Google Play Games, Facebook, cloud saves, PvP) is stubbed in
+   `src/Platform.Desktop`; the call sites in the game code stay untouched.
+5. Saves keep the original encrypted `Viking_DataFile11` format, so an Android
+   save can be copied straight into the desktop save folder.
 
 ## Status
 
