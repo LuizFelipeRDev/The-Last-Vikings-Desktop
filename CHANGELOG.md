@@ -4,6 +4,16 @@ Todas as mudanças relevantes do port desktop. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 semântico.
 
+## [Não lançado]
+
+### Alterado
+
+- Loot Cave: o prêmio de **250 ouro** caiu de **5%** para **3%**.
+- Loot Cave: o bônus do 6º giro deixou de ser **50 HS** fixos e virou um sorteio
+  de **20 HS (70%)**, **30 HS (20%)** ou **60 HS (10%)** — média de **26 HS**.
+- Loot Cave: os giros normais dão **2 / 4 / 8** recursos (70% / 20% / 10%) no
+  lugar de 5 / 10 / 20.
+
 ## [0.2.0] - 2026-12-14
 
 ### Adicionado

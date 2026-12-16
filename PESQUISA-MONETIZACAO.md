@@ -264,23 +264,23 @@ só acontece se houver saldo; sem ouro, o botão fica desabilitado.
 
 | Resultado | Chance | Recompensa |
 | --- | ---: | --- |
-| Recurso normal | 70% | 5 unidades de um recurso |
-| Recurso raro | 20% | 10 unidades |
-| Recurso muito raro | 10% | 20 unidades |
+| Recurso normal | 70% | 2 unidades de um recurso |
+| Recurso raro | 20% | 4 unidades |
+| Recurso muito raro | 10% | 8 unidades |
 | Recurso sorteado | — | corda/pregos/madeira/pano (25% cada) |
-| Ouro | **5%** | **250 de ouro** |
-| Bônus de HS | todo 6º giro | **50 HS** (substitui o prêmio sorteado e zera o contador) |
+| Ouro | **3%** | **250 de ouro** |
+| Bônus de HS | todo 6º giro | **20 / 30 / 60 HS** (70% / 20% / 10%) |
 
 - O contador é `stats.VideoViewer_PremiumStacker`, incrementado a cada giro; ao
-  chegar a 6, o prêmio vira 50 HS e o contador zera. São **5 giros normais** e
-  o 6º pagando HS.
+  chegar a 6, o prêmio vira o bônus ponderado (`RollHacksilverBonus`, média de
+  **26 HS**) e o contador zera. São **5 giros normais** e o 6º pagando HS.
 - O sorteio de ouro roda antes do bônus, então no 6º giro a chance de ouro é
-  zero. No longo prazo, a chance efetiva de 250 ouro é `(5/6) × 5% ≈ 4,2%`.
+  zero. No longo prazo, a chance efetiva de 250 ouro é `(5/6) × 3% ≈ 2,5%`.
 - Depois do bônus a caverna **recarrega** (`stats.LootCaveNeedsAdventure`): o
   botão de girar fica desabilitado, a legenda mostra `CAVE RECHARGING` e o NPC
   pede para o jogador ir a uma aventura. Gastar estamina (batalha marítima ou
   terrestre) libera os próximos 6 giros. Saves antigos abrem liberados.
-- O ouro é um **sorvedouro**: o retorno esperado é `0,042 × 250 ≈ 10,4` ouro por
+- O ouro é um **sorvedouro**: o retorno esperado é `0,025 × 250 ≈ 6,25` ouro por
   giro, contra **50** de custo.
 - No build Android os valores eram 4/6/8 recursos, 20% de ouro e 5 HS após
   mais de 10 vídeos; o port trocou para os valores acima.

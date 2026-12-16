@@ -161,9 +161,10 @@ PC battle shortcuts:
 - **Black Hand:** the gold ball costs **50 HS** and pays **450/500/550 gold**.
   Legacy saves that still hold the old 3,000–5,000 predictions are repaired
   when Barry opens, so the old payout cannot happen again.
-- **Loot Cave:** a spin costs **50 gold**. The **250 gold** prize has a **5%**
-  chance, and the **6th spin** grants **50 HS** instead of the rolled prize
-  (otherwise it gives 5/10/20 resources). After that bonus the cave recharges:
+- **Loot Cave:** a spin costs **50 gold**. The **250 gold** prize has a **3%**
+  chance, and the **6th spin** grants **20 HS (70%)**, **30 HS (20%)** or
+  **60 HS (10%)** instead of the rolled prize (otherwise it gives 2/4/8
+  resources). After that bonus the cave recharges:
   the spin button is disabled and the cave NPC says the cave is recharging. Spend
   stamina in a sea or land battle to unlock the next 6 spins, so the loop is
   raid → 6 spins → raid.

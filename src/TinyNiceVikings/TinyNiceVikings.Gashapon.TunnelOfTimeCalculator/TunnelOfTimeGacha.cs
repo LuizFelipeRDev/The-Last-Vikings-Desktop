@@ -43,16 +43,16 @@ internal class TunnelOfTimeGacha
 			switch (gacha.rarity_droptype)
 			{
 			case RarityDropType.Normal:
-				gacha.CountOrIndex = 5;
+				gacha.CountOrIndex = 2;
 				break;
 			case RarityDropType.Rare:
-				gacha.CountOrIndex = 10;
+				gacha.CountOrIndex = 4;
 				break;
 			case RarityDropType.VeryRare:
-				gacha.CountOrIndex = 20;
+				gacha.CountOrIndex = 8;
 				break;
 			default:
-				gacha.CountOrIndex = 5;
+				gacha.CountOrIndex = 2;
 				break;
 			}
 			int num = Game1.Rnd.Next(0, 100);
@@ -80,7 +80,7 @@ internal class TunnelOfTimeGacha
 			player.stats.VideoViewer_PremiumStacker = 0;
 			gacha.SetGachaType(GACHATYPE.PremiumCurrency);
 			gacha.rarity_droptype = RarityDropType.VeryRare;
-			gacha.CountOrIndex = TunnelOfTimeDesktopRules.HacksilverBonus;
+			gacha.CountOrIndex = TunnelOfTimeDesktopRules.RollHacksilverBonus();
 			// The cave closes until the player spends stamina on a raid again.
 			TunnelOfTimeDesktopRules.BeginRecharge(player);
 		}
