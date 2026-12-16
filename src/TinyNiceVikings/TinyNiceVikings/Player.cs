@@ -1174,6 +1174,7 @@ internal class Player
 		worldbossstatus.LoadWorldBoasInfo(reader, VersionNumber_ForLoad);
 		achievements.LoadAchievements(reader);
 		stats.LoadV4(reader);
+		stats.LoadV65LootCaveSpinBank(reader, VersionNumber_ForLoad);
 	}
 
 	private void LoadV5Data(Reader reader, int VersionNumber_ForLoad)

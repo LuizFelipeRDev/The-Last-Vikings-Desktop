@@ -12,8 +12,11 @@ namespace TinyNiceVikings;
 
 internal class PlayerStats
 {
-	// Save version that introduced LootCaveNeedsAdventure.
+	// Save v64 stored a single Loot Cave recharge flag.
 	private const int LootCaveRechargeSaveVersion = 64;
+
+	// Save v65 stores the Loot Cave spin bank instead.
+	private const int LootCaveSpinBankSaveVersion = 65;
 
 	public bool[] NEWTUTORIALS_Shown;
 
@@ -145,9 +148,10 @@ internal class PlayerStats
 
 	public int VideoViewer_WeaponStacker;
 
-	// Set when the Loot Cave pays its Hacksilver bonus. The cave stays closed
-	// until the player spends stamina on a raid. Added in save v64.
-	public bool LootCaveNeedsAdventure;
+	// Spins the Loot Cave has banked. Raiding adds two charges per stamina point
+	// spent and a cycle is one charge per spin. Save v64 stored only a recharge
+	// flag; v65 replaced it with this bank.
+	public int LootCaveChargedSpins = TunnelOfTimeDesktopRules.MaxChargedSpins;
 
 	public int RaidsSinceWoodWasGiven;
 
@@ -651,9 +655,9 @@ internal class PlayerStats
 		writer.WriteInt("c", NumberOfTimesFishingVillageHarvested);
 		writer.WriteInt("c", HighestWaveEverReached);
 		SaveV4(writer);
-		// v64: Loot Cave recharge flag. Appended last so older saves simply
-		// leave the bool queue untouched.
-		writer.WriteBool("c", LootCaveNeedsAdventure);
+		// v65: Loot Cave spin bank. Appended after SaveV4 so older saves simply
+		// leave the int queue untouched.
+		writer.WriteInt("c", LootCaveChargedSpins);
 	}
 
 	public void SaveV4(Writer writer)
@@ -721,10 +725,13 @@ internal class PlayerStats
 		reader.ReadInt("c", ref KongCrosPromoWatched);
 		reader.ReadInt("c", ref KongCrossPromosClicked);
 		reader.ReadBool("c", ref RateOurGameClicked);
-		// v64 added the Loot Cave recharge flag after the original stats bools.
-		if (VersionNumber_ForLoad >= LootCaveRechargeSaveVersion)
+		// v64 added a single Loot Cave recharge flag; v65 replaced it with a spin
+		// bank, so v64 saves read the flag only to keep the queues aligned.
+		if (VersionNumber_ForLoad == LootCaveRechargeSaveVersion)
 		{
-			reader.ReadBool("c", ref LootCaveNeedsAdventure);
+			bool caveNeedsAdventure = false;
+			reader.ReadBool("c", ref caveNeedsAdventure);
+			LootCaveChargedSpins = (caveNeedsAdventure ? 0 : TunnelOfTimeDesktopRules.MaxChargedSpins);
 		}
 		reader.ReadInt("c", ref PotionsConsumedLvl0);
 		reader.ReadInt("c", ref PotionsConsumedLvl1);
@@ -753,6 +760,14 @@ internal class PlayerStats
 	public void LoadV4(Reader reader)
 	{
 		reader.ReadInt("c", ref TotalUniqueWeaponsFound);
+	}
+
+	public void LoadV65LootCaveSpinBank(Reader reader, int VersionNumber_ForLoad)
+	{
+		if (VersionNumber_ForLoad >= LootCaveSpinBankSaveVersion)
+		{
+			reader.ReadInt("c", ref LootCaveChargedSpins);
+		}
 	}
 
 	public void LoadV11(Reader reader)

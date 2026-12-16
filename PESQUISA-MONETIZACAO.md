@@ -276,10 +276,12 @@ só acontece se houver saldo; sem ouro, o botão fica desabilitado.
   **26 HS**) e o contador zera. São **5 giros normais** e o 6º pagando HS.
 - O sorteio de ouro roda antes do bônus, então no 6º giro a chance de ouro é
   zero. No longo prazo, a chance efetiva de 250 ouro é `(5/6) × 3% ≈ 2,5%`.
-- Depois do bônus a caverna **recarrega** (`stats.LootCaveNeedsAdventure`): o
-  botão de girar fica desabilitado, a legenda mostra `CAVE RECHARGING` e o NPC
-  pede para o jogador ir a uma aventura. Gastar estamina (batalha marítima ou
-  terrestre) libera os próximos 6 giros. Saves antigos abrem liberados.
+- A caverna guarda **giros** (`stats.LootCaveChargedSpins`, save v65). Cada ponto
+  de estamina gasto numa batalha (marítima ou terrestre) rende **2 giros**, com
+  teto de **6** (um ciclo); o giro só acontece com saldo e a legenda mostra
+  `CAVE RECHARGING` quando ele zera. Resgatar a recompensa diária enche a caverna
+  até o teto de 6 giros. Saves v64 convertem o sinal antigo (liberada → 6 giros,
+  recarregando → 0).
 - O ouro é um **sorvedouro**: o retorno esperado é `0,025 × 250 ≈ 6,25` ouro por
   giro, contra **50** de custo.
 - No build Android os valores eram 4/6/8 recursos, 20% de ouro e 5 HS após
@@ -339,7 +341,7 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Check-in diário | calendário de 28 dias | 10 / 15 / 25 / 50 HS | dias 7, 14, 21 e 28 |
 | Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
-| Loot Cave | Túnel do Tempo | **50 HS** | todo 6º giro (depois gastar estamina, §4.1) |
+| Loot Cave | Túnel do Tempo | **20 / 30 / 60 HS** (média 26) | todo 6º giro; 2 giros por ponto de estamina, teto 6 (§4.1) |
 | Primeira vitória terrestre | painel de recompensa da cidade | 10 / 20 / 30 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
 
 Detalhes:

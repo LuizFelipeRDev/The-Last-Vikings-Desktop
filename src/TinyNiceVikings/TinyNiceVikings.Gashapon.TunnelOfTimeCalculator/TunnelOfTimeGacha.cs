@@ -81,8 +81,6 @@ internal class TunnelOfTimeGacha
 			gacha.SetGachaType(GACHATYPE.PremiumCurrency);
 			gacha.rarity_droptype = RarityDropType.VeryRare;
 			gacha.CountOrIndex = TunnelOfTimeDesktopRules.RollHacksilverBonus();
-			// The cave closes until the player spends stamina on a raid again.
-			TunnelOfTimeDesktopRules.BeginRecharge(player);
 		}
 	}
 }

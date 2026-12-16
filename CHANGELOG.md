@@ -13,6 +13,11 @@ semântico.
   de **20 HS (70%)**, **30 HS (20%)** ou **60 HS (10%)** — média de **26 HS**.
 - Loot Cave: os giros normais dão **2 / 4 / 8** recursos (70% / 20% / 10%) no
   lugar de 5 / 10 / 20.
+- Loot Cave: a caverna agora guarda **giros**: cada ponto de estamina gasto numa
+  batalha marítima ou terrestre rende **2 giros**, com teto de **6**. Resgatar a
+  recompensa diária enche a caverna até o teto.
+- Save v65: guarda o saldo de giros da Loot Cave. Saves v64 convertem o sinal
+  antigo: caverna liberada vira **6 giros** e caverna recarregando vira **0**.
 
 ## [0.2.0] - 2026-12-14
 

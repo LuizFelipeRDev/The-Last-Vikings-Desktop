@@ -88,8 +88,8 @@ internal class LandBattleCurrentWaveManager
 			int costForPlay = staminaCosts.GetCostForPlay(IsLandBattle: true, RouteSelectionManager.GetIndexForTown(), RouteSelectionManager.CurrentWave);
 			if (player.stam.UseStamina(costForPlay))
 			{
-				// Spending stamina reopens the Loot Cave.
-				TunnelOfTimeDesktopRules.OnStaminaSpent(player);
+				// Spending stamina charges the Loot Cave, two spins per point.
+				TunnelOfTimeDesktopRules.RechargeFromStamina(player, costForPlay);
 			}
 			player.annalyicsSaveFlags.ClickedOnLandBattleGoToBattleSign();
 			combatmanager.StartNewRun(LandBattleLocationManager.CurrentStageInLandBattle, player);

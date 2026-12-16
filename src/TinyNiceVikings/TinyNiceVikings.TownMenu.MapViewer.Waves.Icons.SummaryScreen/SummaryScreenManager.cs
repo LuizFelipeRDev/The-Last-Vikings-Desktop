@@ -67,8 +67,8 @@ internal class SummaryScreenManager
 						flag = player.stam.UseStamina(costForPlay);
 						if (flag)
 						{
-							// Spending stamina reopens the Loot Cave.
-							TunnelOfTimeDesktopRules.OnStaminaSpent(player);
+							// Spending stamina charges the Loot Cave, two spins per point.
+							TunnelOfTimeDesktopRules.RechargeFromStamina(player, costForPlay);
 						}
 					}
 				}

@@ -188,6 +188,8 @@ internal class CheckInSystem
 		if (gcor.loottype == gachaPair.loottype && gcor.CountOrIndex == gachaPair.CountOrIndex && gcor.GetGachaType() == gachaPair.GetGachaType() && !HasClaimedDailyToday)
 		{
 			HasClaimedDailyToday = true;
+			// Desktop: the daily reward also tops the Loot Cave up to a full cycle.
+			TunnelOfTimeDesktopRules.ChargeToFull(player);
 			return true;
 		}
 		gcor.loottype = LootType.Gold;

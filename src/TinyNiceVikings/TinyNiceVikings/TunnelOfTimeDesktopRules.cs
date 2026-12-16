@@ -20,7 +20,7 @@ internal static class TunnelOfTimeDesktopRules
 	internal const int SpinsPerHacksilverBonus = 6;
 
 	// The bonus is a weighted roll instead of a flat payout: most cycles pay
-	// little, rare cycles pay almost a full refill's worth (about 26 on average).
+	// little, rare cycles pay almost three stamina refills (about 26 on average).
 	internal const int HacksilverBonusSmall = 20;
 
 	internal const int HacksilverBonusMedium = 30;
@@ -30,6 +30,12 @@ internal static class TunnelOfTimeDesktopRules
 	private static readonly int[] HacksilverBonuses = { HacksilverBonusSmall, HacksilverBonusMedium, HacksilverBonusLarge };
 
 	private static readonly int[] HacksilverBonusWeights = { 70, 20, 10 };
+
+	// Raiding charges the cave instead of fully reopening it: every stamina
+	// point spent adds two spins and the cave stores at most one cycle.
+	internal const int ChargedSpinsPerStaminaPoint = 2;
+
+	internal const int MaxChargedSpins = SpinsPerHacksilverBonus;
 
 	internal static int RollHacksilverBonus()
 	{
@@ -52,21 +58,42 @@ internal static class TunnelOfTimeDesktopRules
 	}
 
 	/// <summary>
-	/// Once the Hacksilver bonus is paid the cave closes until the player spends
-	/// stamina on an expedition, so a full cycle is: raid, 6 spins, raid again.
+	/// The cave only spins while it holds charges. A cycle is six spins and the
+	/// last one pays the Hacksilver bonus.
 	/// </summary>
 	internal static bool IsRecharging(Player player)
 	{
-		return player != null && player.stats.LootCaveNeedsAdventure;
+		return player != null && player.stats.LootCaveChargedSpins <= 0;
 	}
 
-	internal static void BeginRecharge(Player player)
+	/// <summary>
+	/// Spending stamina reopens the cave: two spins per point, capped at one
+	/// full cycle so charges cannot be stockpiled between raids.
+	/// </summary>
+	internal static void RechargeFromStamina(Player player, int staminaSpent)
 	{
-		player.stats.LootCaveNeedsAdventure = true;
+		if (player == null || staminaSpent <= 0)
+		{
+			return;
+		}
+		int charged = player.stats.LootCaveChargedSpins + staminaSpent * ChargedSpinsPerStaminaPoint;
+		player.stats.LootCaveChargedSpins = ((charged < MaxChargedSpins) ? charged : MaxChargedSpins);
 	}
 
-	internal static void OnStaminaSpent(Player player)
+	/// <summary>The daily reward tops the cave up to a full cycle.</summary>
+	internal static void ChargeToFull(Player player)
 	{
-		player.stats.LootCaveNeedsAdventure = false;
+		if (player != null)
+		{
+			player.stats.LootCaveChargedSpins = MaxChargedSpins;
+		}
+	}
+
+	internal static void ConsumeSpin(Player player)
+	{
+		if (player != null && player.stats.LootCaveChargedSpins > 0)
+		{
+			player.stats.LootCaveChargedSpins--;
+		}
 	}
 }

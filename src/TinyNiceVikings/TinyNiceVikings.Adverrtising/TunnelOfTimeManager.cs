@@ -140,6 +140,7 @@ internal class TunnelOfTimeManager
 			{
 				if (player.inventory.GetItemCount(LootType.Gold) >= TunnelOfTimeDesktopRules.SpinCostInGold && player.inventory.SpendGold(TunnelOfTimeDesktopRules.SpinCostInGold, player.pvp_ticketsystem, LocationOfSpend.None))
 				{
+					TunnelOfTimeDesktopRules.ConsumeSpin(player);
 					gachaviewcontrolllllller = new TunnelOfTimeGachaManager(player);
 					GachaViewIsActive = true;
 					tunnelbuttons.LerpOff();

@@ -109,11 +109,11 @@ internal class MessagePersonText
 
 	internal static string GetGoldModeIntroText()
 	{
-		return "NO ADVERTS IN THIS TIMELINE! SPEND " + TunnelOfTimeDesktopRules.SpinCostInGold + " GOLD AND I WILL SPIN THE TUNNEL OF TIME. EVERY " + TunnelOfTimeDesktopRules.SpinsPerHacksilverBonus + " SPINS EARNS YOU " + TunnelOfTimeDesktopRules.HacksilverBonusSmall + " TO " + TunnelOfTimeDesktopRules.HacksilverBonusLarge + " HACKSILVER, THEN THE CAVE RECHARGES WHILE YOU RAID!";
+		return "NO ADVERTS IN THIS TIMELINE! SPEND " + TunnelOfTimeDesktopRules.SpinCostInGold + " GOLD AND I WILL SPIN THE TUNNEL OF TIME. EVERY " + TunnelOfTimeDesktopRules.SpinsPerHacksilverBonus + " SPINS EARNS YOU " + TunnelOfTimeDesktopRules.HacksilverBonusSmall + " TO " + TunnelOfTimeDesktopRules.HacksilverBonusLarge + " HACKSILVER. EVERY STAMINA POINT YOU SPEND ON A RAID EARNS ME TWO MORE SPINS!";
 	}
 
 	internal static string GetGoldModeRechargingText()
 	{
-		return "THE CAVE IS RECHARGING! GO ON AN ADVENTURE AND SPEND SOME STAMINA. COME BACK AFTER YOUR NEXT RAID AND I WILL SPIN THE TUNNEL OF TIME AGAIN.";
+		return "THE CAVE IS OUT OF SPINS! GO ON AN ADVENTURE AND SPEND SOME STAMINA. EVERY STAMINA POINT YOU SPEND EARNS TWO SPINS, UP TO " + TunnelOfTimeDesktopRules.MaxChargedSpins + ".";
 	}
 }
