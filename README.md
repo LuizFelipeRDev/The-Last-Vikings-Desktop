@@ -178,7 +178,8 @@ PC battle shortcuts:
 - **First capture:** the first land-battle victory in a city rolls **10 HS
   (60%)**, **20 HS (30%)** or **30 HS (10%)**. The amount is shown in a dark
   strip under the three reward slots and is paid only once per city; the three
-  regular slots are untouched.
+  regular slots are untouched. Beating the same land battle again pays a smaller
+  roll on the same strip: **2 HS (60%)**, **4 HS (30%)** or **6 HS (10%)**.
 
 ## Desktop fixes
 

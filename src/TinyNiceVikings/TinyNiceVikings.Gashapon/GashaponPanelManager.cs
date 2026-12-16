@@ -34,9 +34,17 @@ internal class GashaponPanelManager
 		{
 			gachagen.OverrideForLandBattle(herotypefound, IsHeroStone, pettypefound, _HeroSTonesFound);
 		}
-		if (IsForLandBattle && IsFirstLandBattleVictoryInCity(player, TownIndex, Wave))
+		if (IsForLandBattle)
 		{
-			gachagen.CaptureHackSilver = FirstCaptureHackSilverReward.Roll();
+			int landBattleVictories = LandBattleVictoriesInCity(player, TownIndex, Wave);
+			if (landBattleVictories == 1)
+			{
+				gachagen.CaptureHackSilver = FirstCaptureHackSilverReward.Roll();
+			}
+			else if (landBattleVictories >= 2)
+			{
+				gachagen.CaptureHackSilver = FirstCaptureHackSilverReward.RollForRepeatVictory();
+			}
 		}
 		gashaponframe = new GashaponFrame(gachagen);
 		if (IsForLandBattle)
@@ -87,18 +95,18 @@ internal class GashaponPanelManager
 		return result;
 	}
 
-	private static bool IsFirstLandBattleVictoryInCity(Player player, int TownIndex, int Wave)
+	private static int LandBattleVictoriesInCity(Player player, int TownIndex, int Wave)
 	{
 		if (Wave < 0 || Wave >= player.trophy_andworldprogress.trophiesandprogress_FullWave.Count)
 		{
-			return false;
+			return 0;
 		}
 		RelicStatus[] relicstatuses = player.trophy_andworldprogress.trophiesandprogress_FullWave[Wave].relicstatuses;
 		if (TownIndex < 0 || TownIndex >= relicstatuses.Length)
 		{
-			return false;
+			return 0;
 		}
-		return relicstatuses[TownIndex].TimesThisLandBattleBeaten == 1;
+		return relicstatuses[TownIndex].TimesThisLandBattleBeaten;
 	}
 
 	private void Finish()

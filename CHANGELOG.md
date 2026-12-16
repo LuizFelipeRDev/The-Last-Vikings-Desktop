@@ -16,6 +16,9 @@ semântico.
 - Loot Cave: a caverna agora guarda **giros**: cada ponto de estamina gasto numa
   batalha marítima ou terrestre rende **2 giros**, com teto de **6**. Resgatar a
   recompensa diária enche a caverna até o teto.
+- Batalha terrestre repetida: vencer de novo uma cidade já conquistada passou a
+  pagar **2 / 4 / 6 HS** (60% / 30% / 10%) na faixa do painel de recompensa, em
+  vez de não pagar nada. A primeira vitória continua valendo **10 / 20 / 30 HS**.
 - Save v65: guarda o saldo de giros da Loot Cave. Saves v64 convertem o sinal
   antigo: caverna liberada vira **6 giros** e caverna recarregando vira **0**.
 

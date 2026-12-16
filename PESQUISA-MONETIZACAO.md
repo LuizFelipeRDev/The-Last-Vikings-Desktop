@@ -343,6 +343,7 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
 | Loot Cave | Túnel do Tempo | **20 / 30 / 60 HS** (média 26) | todo 6º giro; 2 giros por ponto de estamina, teto 6 (§4.1) |
 | Primeira vitória terrestre | painel de recompensa da cidade | 10 / 20 / 30 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
+| Repetir uma vitória terrestre | painel de recompensa da cidade | 2 / 4 / 6 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten >= 2` |
 
 Detalhes:
 
@@ -360,6 +361,11 @@ Detalhes:
   recompensa (`CaptureHackSilverBanner`), sem ocupar nem alterar os três slots.
   Os três slots do painel já vêm sempre preenchidos (ouro, recurso e
   herói/pet/recrutas), então não há espaço livre para recursos extras.
+- Repetir uma batalha terrestre já vencida paga um sorteio menor, também na faixa
+  escura: **2 HS em 60%**, **4 HS em 30%** e **6 HS em 10%** (média **3,2 HS**).
+  A regra vale para `TimesThisLandBattleBeaten >= 2`. O valor fica bem abaixo dos
+  ~4,3 HS por giro da Loot Cave, então farmar a mesma cidade não vira a fonte
+  dominante de HS.
 - **PvP não dá HS.** Recompensas de PvP são só recursos/ouro.
 - **Achievements não dão HS** (só ouro/recursos).
 - **World boss** não foi encontrado dando HS.
