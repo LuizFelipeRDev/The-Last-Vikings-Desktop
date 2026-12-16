@@ -192,6 +192,10 @@ PC battle shortcuts:
   always Eric. When a raid starts, the town hero is hidden while the same hero
   jumps into the boat, so the hero never appears twice. Changing or evolving the
   selected hero updates the town character when the hero screen is closed.
+- The Valhalla **revive portal is gone**: it was a rewarded-video offer and the
+  desktop build has no ad SDK. Heroes are never actually taken by Odin in this
+  port, so nothing is charged either — Ratatoskr still closes the scene and the
+  owl flies you back to town.
 
 ## Save files
 

@@ -25,6 +25,13 @@ semântico.
 - Save v65: guarda o saldo de giros da Loot Cave. Saves v64 convertem o sinal
   antigo: caverna liberada vira **6 giros** e caverna recarregando vira **0**.
 
+### Removido
+
+- Revive de herói por anúncio: o portal de vídeo do Valhalla saiu junto com as
+  classes do portal. O herói nunca é perdido neste port (`DiableLosingHerosToOdin`),
+  então não há cobrança em HS: o esquilo ainda fecha a cena e a coruja leva de
+  volta para a cidade.
+
 ## [0.2.0] - 2026-12-14
 
 ### Adicionado

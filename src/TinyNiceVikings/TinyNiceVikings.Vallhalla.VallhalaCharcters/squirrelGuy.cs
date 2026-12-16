@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using PixelCharacter;
 using PixelCharacter.Speech;
-using SpringAdvert;
 using TinyNiceVikings.Vallhalla.VallhalaCharcters.VideoCheat;
 
 namespace TinyNiceVikings.Vallhalla.VallhalaCharcters;
@@ -26,12 +25,6 @@ internal class squirrelGuy
 		HasStartedTalking = false;
 	}
 
-	public void VideoIsComplete()
-	{
-		Ratatoskr.StopTalkingAndCloseTextBox();
-		Ratatoskr.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, SquirrelGuyText.GetTextForSquirrelGuyVideoComplete());
-	}
-
 	public void UpdatesquirrelGuy(float DeltaTime, out bool TextIsDone, Player player)
 	{
 		TextIsDone = false;
@@ -40,7 +33,7 @@ internal class squirrelGuy
 		if (Ratatoskr.vLocation == Ratatoskr.TargetLocation && !HasStartedTalking)
 		{
 			HasStartedTalking = true;
-			Ratatoskr.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, SquirrelGuyText.GetTextForSquirrelGuyIntro(AdvertManager.ThereAreVideoAdsToShow()));
+			Ratatoskr.SayThis(AssetContainer.RevisedPixelFont, SpeechDirection.RIGHT, AssetContainer.TextBoxTextSize, SquirrelGuyText.GetTextForSquirrelGuyIntro());
 		}
 		if (HasStartedTalking)
 		{

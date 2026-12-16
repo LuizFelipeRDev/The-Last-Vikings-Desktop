@@ -21,8 +21,6 @@ internal class VallhllaCharacterManager
 
 	private bool SwitchedStateToVideoView;
 
-	private bool ShowingVideoScreen;
-
 	private float ExitAutoTimer;
 
 	private bool Exited;
@@ -53,14 +51,6 @@ internal class VallhllaCharacterManager
 		SwitchedToFinal = false;
 	}
 
-	public void VideoIsComplete(Player player)
-	{
-		if (videochatmanager.VideoIsComplete(player))
-		{
-			heroguy.Revive();
-		}
-	}
-
 	public void UpdtteVallhllaCharacterManager(float DeltaTime, Player player)
 	{
 		bool StartLerpToTown = false;
@@ -70,7 +60,6 @@ internal class VallhllaCharacterManager
 			if (odiantextmanager.HeroWasKiled)
 			{
 				SwitchedStateToVideoView = true;
-				ShowingVideoScreen = true;
 			}
 			else
 			{

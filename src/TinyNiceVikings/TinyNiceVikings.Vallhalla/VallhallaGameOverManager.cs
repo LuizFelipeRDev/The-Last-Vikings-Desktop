@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
-using TinyNiceVikings.Adverrtising;
 using TinyNiceVikings.Annalytics.gpgs;
 using TinyNiceVikings.Audio;
 using TinyNiceVikings.TownMenu;
@@ -12,8 +11,6 @@ namespace TinyNiceVikings.Vallhalla;
 
 internal class VallhallaGameOverManager
 {
-	private static VideoPlayBackStateHandler videoplaybackmanager;
-
 	private MapViewManager mapviewmanager;
 
 	private int RelicTaken;
@@ -37,7 +34,6 @@ internal class VallhallaGameOverManager
 	public VallhallaGameOverManager(Player player)
 	{
 		MusicManager.playsong(SongTitle.Vallhalla, ref Game1.MusicMngr, restart: true);
-		videoplaybackmanager = new VideoPlayBackStateHandler(ADVERTLOCATION.Vallhalla);
 		Game1.gamestate = GameState.Vallhalla_GameOver;
 		player.trophy_andworldprogress.GetIndexOfRandomTrophyToDestroy(out RelicTaken, out WaveRelicTakenFrom, player);
 		if (RelicTaken == -1)
@@ -67,17 +63,8 @@ internal class VallhallaGameOverManager
 		Sengine.TargetWorldOriginandScale.Y = Sengine.WorldOriginandScale.Y;
 	}
 
-	internal static void TryToPlayVideo_HorribleUpwardsFunctionCall()
-	{
-		videoplaybackmanager.ActivateVideoPlayBackStateHandler();
-	}
-
 	public void UpdateVallhallaGameOverManager(float DeltaTime, Player player)
 	{
-		if (videoplaybackmanager.UpdateVideoPlayBackStateHandler(DeltaTime, player))
-		{
-			charactermanager.VideoIsComplete(player);
-		}
 		valhallatextmananager.UpdateValhalla_TextManager(DeltaTime);
 		charactermanager.UpdtteVallhllaCharacterManager(DeltaTime, player);
 		vworld.UpdateVWorld(DeltaTime);
@@ -119,6 +106,5 @@ internal class VallhallaGameOverManager
 		vworld.DrawVWorld(pointspritebatch);
 		charactermanager.DrawVallhllaCharacterManager(pointspritebatch);
 		valhallatextmananager.DrawValhalalaTextManager(pointspritebatch, RelicTaken, HeroIndexTaken, HeroWasTaken);
-		videoplaybackmanager.DrawVideoPlayBackStateHandler(pointspritebatch);
 	}
 }

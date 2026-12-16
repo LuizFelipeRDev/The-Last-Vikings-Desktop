@@ -309,20 +309,24 @@ por HS (`IAPType.ReclaimStaminaForHackSilver`).
   offline dá 50/dia, enquanto o ouro começa em 2 e é a moeda de progressão
   (níveis de herói custam 500–50.000).
 
-### 4.3 Valhalla (reviver herói)
+### 4.3 Valhalla (reviver herói) — removido no desktop
 
-Local: tela de **game over** da campanha solo (`ADVERTLOCATION.Vallhalla`).
-Código: `VallhallaGameOverManager`, `VallhllaCharacterManager.VideoIsComplete`.
+Local: tela de **game over** da campanha solo. Código: `VallhallaGameOverManager`,
+`VallhllaCharacterManager`, `VideoCheatManager`.
 
-| Custo | Recompensa |
-| --- | --- |
-| 1 anúncio | `heroguy.Revive()` — o herói morto volta |
+No mobile o caminho era: **1 anúncio** → `heroguy.Revive()`, e o anúncio não
+devolvia o troféu perdido (`RelicTaken` continua sendo aplicado ao sair).
 
-- O anúncio **não** devolve o troféu perdido; `RelicTaken` continua sendo
-  aplicado ao sair.
-- No port, `FlagSettings.DiableLosingHerosToOdin = true` já impede a perda
-  permanente do herói; nesse estado o anúncio é mais uma animação de revive do
-  que uma proteção real. Se a flag virar `false`, ele passa a evitar a perda.
+No port desktop o anúncio e o portal de revive foram **removidos**:
+
+- o jogo não tem SDK de anúncios (`AdvertManager.ThereAreVideoAdsToShow()` é
+  sempre `false`), então o portal já era inalcançável;
+- `FlagSettings.DiableLosingHerosToOdin = true` faz o herói **nunca** ser perdido,
+  então cobrar HS por um revive seria cobrar por um efeito cosmético.
+
+A sequência de Valhalla continua igual (Odin leva o troféu, o esquilo conversa) e
+o jogador volta para a cidade pelo botão da coruja. **Não há custo em HS** e nada
+é cobrado pela volta do herói.
 
 ### 4.4 Fallback de anúncio interno
 
@@ -548,7 +552,7 @@ trabalho, mas o jogador precisa conhecer as teclas.
 | Baú da Maria | `.../TreasureTrackerGirl.gs/gst.cs` |
 | Evento idle | `TinyNiceVikings/IdleGameState.cs` |
 | Anúncio (Túnel) | `TinyNiceVikings.Adverrtising/TunnelOfTimeManager.cs`, `.../TunnelOfTimeCalculator/TunnelOfTimeGacha.cs` |
-| Anúncio (Valhalla) | `TinyNiceVikings.Vallhalla/VallhallaGameOverManager.cs` |
+| Revive de herói (removido) | `TinyNiceVikings.Vallhalla/VallhallaGameOverManager.cs`, `.../VallhalaCharcters/VideoCheat/VideoCheatManager.cs` |
 | Stub desktop IAP | `Platform.Desktop/IAPAndroid/IAPHandlerAndroid.cs` |
 | Stub desktop ads | `Platform.Desktop/SpringAdvert/AdvertManager.cs` |
 
