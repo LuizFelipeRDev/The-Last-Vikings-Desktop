@@ -69,7 +69,7 @@ internal class BattleButton
 			{
 				IsForHackSilver = true;
 				CanAffordWithHackSIlver = false;
-				if (player.inventory.Gipc(VallidateValue: true) >= HackSilverForStaminaLayout.Cost)
+				if (player.inventory.Gipc(VallidateValue: true) >= HackSilverForStaminaLayout.GetCost(player))
 				{
 					CanAffordWithHackSIlver = true;
 				}

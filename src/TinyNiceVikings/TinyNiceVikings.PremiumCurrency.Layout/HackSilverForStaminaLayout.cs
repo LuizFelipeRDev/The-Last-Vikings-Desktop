@@ -13,9 +13,17 @@ namespace TinyNiceVikings.PremiumCurrency.Layout;
 
 internal class HackSilverForStaminaLayout : BaseLayout
 {
-	private int STCost = 20;
+	// Desktop: rewarded ads are gone, so the refill is priced per stamina point.
+	// 2 HS per point keeps a full bar meaningful without turning it into a toll.
+	internal const int HacksilverPerStaminaPoint = 2;
 
-	internal static int Cost = 20;
+	internal const int MinimumCost = 20;
+
+	internal const int MinimumStaminaGiven = 10;
+
+	private int STCost = MinimumCost;
+
+	private int refillTarget;
 
 	private UITextButton backButton;
 
@@ -38,6 +46,8 @@ internal class HackSilverForStaminaLayout : BaseLayout
 		backButton = buttons[0] as UITextButton;
 		yesButton = buttons[1] as UITextButton;
 		yLerper.Value = (yLerper.TargetValue = frameBox.vLocation.Y);
+		refillTarget = GetRefillTarget(player);
+		STCost = GetCostForGain(refillTarget - player.stam.GetCurrentStamina(QuickGet: false));
 		if (player.inventory.Gipc() < STCost)
 		{
 			yesButton.SetText("+");
@@ -90,15 +100,19 @@ internal class HackSilverForStaminaLayout : BaseLayout
 		}
 		else if (yesButton.IsClicked(player.player.touchinput, Vector2.Zero))
 		{
-			if (player.inventory.Spc(STCost, PcLoc.HackSilverForStamina))
+			int currentStamina = player.stam.GetCurrentStamina(QuickGet: false);
+			if (currentStamina >= refillTarget)
+			{
+				// The bar refilled while the panel was open: nothing left to buy.
+				StartedExit = true;
+				SummaryHolder.PremiumCurrencyJustExited = true;
+				result = BUTTON_RESULT.BACK;
+			}
+			else if (player.inventory.Spc(STCost, PcLoc.HackSilverForStamina))
 			{
 				SummaryHolder.PremiumCurrencyJustExited = true;
 				result = BUTTON_RESULT.BACK;
 				StartedExit = true;
-				// Desktop: this replaced the rewarded-ad refill, so guarantee at
-				// least 10 stamina even when the bar is already nearly full.
-				int currentStamina = player.stam.GetCurrentStamina(QuickGet: false);
-				int refillTarget = Math.Max(Math.Max(player.stam.GetStamcap(QuickGet: false), 20), currentStamina + 10);
 				player.stam.GiveStamina(refillTarget - currentStamina);
 			}
 			else
@@ -107,6 +121,22 @@ internal class HackSilverForStaminaLayout : BaseLayout
 			}
 		}
 		return result;
+	}
+
+	internal static int GetCostForGain(int staminaGain)
+	{
+		return Math.Max(MinimumCost, staminaGain * HacksilverPerStaminaPoint);
+	}
+
+	internal static int GetRefillTarget(Player player)
+	{
+		int currentStamina = player.stam.GetCurrentStamina(QuickGet: false);
+		return Math.Max(Math.Max(player.stam.GetStamcap(QuickGet: false), MinimumStaminaGiven), currentStamina + MinimumStaminaGiven);
+	}
+
+	internal static int GetCost(Player player)
+	{
+		return GetCostForGain(Math.Max(0, GetRefillTarget(player) - player.stam.GetCurrentStamina(QuickGet: false)));
 	}
 
 	public override void Draw(SpriteBatch pointspritebatch)

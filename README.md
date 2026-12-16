@@ -155,9 +155,10 @@ PC battle shortcuts:
 
 - **Auto-fire:** no longer reduces hero XP. A sea raid finished with auto-fire
   off grants a **+10% XP** bonus, shown on the results screen.
-- **Stamina:** rewarded ads are gone, so sea and land battles both offer the
-  **20 HS** bar refill when stamina is too low. It always restores at least 10
-  points.
+- **Stamina:** rewarded ads are gone, so sea and land battles both offer a
+  HackSilver bar refill when stamina is too low. It costs **2 HS per stamina
+  point** (minimum **20 HS**) and always restores at least 10 points, so a refill
+  usually runs **20–70 HS**.
 - **Black Hand:** the gold ball costs **50 HS** and pays **450/500/550 gold**.
   Legacy saves that still hold the old 3,000–5,000 predictions are repaired
   when Barry opens, so the old payout cannot happen again.

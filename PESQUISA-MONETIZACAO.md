@@ -157,12 +157,14 @@ Local: painel de estamina no **resumo do mapa** (`SummaryHolder` →
 
 | Ação | Custo | Resultado |
 | --- | ---: | --- |
-| Recarregar estamina | **20 HS** | enche até `max(cap, 20)`; garante pelo menos +10 pontos |
+| Recarregar estamina | **2 HS por ponto** (piso **20 HS**) | enche até `max(cap, 20)`; garante pelo menos +10 pontos |
 
-- No port Desktop o refill de 20 HS é oferecido em **batalha terrestre e
-  marítima**; o antigo botão de anúncio marítimo foi removido (não há SDK de
-  anúncios).
-- Se você não tem 20 HS, o botão vira `"+"` e abre a loja de HS.
+- No port Desktop o refill é oferecido em **batalha terrestre e marítima**; o
+  antigo botão de anúncio marítimo foi removido (não há SDK de anúncios).
+- O preço é `max(20, 2 × pontos ganhos)`, calculado no construtor do layout e
+  exibido no texto `TO MAXIMUM FOR X HACKSILVER`. A cobrança usa o mesmo valor
+  cobrado. Na prática a recarga custa **20–70 HS** (10–35 pontos).
+- Se você não tem o valor exibido, o botão vira `"+"` e abre a loja de HS.
 
 ### 3.3 Mercador viajante
 

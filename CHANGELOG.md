@@ -19,6 +19,9 @@ semântico.
 - Batalha terrestre repetida: vencer de novo uma cidade já conquistada passou a
   pagar **2 / 4 / 6 HS** (60% / 30% / 10%) na faixa do painel de recompensa, em
   vez de não pagar nada. A primeira vitória continua valendo **10 / 20 / 30 HS**.
+- Recarga de estamina: passou de **20 HS** fixos para **2 HS por ponto**
+  restaurado (piso de **20 HS**), e o preço exibido no painel já é o valor
+  cobrado. Na prática a recarga custa **20–70 HS**.
 - Save v65: guarda o saldo de giros da Loot Cave. Saves v64 convertem o sinal
   antigo: caverna liberada vira **6 giros** e caverna recarregando vira **0**.
 
