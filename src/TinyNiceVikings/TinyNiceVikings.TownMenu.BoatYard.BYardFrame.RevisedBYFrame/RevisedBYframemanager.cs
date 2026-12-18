@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using TinyNiceVikings.Boats;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.GenericUI.AlchemistTopUp;
 using TinyNiceVikings.TownMenu.BoatYard.BYardFrame.AllBoats;
 using TinyNiceVikings.TownMenu.BoatYard.BYardFrame.BoatNotUnlocked;
@@ -24,6 +26,8 @@ internal class RevisedBYframemanager
 	private bool UsingAllBoats;
 
 	private AllBoatsUpgradedAndPurchaseManager allboatsunlockedmanager;
+
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
 	public RevisedBYframemanager(Player player)
 	{
@@ -60,7 +64,12 @@ internal class RevisedBYframemanager
 		{
 			MakeNew(player);
 		}
+		RegisterKeyboardFocus(player, Offset);
 		qmbtn.UpdateQMButton(DeltaTime, player, Offset, out TouchedQuestion);
+		if (TouchedQuestion)
+		{
+			player.player.touchinput.MultiTouchTapArray[0] = new Vector2(-1000f, -1000f);
+		}
 		if (UsingAllBoats)
 		{
 			allboatsunlockedmanager.UpdateAllBoatsUpgradedAndPurchaseManager(DeltaTime);
@@ -74,6 +83,20 @@ internal class RevisedBYframemanager
 			player.player.touchinput.MultiTouchTapArray[0] = new Vector2(-1000f, -1000f);
 			WaitingToResetView = true;
 		}
+	}
+
+	private void RegisterKeyboardFocus(Player player, Vector2 Offset)
+	{
+		focusTargets.Clear();
+		if (Offset.X == 0f)
+		{
+			qmbtn.AddKeyboardFocusTargets(Offset, focusTargets);
+			if (!UsingAllBoats && boatnotunlockedmanager == null)
+			{
+				costlayout.AddKeyboardFocusTargets(Offset, focusTargets);
+			}
+		}
+		KeyboardFocusManager.UpdatePanel("BoatYard", player, focusTargets);
 	}
 
 	public void DrawRevisedBYframemanager(SpriteBatch pointspritebatch, Vector2 Offset)

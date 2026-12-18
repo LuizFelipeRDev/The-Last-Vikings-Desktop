@@ -8,6 +8,7 @@ using TinyNiceVikings.Events.CurrentEvent;
 using TinyNiceVikings.Events.OfflineEvents;
 using TinyNiceVikings.EvolutionState;
 using TinyNiceVikings.ForegroundEffects;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Game;
 using TinyNiceVikings.HallOfLoot;
 using TinyNiceVikings.HeroInfo;
@@ -325,6 +326,7 @@ internal class GameStateManager
 
 	public void UpdateGameStateManager(float DeltaTime, ref Player[] players, ContentManager Content, ref PersistentNetworkManager persistentnetworkmanager, ref EventHolder eventholder, ref OfflineEventScheduler offlineeventscheduler)
 	{
+		KeyboardFocusManager.BeginFrame(DeltaTime);
 		Game1.purchaseoverlay.UpdatePurchaseOverlay(players[0], DeltaTime);
 		Game1.screenfade.UpdateScreenFade(DeltaTime);
 		if (Game1.screenfade.FadeToBlackComplete)
@@ -446,6 +448,7 @@ internal class GameStateManager
 			premiumcurrencymanager = new PremiumCurrencyManager();
 		}
 		premiumcurrencymanager.DrawPremiumCurrencyManager(pointspritebatch);
+		KeyboardFocusManager.Draw(pointspritebatch);
 		foregroundfxmanager.Draw(pointspritebatch);
 		player.DrawEveryFrame(pointspritebatch);
 		Game1.screenfade.DrawFade(pointspritebatch, AssetContainer.SpriteSheet);

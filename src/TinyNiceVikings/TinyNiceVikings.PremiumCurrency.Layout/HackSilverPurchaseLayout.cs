@@ -49,6 +49,27 @@ internal class HackSilverPurchaseLayout : BaseLayout
 		return purchaseButtons;
 	}
 
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn())
+		{
+			return;
+		}
+		base.AddKeyboardFocusTargets(targets);
+		if (purchaseButtons == null)
+		{
+			return;
+		}
+		for (int i = 0; i < purchaseButtons.Count; i++)
+		{
+			UIPanelIconAndLabelButton button = purchaseButtons[i];
+			if (button != null && button.bActive && button.scale > 0f)
+			{
+				targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(button, Vector2.Zero), button.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+			}
+		}
+	}
+
 	public override void LerpIn()
 	{
 		base.LerpIn();

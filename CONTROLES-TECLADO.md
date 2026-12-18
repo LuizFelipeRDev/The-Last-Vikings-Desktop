@@ -23,11 +23,34 @@ para onde você está indo; ao chegar numa tela vindo da direita, a loja mais à
 direita já aparece marcada. Só quando a mira está na última loja daquele lado é
 que a mesma tecla troca de tela. `E` abre a loja marcada.
 
-A mira some quando o mouse se move, quando uma loja ou painel está aberto e
-durante tutoriais ou transições de câmera. `A` e `D` continuam existindo para
-rolagem lateral contínua em painéis que precisam de arrasto livre. `↑` e `↓`
-simulam o arrasto vertical do dedo: para ver o que está **acima**, pressione
-`↑`.
+A mira das lojas some quando o mouse se move, quando uma loja ou painel está
+aberto e durante tutoriais ou transições de câmera. `A` e `D` continuam
+existindo para rolagem lateral contínua em painéis que precisam de arrasto
+livre. `↑` e `↓` simulam o arrasto vertical do dedo: para ver o que está
+**acima**, pressione `↑`.
+
+## Botões de painéis e lojas
+
+| Tecla | Ação |
+| --- | --- |
+| Setas | Movem a mira dourada de botão em botão na direção pressionada |
+| `E` | Confirma o botão marcado (abre, compra ou equipa) |
+| `Delete` | Ação alternativa: desequipa a arma ativa ou equipa uma arma da reserva |
+| `Shift` + `↑` / `↓` | Arrasto vertical fino, quando o painel aceita arrasto |
+| `Esc` / botão direito | Volta / fecha o painel |
+
+Com uma loja ou painel aberto, as setas passam a mover uma mira dourada entre
+os botões: mercador viajante, recrutamento, visualização e seleção de heróis,
+atribuição de armas, taverna de poções (frasco e ícones de pet), estaleiro,
+textos de dica e os painéis de troca de ouro, compra de HackSilver, alquimista,
+fusão de armas e moeda premium. A primeira seta marca o botão mais adequado
+naquela direção e as seguintes percorrem os demais. `E` aciona o botão marcado
+como um toque; na fusão de armas, `E` em `+`, `-` ou `Máx` ajusta o percentual.
+
+Na atribuição de armas, `E` no ícone de uma arma equipada abre o detalhe e
+`Delete` desequipa a arma; num ícone da reserva, `Delete` equipa no primeiro
+espaço vazio compatível. A mira some quando o mouse se move. Enquanto ela está
+ativa, `Shift` + `↑`/`↓` continua funcionando como arrasto vertical fino.
 
 ## Batalha de navegação (mar)
 

@@ -6,6 +6,16 @@ semântico.
 
 ## [Não lançado]
 
+### Adicionado
+
+- Botões de lojas e painéis operáveis só pelo teclado: as setas movem uma mira
+  dourada de botão em botão e `E` confirma (abre, compra, equipa ou ajusta).
+  Funciona no mercador viajante, recrutamento, heróis, atribuição de armas,
+  taverna de poções, estaleiro, dicas, troca de ouro, compra de HackSilver,
+  alquimista, fusão de armas e painéis de moeda premium. Na atribuição de
+  armas, `Delete` desequipa a arma ativa ou equipa uma arma da reserva;
+  `Shift`+`↑`/`↓` continua como arrasto vertical fino.
+
 ### Alterado
 
 - Loot Cave: o prêmio de **250 ouro** caiu de **5%** para **3%**.

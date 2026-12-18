@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TownMenu.Recruitment.Heroes.HeroDetailView;
 
 namespace TinyNiceVikings.TownMenu.BoatYard.BYardFrame.RevisedBYFrame;
@@ -18,6 +20,11 @@ internal class QMButton
 		questionmarkbutton.vLocation.Y -= 283f * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
 		questionmarkbutton.vLocation.X += 380f;
 		questionmarkbutton.scale = 2.5f;
+	}
+
+	public void AddKeyboardFocusTargets(Vector2 Offset, List<KeyboardFocusTarget> targets)
+	{
+		questionmarkbutton.AddKeyboardFocusTarget(Offset, targets);
 	}
 
 	public void UpdateQMButton(float DeltaTime, Player player, Vector2 Offset, out bool TouchedQuestion)

@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using SEngine.Localization;
 using TinyNiceVikings.Annalytics.gpgs;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.GenericUI.AlchemistTopUp.AlchemistInfo;
 using TinyNiceVikings.GenericUI.ResourcePurchase;
 using TinyNiceVikings.LandBattles.SiegeTower.UpgadeSiegeTower.ManagerSiegeTowerView;
@@ -120,6 +122,13 @@ internal class AlchemistTopUpButton
 		BuyText = new GameObject();
 		BuyText.SetAllColours(ColourData.MainGreen);
 		BuyText.vLocation.Y += 15f;
+	}
+
+	internal void AddKeyboardFocusTarget(Vector2 Offset, List<KeyboardFocusTarget> targets)
+	{
+		Vector2 center = Offset + vLocation;
+		Vector2 size = new Vector2(buttonframe.DrawRect.Width * 2f * buttonframe.scale, buttonframe.DrawRect.Height * buttonframe.scale);
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: false, useMultiTouchTap: true));
 	}
 
 	public bool UpdateAlchemistTopUpButton(Player player, float DeltaTime, Vector2 Offset)

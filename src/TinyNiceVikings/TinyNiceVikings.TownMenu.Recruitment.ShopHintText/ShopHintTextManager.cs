@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using SEngine.Input;
 using TinyNiceVikings.VikingCharacters;
 using TinyNiceVikings.VikingCharacters.CharacterManager.ShopKeepers;
 using TinyNiceVikings.VikingCharacters.VikingCharacters.CharacterManager.ShopKeepers;
@@ -63,7 +64,7 @@ internal class ShopHintTextManager
 		else
 		{
 			bool flag = false;
-			if (player.player.touchinput.MultiTouchTapArray[0].X >= 0f || player.inputmap.BackTapped)
+			if (player.player.touchinput.MultiTouchTapArray[0].X >= 0f || player.inputmap.BackTapped || PC_KeyState.E_PressedThisFrame)
 			{
 				flag = true;
 			}

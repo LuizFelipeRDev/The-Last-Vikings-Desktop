@@ -202,6 +202,36 @@ internal class HeroSelectButtonManager
 		}
 	}
 
+	internal void AddKeyboardFocusTargets(float detailViewDrag, System.Collections.Generic.List<KeyboardFocusTarget> targets)
+	{
+		if (lerperTopButton.Value == 0f && !CurrentlySelectedHeroIsShowing && detailViewDrag > -50f)
+		{
+			AddKeyboardFocusTarget(SelectButton, detailViewDrag, targets);
+		}
+		if (lerperBottomButton.Value == 0f)
+		{
+			if (UsingLevelUpButton && detailViewDrag > -100f)
+			{
+				AddKeyboardFocusTarget(LevelUpButton, detailViewDrag, targets);
+			}
+			if (UsingEvolveButton && detailViewDrag + ExtraDrawHeight > -100f)
+			{
+				AddKeyboardFocusTarget(EvolveButton, detailViewDrag, targets);
+			}
+		}
+	}
+
+	private static void AddKeyboardFocusTarget(UIButton button, float detailViewDrag, System.Collections.Generic.List<KeyboardFocusTarget> targets)
+	{
+		if (!button.bActive)
+		{
+			return;
+		}
+		Vector2 center = button.vLocation + new Vector2(0f, detailViewDrag);
+		Vector2 size = new Vector2((float)button.DrawRect.Width * button.scale, (float)button.DrawRect.Height * button.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.ScreenRatioUpwardsMultiplier.Y);
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
+	}
+
 	public void UpdateHeroButtonManager(Player player, float DeltaTime, float DetailViewDrag, out int SelectedThisHeroIndex)
 	{
 		SelectedThisHeroIndex = -1;

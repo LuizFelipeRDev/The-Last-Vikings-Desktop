@@ -1,9 +1,16 @@
+using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using SEngine.Camera;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TownMenu.Recruitment.CurrentWeapons.EquipedWeapons;
+using TinyNiceVikings.TownMenu.Recruitment.Heroes;
 using TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment;
+using TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment.ActiveWeapons;
+using TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment.WeaponsRack.ReservedWepaonsGrid;
+using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
 using TinyNiceVikings.WeaponMergeReveal;
 using TinyNiceVikings.Weapons;
 
@@ -26,6 +33,8 @@ internal class WeaponAssignementManager
 	private SwapButton swapbutton;
 
 	private SwapButton swapToHeroesbutton;
+
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
 	public bool SwitchingPage;
 
@@ -87,6 +96,7 @@ internal class WeaponAssignementManager
 		bool result = false;
 		lerper.UpdateLerpHandler(DeltaTime);
 		Offset = new Vector2(lerper.Value, 0f);
+		RegisterKeyboardFocus(player, MainOffset, Offset);
 		inventory_weaponsrack.UpdateUnEquippedWeaponsManager(DeltaTime, Offset, swapbutton.vLocation.X, player.player.touchinput, icondragcontroller.IsDraggingIconHorizontally, MainOffset != Vector2.Zero, player);
 		bool flag = swapbutton.UpdateSwapButton(Offset, player, DeltaTime);
 		bool flag2 = swapToHeroesbutton.UpdateSwapButton(Offset, player, DeltaTime);
@@ -114,6 +124,109 @@ internal class WeaponAssignementManager
 			SwitchingPage = false;
 		}
 		return result;
+	}
+
+	private void RegisterKeyboardFocus(Player player, Vector2 mainOffset, Vector2 pageOffset)
+	{
+		focusTargets.Clear();
+		bool canFocus = !SwitchingPage && !icondragcontroller.IsDraggingIconHorizontally && !IconDragController.WepaonSwapPopUpIsActive && !icondragcontroller.ConfirmDialogueActive && !inventory_weaponsrack.IsTryingToDrag && !currentweaponsmanager.activeweaponsframe.activeweaponmanager.IsTryingToDrag && mainOffset.X == 0f && lerper.Value == 0f && inventory_weaponsrack.IsOffsetSettled && TownTutorialManager.activetowntutorial != ActiveTownTutorial.EquipWeapon && TownTutorialManager.activetowntutorial != ActiveTownTutorial.EquipHero_Seqyn_SeaBattle;
+		if (canFocus)
+		{
+			Vector2 weaponOffset = mainOffset - pageOffset;
+			AddActiveWeaponFocusTargets(weaponOffset, player);
+			AddReserveWeaponFocusTargets(pageOffset, player);
+			currentweaponsmanager.AddKeyboardFocusTargets(weaponOffset, focusTargets);
+			swapbutton.AddKeyboardFocusTargets(focusTargets);
+			swapToHeroesbutton.AddKeyboardFocusTargets(focusTargets);
+		}
+		KeyboardFocusManager.UpdatePanel("WeaponAssignment", player, focusTargets);
+	}
+
+	private void AddActiveWeaponFocusTargets(Vector2 weaponOffset, Player player)
+	{
+		ActiveWeaponIconsManager active = currentweaponsmanager.activeweaponsframe.activeweaponmanager;
+		for (int i = 0; i < active.weaponsiconswithstats.Count; i++)
+		{
+			WeaponIconWithStats icon = active.weaponsiconswithstats[i];
+			if (icon.weaponimage.WeaponIndex <= -1)
+			{
+				continue;
+			}
+			Vector2 center = weaponOffset + active.BaseOffsetForIconsOnEquippedMenu + icon.vLocation;
+			Vector2 size = new Vector2((float)icon.weaponiconframe.DrawRect.Width * icon.weaponiconframe.scale, (float)icon.weaponiconframe.DrawRect.Height * icon.weaponiconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+			int slot = i;
+			focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false, () => UnequipActiveWeapon(slot, player)));
+		}
+	}
+
+	private void AddReserveWeaponFocusTargets(Vector2 pageOffset, Player player)
+	{
+		WeaponsInReserveManager reserve = inventory_weaponsrack.weaponsreserve;
+		Vector2 reserveOffset = pageOffset + inventory_weaponsrack.ExtraOffset + inventory_weaponsrack.dragcontroller.CurrentOffset;
+		HeroViewFrame frame = inventory_weaponsrack.weaponrackframe;
+		Vector2 frameTopLeft = frame.vLocation + pageOffset + inventory_weaponsrack.ExtraOffset;
+		Vector2 frameSize = new Vector2((float)frame.DrawRect.Width * frame.scale, 121f * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+		for (int i = 0; i < reserve.weaponicons.Count; i++)
+		{
+			WeaponIconWithStats icon = reserve.weaponicons[i];
+			int weaponIndex = icon.weaponimage.WeaponIndex;
+			if (weaponIndex <= -1)
+			{
+				continue;
+			}
+			Vector2 center = reserveOffset + icon.vLocation;
+			if (center.Y >= WeaponsInReserveManager.BottomOfZone || icon.vLocation.Y + reserveOffset.Y >= Sengine.ReferenceScreenRes.Y - 150f || icon.vLocation.Y + reserveOffset.Y <= 100f - (1f - Sengine.ScreenRationReductionMultiplier.Y) * 400f)
+			{
+				continue;
+			}
+			if (center.X <= frameTopLeft.X || center.X >= frameTopLeft.X + frameSize.X || center.Y <= frameTopLeft.Y || center.Y >= frameTopLeft.Y + frameSize.Y)
+			{
+				continue;
+			}
+			Vector2 size = new Vector2((float)icon.weaponiconframe.DrawRect.Width * icon.weaponiconframe.scale, (float)icon.weaponiconframe.DrawRect.Height * icon.weaponiconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+			Weapon weapon = (Weapon)weaponIndex;
+			focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false, () => EquipReserveWeapon(weapon, player)));
+		}
+	}
+
+	private void UnequipActiveWeapon(int slotIndex, Player player)
+	{
+		if (slotIndex < 0 || slotIndex >= player.inventory.weaponsInventory.CurrelyEquippedWeaponIndexes.Count || player.inventory.weaponsInventory.CurrelyEquippedWeaponIndexes[slotIndex].X <= -1)
+		{
+			return;
+		}
+		player.inventory.weaponsInventory.UnnasignWeapon(slotIndex, player);
+		RefreshWeaponIcons(player);
+	}
+
+	private void EquipReserveWeapon(Weapon weapon, Player player)
+	{
+		int weaponIndex = (int)weapon;
+		if (weaponIndex <= -1 || player.inventory.weaponsInventory.WeaponInventoryStatus[weaponIndex].NumberHeldInReserve <= 0)
+		{
+			return;
+		}
+		for (int i = 0; i < player.inventory.weaponsInventory.CurrelyEquippedWeaponIndexes.Count; i++)
+		{
+			if (player.inventory.weaponsInventory.CurrelyEquippedWeaponIndexes[i].X != -1)
+			{
+				continue;
+			}
+			if (player.inventory.weaponsInventory.CanWeaponBePlaced(i, weapon) != TryToAssignWeaponResult.WeapponCanBePlacedInThisSlot_AsItIsEmpty)
+			{
+				continue;
+			}
+			player.inventory.weaponsInventory.AssignWepon(i, TryToAssignWeaponResult.WeapponCanBePlacedInThisSlot_AsItIsEmpty, weapon, player);
+			RefreshWeaponIcons(player);
+			return;
+		}
+	}
+
+	private void RefreshWeaponIcons(Player player)
+	{
+		currentweaponsmanager.activeweaponsframe.activeweaponmanager.ResetIcons(player);
+		inventory_weaponsrack.ResetIcons(player, Weapon.None, ResetAll: true);
+		player.SaveThisPlayer();
 	}
 
 	private void SwitchToOtherPage()

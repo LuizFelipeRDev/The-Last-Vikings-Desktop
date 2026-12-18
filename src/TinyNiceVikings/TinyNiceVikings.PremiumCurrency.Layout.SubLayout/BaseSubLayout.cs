@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
@@ -36,6 +37,10 @@ internal class BaseSubLayout
 	}
 
 	public virtual void Update(Player player)
+	{
+	}
+
+	public virtual void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
 	{
 	}
 

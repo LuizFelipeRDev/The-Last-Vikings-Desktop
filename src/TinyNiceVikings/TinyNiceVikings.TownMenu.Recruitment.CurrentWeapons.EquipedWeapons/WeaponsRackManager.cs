@@ -31,6 +31,8 @@ internal class WeaponsRackManager
 
 	public int IndexOfDraggedIcon;
 
+	internal bool IsOffsetSettled => Math.Abs(ExtraOffset.X - FramePosition.X) < 0.5f && Math.Abs(ExtraOffset.Y - FramePosition.Y) < 0.5f;
+
 	private Vector2 IconPositionOrigin;
 
 	public WeaponsRackManager(float ParentScale, Player player, Vector2 _TopLeft, Vector2 _SizeOfZone)

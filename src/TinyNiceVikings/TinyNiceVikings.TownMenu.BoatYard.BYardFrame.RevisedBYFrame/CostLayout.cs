@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using TinyNiceVikings.Annalytics.gpgs;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.GenericUI.AlchemistTopUp;
 using TinyNiceVikings.PremiumCurrency;
 using TinyNiceVikings.TownMenu.NewBoatReveal;
@@ -49,6 +51,11 @@ internal class CostLayout
 		alchemisttopupbutton.vLocation.X = 512f;
 		alchemisttopupbutton.vLocation.X += 200f;
 		alchemisttopupbutton.vLocation.Y += 130f * Sengine.ScreenRatioUpwardsMultiplier.Y;
+	}
+
+	public void AddKeyboardFocusTargets(Vector2 Offset, List<KeyboardFocusTarget> targets)
+	{
+		alchemisttopupbutton.AddKeyboardFocusTarget(Offset, targets);
 	}
 
 	public bool UpdateCostLayout(Vector2 Offset, float DeltaTime, Player player)

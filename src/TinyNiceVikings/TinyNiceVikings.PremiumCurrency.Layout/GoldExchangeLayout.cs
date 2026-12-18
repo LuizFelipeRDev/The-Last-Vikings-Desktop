@@ -94,6 +94,30 @@ internal class GoldExchangeLayout : BaseLayout
 		return purchaseButtons;
 	}
 
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn())
+		{
+			return;
+		}
+		base.AddKeyboardFocusTargets(targets);
+		if (buyHacksilverButton != null && buyHacksilverButton.bActive && buyHacksilverButton.scale > 0f)
+		{
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(buyHacksilverButton, Vector2.Zero), buyHacksilverButton.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+		}
+		if (purchaseButtons != null)
+		{
+			for (int i = 0; i < purchaseButtons.Count; i++)
+			{
+				UIPanelIconAndLabelButton button = purchaseButtons[i];
+				if (button != null && button.bActive && button.scale > 0f)
+				{
+					targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(button, Vector2.Zero), button.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+				}
+			}
+		}
+	}
+
 	public override void Draw(SpriteBatch pointspritebatch)
 	{
 		if (!ShouldNotDraw())

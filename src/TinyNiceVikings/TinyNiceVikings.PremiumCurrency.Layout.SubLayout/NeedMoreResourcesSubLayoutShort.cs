@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using TinyNiceVikings.GenericUI;
@@ -32,6 +33,14 @@ internal class NeedMoreResourcesSubLayoutShort : BaseSubLayout
 			return BUTTON_RESULT.GO_TO_BLACKHAND;
 		}
 		return BUTTON_RESULT.NONE;
+	}
+
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (getMoreButton != null && getMoreButton.bActive && getMoreButton.scale > 0f)
+		{
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(getMoreButton, vLocation), vLocation + getMoreButton.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+		}
 	}
 
 	public override void Draw(SpriteBatch pointspritebatch)

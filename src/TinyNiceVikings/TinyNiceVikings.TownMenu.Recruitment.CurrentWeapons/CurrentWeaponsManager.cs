@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using SEngine.Input;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TownMenu.Recruitment.CurrentWeapons.EquipedWeapons;
 using TinyNiceVikings.TownMenu.Recruitment.Heroes.HeroDetailView;
 using TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment.ActiveWeapons;
@@ -23,6 +25,11 @@ internal class CurrentWeaponsManager
 			HeroTextManager.SetTopPosition();
 		}
 		questionmarkbutton.vLocation = new Vector2(180f, HeroTextManager.TopOfTextPosition - 108f * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+	}
+
+	internal void AddKeyboardFocusTargets(Vector2 offset, List<KeyboardFocusTarget> targets)
+	{
+		questionmarkbutton.AddKeyboardFocusTarget(offset, targets);
 	}
 
 	public void UpdateWeaponsRackManager(float DeltaTime, Vector2 Offset, TouchInput touchinput, bool IconIsBeingDragged, out TryToAssignWeaponResult tapweaponresult, Player player, WeaponsRackManager weaponsrackmanager, out bool ActivateHint)

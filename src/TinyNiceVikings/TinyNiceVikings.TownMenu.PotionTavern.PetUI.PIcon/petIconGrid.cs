@@ -2,15 +2,29 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Pets.InGame;
 using TinyNiceVikings.Pets.InGame.PetDataStuff;
 using TinyNiceVikings.TownMenu.PotionTavern.PetUI.InfoTab;
+using TinyNiceVikings.TownMenu.Recruitment.Heroes.HeroIcons;
 
 namespace TinyNiceVikings.TownMenu.PotionTavern.PetUI.PIcon;
 
 internal class petIconGrid
 {
 	private List<PetIcon> peticons;
+
+	internal void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		for (int i = 0; i < peticons.Count; i++)
+		{
+			PetIcon petIcon = peticons[i];
+			HeroIconFrame frame = petIcon.heroframe;
+			Vector2 center = petIcon.vLocation;
+			Vector2 size = new Vector2(frame.DrawRect.Width * frame.scale, frame.DrawRect.Height * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y);
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
+		}
+	}
 
 	public bool EmptyRelaseTapInput;
 

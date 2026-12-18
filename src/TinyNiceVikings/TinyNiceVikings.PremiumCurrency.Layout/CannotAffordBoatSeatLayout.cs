@@ -88,6 +88,23 @@ internal class CannotAffordBoatSeatLayout : BaseLayout
 		backButton = buttons[0] as UITextButton;
 	}
 
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn())
+		{
+			return;
+		}
+		base.AddKeyboardFocusTargets(targets);
+		if (subLayouts == null)
+		{
+			return;
+		}
+		for (int i = 0; i < subLayouts.Count; i++)
+		{
+			subLayouts[i].AddKeyboardFocusTargets(targets);
+		}
+	}
+
 	public override BUTTON_RESULT UpdateButtons(float DeltaTime, Player player)
 	{
 		if (hacksilverLabel != null)

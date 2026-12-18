@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Pets.InGame;
 using TinyNiceVikings.TownMenu.PotionTavern.PetUI.InfoTab;
 using TinyNiceVikings.TownMenu.PotionTavern.PetUI.PIcon;
@@ -12,6 +14,8 @@ internal class PetFrameManager
 
 	private PDInfoTabManager petinfotab;
 
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
+
 	public PetFrameManager(Player player)
 	{
 		peticongrid = new petIconGrid(player);
@@ -21,6 +25,13 @@ internal class PetFrameManager
 	public void UpdatePetFrameManager(Player player, float DeltaTime, Vector2 Offset, out bool PetWasTapped)
 	{
 		PetWasTapped = false;
+		focusTargets.Clear();
+		if (Offset == Vector2.Zero)
+		{
+			peticongrid.AddKeyboardFocusTargets(focusTargets);
+			petinfotab.AddKeyboardFocusTargets(Offset, focusTargets);
+		}
+		KeyboardFocusManager.UpdatePanel("PotionTavern", player, focusTargets);
 		bool somethinghasbeentapped;
 		PETTYPE pettype = peticongrid.UpdatepetIconGrid(DeltaTime, player, Offset, out somethinghasbeentapped);
 		if (somethinghasbeentapped)

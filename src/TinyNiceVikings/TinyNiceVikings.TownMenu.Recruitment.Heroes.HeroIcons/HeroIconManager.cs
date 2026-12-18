@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using SEngine.Camera;
 using SEngine.Input;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.HeroInfo;
 using TinyNiceVikings.LevelUpView;
 using TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment.WeaponsRack.ReservedWepaonsGrid;
@@ -148,6 +149,22 @@ internal class HeroIconManager
 		{
 			EVOLUTIONTYPE evoType = GetEvoType(player, (int)heroicons[i].herotype, hsdata);
 			heroicons[i].CheckEvolutionStatus(evoType);
+		}
+	}
+
+	internal void AddKeyboardFocusTargets(Vector2 offset, List<KeyboardFocusTarget> targets)
+	{
+		for (int i = 0; i < heroicons.Count; i++)
+		{
+			HeroIcon heroicon = heroicons[i];
+			float screenY = heroicon.vLocation.Y + offset.Y;
+			if (screenY < 0f || screenY > Sengine.ReferenceScreenRes.Y)
+			{
+				continue;
+			}
+			Vector2 center = offset + heroicon.vLocation;
+			Vector2 size = new Vector2((float)heroicon.iconframe.DrawRect.Width * heroicon.iconframe.scale, (float)heroicon.iconframe.DrawRect.Height * heroicon.iconframe.scale);
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
 		}
 	}
 

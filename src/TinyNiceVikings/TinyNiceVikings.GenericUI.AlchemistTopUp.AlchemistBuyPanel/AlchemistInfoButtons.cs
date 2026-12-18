@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine.Localization;
@@ -7,6 +8,15 @@ namespace TinyNiceVikings.GenericUI.AlchemistTopUp.AlchemistBuyPanel;
 internal class AlchemistInfoButtons
 {
 	private UITextButton button;
+
+	public void AddKeyboardFocusTargets(Vector2 offset, List<KeyboardFocusTarget> targets)
+	{
+		if (button == null || !button.bActive || button.scale <= 0f)
+		{
+			return;
+		}
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(button, offset), offset + button.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+	}
 
 	public AlchemistInfoButtons(bool CanAfford, bool IsConnectedToWeb_AllowPurchase)
 	{

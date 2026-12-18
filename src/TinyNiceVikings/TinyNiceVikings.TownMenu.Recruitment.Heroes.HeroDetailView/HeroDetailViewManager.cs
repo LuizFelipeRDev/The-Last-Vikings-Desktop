@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.HeroInfo;
 using TinyNiceVikings.TownMenu.Recruitment.Heroes.HeroButtons;
 
@@ -24,6 +25,13 @@ internal class HeroDetailViewManager
 		LerpOn();
 		questionmarkbutton = new QuestionMarkButton();
 		questionmarkbutton.vLocation = new Vector2(180f, HeroTextManager.TopOfTextPosition - 108f * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+	}
+
+	internal float DetailViewDrag => detailviewframe.herotextmangr.herotextdragcontroller.CurrentOffset.Y;
+
+	internal void AddKeyboardFocusTargets(System.Collections.Generic.List<KeyboardFocusTarget> targets)
+	{
+		questionmarkbutton.AddKeyboardFocusTarget(Offset, targets);
 	}
 
 	public void LerpOn(bool LerpOff = false)

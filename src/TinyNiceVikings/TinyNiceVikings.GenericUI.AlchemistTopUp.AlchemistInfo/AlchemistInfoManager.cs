@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
@@ -42,6 +43,15 @@ internal class AlchemistInfoManager
 		alchemistguy = new AlchemistGuy(CanAffordToTopUp);
 		lerper = new LerpHandler_Float();
 		buypanelmanager = new BuyPanelManager(CanAffordToTopUp);
+	}
+
+	public void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (Exiting)
+		{
+			return;
+		}
+		buypanelmanager.AddKeyboardFocusTargets(targets);
 	}
 
 	public bool UpdateAlchemistInfoManager(float DeltaTIme, Player player)

@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using TinyNiceVikings.Annalytics.gpgs;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Iap;
 using TinyNiceVikings.LevelUpView;
 using TinyNiceVikings.LootUsage;
@@ -43,6 +44,7 @@ internal class PremiumCurrencyManager
 		ActivatePremiumSpendNow = false;
 		PremiumOverlayactive = false;
 		IapOnlyStartedExitingThisFrame = false;
+		KeyboardFocusManager.Clear();
 	}
 
 	private void ResetButtonResult()
@@ -61,10 +63,12 @@ internal class PremiumCurrencyManager
 		if (PremiumOverlayactive)
 		{
 			statusbar.UpdateStatusBar(DeltaTime, player);
+			overlayframe.UpdateKeyboardFocus(player);
 			if (!overlayframe.Update(DeltaTime, player, ref buttonResult))
 			{
 				PremiumOverlayactive = false;
 				ActivatePremiumSpendNow = false;
+				KeyboardFocusManager.Clear();
 				if (buttonResult == BUTTON_RESULT.SPEND_PREMIUM_MONEY)
 				{
 					PremiumCurrencyResult.MakePurchase(iaptype, LayoutSharedData.hacksilverToSpend, player);

@@ -85,6 +85,14 @@ public class TouchInput
 	/// </summary>
 	public static Vector2? DesktopSpaceHoldPoint;
 
+	/// <summary>
+	/// Set while a panel is exposing keyboard focus targets. Plain Up/Down
+	/// arrows then move the focus instead of dragging the screen; Shift+Up/Down
+	/// still drags vertically. TouchInput clears the flag after reading it so a
+	/// stale value can last at most one frame after the panel closes.
+	/// </summary>
+	public static bool SuppressArrowDrag;
+
 	private bool desktopKeyboardDragWasActive;
 
 	private bool desktopKeyboardDragTouchThisFrame;
@@ -136,6 +144,7 @@ public class TouchInput
 		EmptyTouchInput();
 		DragStartedThisFrame = false;
 		SetUpInputLocation(DeltaTime);
+		SuppressArrowDrag = false;
 		DragInput.GetDrag(ref TouchStartLocation, TouchLocation, ref TouchLocationLastFrame, ref DragVectorThisFrame, ref DragVector, ref DragSpeed, ref DragActive, ref TotalDragLength, ref DragUsedAsSwipe, ref DragStartedThisFrame);
 		SwipeInput.SetSwipes(ref SwipeUp, ref SwipeRight, ref SwipeDown, ref SwipeLeft, TouchLocation, TouchStartLocation, ref TouchTimeStamp, RegisterSwipesOnReleaseOnly, MultiTouchTouchLocations, TouchLocationLastFrame, TouchSTartLocationLastFrameForReleaseSwipe);
 		if (desktopKeyboardDragTouchThisFrame)
@@ -411,15 +420,20 @@ public class TouchInput
 		{
 			directionX -= 1f;
 		}
+		bool shiftHeld = keyboardState.IsKeyDown(Keys.LeftShift) || keyboardState.IsKeyDown(Keys.RightShift);
+		bool allowVerticalArrowDrag = !SuppressArrowDrag || shiftHeld;
 		float directionY = 0f;
-		if (keyboardState.IsKeyDown(Keys.Up))
+		if (allowVerticalArrowDrag)
 		{
-			// Dragging the finger down reveals the content above it.
-			directionY += 1f;
-		}
-		if (keyboardState.IsKeyDown(Keys.Down))
-		{
-			directionY -= 1f;
+			if (keyboardState.IsKeyDown(Keys.Up))
+			{
+				// Dragging the finger down reveals the content above it.
+				directionY += 1f;
+			}
+			if (keyboardState.IsKeyDown(Keys.Down))
+			{
+				directionY -= 1f;
+			}
 		}
 
 		bool dragActive = directionX != 0f || directionY != 0f;

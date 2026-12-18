@@ -121,6 +121,9 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | Click / E / Space (gate) | Hit the gate target without aiming |
 | Left / Right | Move the town shop focus, then previous / next town screen |
 | E (town) | Open the shop marked by the gold reticle |
+| Arrows (panel) | Move the gold focus reticle between the panel buttons |
+| E (panel) | Activate the focused button |
+| Delete (panel) | Unequip an active weapon / equip a reserve weapon |
 | Up / Down | Scroll a vertical panel (hero details, map, weapon lists) |
 | A / D | Drag the screen sideways (free scrolling) |
 | Escape / Right-click | Back / close menu (also skips the intro cutscene) |
@@ -140,6 +143,15 @@ reticle between the physical shops of the current screen and only switch screens
 at the edges; `E` opens the marked shop. `Up`/`Down` scroll vertical panels, so
 the town can be browsed without holding the mouse. `A` and `D` still emulate the
 horizontal drag for free scrolling.
+
+Inside a shop or panel the arrow keys move the gold reticle between the panel
+buttons and `E` confirms the focused one (open, buy, equip or merge). `Delete`
+is the alternative action where it exists: it unequips an active weapon or
+equips a reserve weapon in the first compatible empty slot. `Shift`+`Up`/`Down`
+remains a fine vertical drag. Moving the mouse hides the reticle. This works in
+the travelling merchant, recruitment, hero selection/view, weapon assignment,
+potion tavern, boat yard, shop hints, gold exchange, HackSilver purchase,
+alchemist, weapon merge and premium currency panels.
 
 The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
 

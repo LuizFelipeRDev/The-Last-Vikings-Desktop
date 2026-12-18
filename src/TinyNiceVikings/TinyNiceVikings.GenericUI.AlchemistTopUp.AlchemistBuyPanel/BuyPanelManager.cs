@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
@@ -59,6 +60,16 @@ internal class BuyPanelManager
 	public void BegindExit()
 	{
 		lerper.SetLerp(SetStartingSize: false, 0f, 500f, 3f);
+	}
+
+	public void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		Offset = new Vector2(lerper.Value, 100f);
+		if (Offset.X != 0f)
+		{
+			return;
+		}
+		alchemistbuttons.AddKeyboardFocusTargets(Offset + FranePos, targets);
 	}
 
 	public bool UpdateBuyPanelManager(float DeltaTime, Player player, bool CanAfford, out bool ForceExit)

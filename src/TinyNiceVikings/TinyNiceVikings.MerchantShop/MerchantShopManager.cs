@@ -21,6 +21,8 @@ internal class MerchantShopManager
 
 	private TravellingMerchantRevealManager shoprevealthing;
 
+	private readonly System.Collections.Generic.List<KeyboardFocusTarget> focusTargets = new System.Collections.Generic.List<KeyboardFocusTarget>();
+
 	public MerchantShopManager(Player player, bool IsShop = true)
 	{
 		freestuff = new FreeStuff(player);
@@ -49,6 +51,9 @@ internal class MerchantShopManager
 	{
 		ShopIconType result = ShopIconType.Count;
 		Lerper.UpdateLerpHandler(DeltaTime);
+		Vector2 iconOffset = new Vector2(Lerper.Value * 1024f, 0f);
+		Vector2 backOffset = new Vector2(Lerper.Value * -200f, 0f);
+		RegisterKeyboardFocus(player, iconOffset, backOffset);
 		for (int i = 0; i < shopicons.Count; i++)
 		{
 			if (shopicons[i].UpdateShopIconType(player, new Vector2(Lerper.Value * 1024f, 0f), DeltaTime))
@@ -67,6 +72,27 @@ internal class MerchantShopManager
 			TownShortcut_OverrideManager.ForceThisNomadSubMenu = ShopIconType.Count;
 		}
 		return result;
+	}
+
+	private void RegisterKeyboardFocus(Player player, Vector2 iconOffset, Vector2 backOffset)
+	{
+		focusTargets.Clear();
+		for (int i = 0; i < shopicons.Count; i++)
+		{
+			ShopIcon icon = shopicons[i];
+			if (icon.IsBlocked)
+			{
+				continue;
+			}
+			Vector2 center = iconOffset + icon.vLocation;
+			Vector2 size = new Vector2(icon.DrawRect.Width * icon.scale, icon.DrawRect.Height * icon.scale * Sengine.ScreenRatioUpwardsMultiplier.Y);
+			focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: false, useMultiTouchTap: true));
+		}
+		if (Back_btn != null && Back_btn.bActive)
+		{
+			focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(Back_btn, backOffset), Back_btn.vLocation + backOffset, useReleaseTap: true, useMultiTouchTap: false));
+		}
+		KeyboardFocusManager.UpdatePanel("MerchantShop", player, focusTargets);
 	}
 
 	public void DrawMerchantShopManager(MainMenuManager mainmenumanager)

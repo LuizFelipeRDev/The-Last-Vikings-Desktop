@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using TinyNiceVikings.GenericUI;
@@ -38,6 +39,14 @@ internal class NeedMoreGoldSubLayoutShort : BaseSubLayout
 			return BUTTON_RESULT.GET_MORE_GOLD;
 		}
 		return BUTTON_RESULT.NONE;
+	}
+
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!FlagSettings.BlockConvertingCurrenyToGold && getMoreButton != null && getMoreButton.bActive && getMoreButton.scale > 0f)
+		{
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(getMoreButton, vLocation), vLocation + getMoreButton.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+		}
 	}
 
 	public override void Draw(SpriteBatch pointspritebatch)

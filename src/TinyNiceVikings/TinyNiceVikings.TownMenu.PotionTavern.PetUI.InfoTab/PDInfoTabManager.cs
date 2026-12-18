@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Pets.InGame;
 
 namespace TinyNiceVikings.TownMenu.PotionTavern.PetUI.InfoTab;
@@ -30,6 +31,12 @@ internal class PDInfoTabManager
 		paragraph = new ParagraphTextManager(PETTYPE.None, player, PetPanelStatues.NothingSelected, tokencounter.bActive);
 		lerper = new LerpHandler_Float();
 		lerper.SetLerp(SetStartingSize: true, -230f, 0f, 3f);
+	}
+
+	internal void AddKeyboardFocusTargets(Vector2 offset, System.Collections.Generic.List<KeyboardFocusTarget> targets)
+	{
+		Vector2 tabOffset = new Vector2(offset.X + lerper.Value, offset.Y);
+		petbuttonmanager.AddKeyboardFocusTargets(tabOffset, targets);
 	}
 
 	public void NewPetSelected(Player player, PETTYPE pettype)

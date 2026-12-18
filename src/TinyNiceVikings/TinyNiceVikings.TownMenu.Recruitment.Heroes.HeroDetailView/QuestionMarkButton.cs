@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
 
 namespace TinyNiceVikings.TownMenu.Recruitment.Heroes.HeroDetailView;
@@ -17,6 +19,17 @@ internal class QuestionMarkButton : GameObject
 		{
 			bActive = false;
 		}
+	}
+
+	internal void AddKeyboardFocusTarget(Vector2 Offset, List<KeyboardFocusTarget> targets)
+	{
+		if (!bActive || Offset.X != 0f)
+		{
+			return;
+		}
+		Vector2 center = Offset + vLocation;
+		Vector2 size = new Vector2((DrawRect.Width + 7) * 3f, (DrawRect.Height + 7) * 3f);
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: false, useMultiTouchTap: true));
 	}
 
 	public bool UpdateQuestionMarkButton(Player player, Vector2 Offset)

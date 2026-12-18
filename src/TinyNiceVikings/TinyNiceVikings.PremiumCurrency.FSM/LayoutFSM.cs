@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine.Localization;
 using TinyNiceVikings.Boats;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.GenericUI.AlchemistTopUp.AlchemistInfo;
 using TinyNiceVikings.LootUsage;
 using TinyNiceVikings.PremiumCurrency.Layout;
@@ -41,6 +42,26 @@ internal class LayoutFSM
 	public void Reset()
 	{
 		layouts = new Dictionary<LAYOUT_TYPE, BaseLayout>();
+	}
+
+	public LAYOUT_TYPE CurrentState => currState;
+
+	public void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (currState == LAYOUT_TYPE.NONE)
+		{
+			return;
+		}
+		if (currState == LAYOUT_TYPE.ALCHEMISTINFO)
+		{
+			alchemistinfo?.AddKeyboardFocusTargets(targets);
+			return;
+		}
+		BaseLayout layout = GetLayout(currState);
+		if (layout != null && layout.IsLerpedIn())
+		{
+			layout.AddKeyboardFocusTargets(targets);
+		}
 	}
 
 	public void InitState(LAYOUT_TYPE current, Player player)

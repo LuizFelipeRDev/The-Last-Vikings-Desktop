@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
 
 namespace TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment;
@@ -54,6 +55,20 @@ internal class SwapButton : GameObject
 	public void LerpOffFinalExit()
 	{
 		lerper.SetLerp(SetStartingSize: true, 0f, 256f, 3f);
+	}
+
+	internal bool IsFullyShown => lerper.Value == 0f;
+
+	internal void AddKeyboardFocusTargets(System.Collections.Generic.List<KeyboardFocusTarget> targets)
+	{
+		if (!IsFullyShown)
+		{
+			return;
+		}
+		Vector2 topLeft = vLocation - new Vector2(10f, 0f);
+		Vector2 size = new Vector2((float)DrawRect.Width + 13f, (float)DrawRect.Height * Sengine.ScreenRatioUpwardsMultiplier.Y) * scale;
+		Vector2 center = topLeft + size * 0.5f;
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
 	}
 
 	public bool UpdateSwapButton(Vector2 Offset, Player player, float DeltaTime)

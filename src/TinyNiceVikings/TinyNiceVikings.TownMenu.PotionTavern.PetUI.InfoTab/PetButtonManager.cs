@@ -92,6 +92,21 @@ internal class PetButtonManager
 		lerper.SetLerp(SetStartingSize: true, -200f, 0f, 3f, ForceResetSpeed: true);
 	}
 
+	internal void AddKeyboardFocusTargets(Vector2 offset, System.Collections.Generic.List<KeyboardFocusTarget> targets)
+	{
+		if (DrawCapcityMessage || USeButton == null)
+		{
+			return;
+		}
+		if (offset.X != 0f || lerper.Value != 0f || locallerper.Value != 0f)
+		{
+			return;
+		}
+		Vector2 center = USeButton.vLocation;
+		Vector2 size = new Vector2(USeButton.DrawRect.Width * USeButton.scale, USeButton.DrawRect.Height * USeButton.scale * Sengine.ScreenRatioUpwardsMultiplier.Y);
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
+	}
+
 	public bool UpdatePetButtonManager(float DeltaTime, Player player, Vector2 Offset)
 	{
 		bool result = false;

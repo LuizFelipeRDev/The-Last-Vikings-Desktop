@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TownMenu.Army;
 using TinyNiceVikings.TownMenu.Recruitment.Recruitment.RecruitDetailView;
 using TinyNiceVikings.TownMenu.Recruitment.WeaponsAssignment;
+using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
 
 namespace TinyNiceVikings.TownMenu.Recruitment.Recruitment;
 
@@ -23,6 +26,8 @@ internal class RecruitmentManager
 	public bool IsExiting;
 
 	private RecDetailViewManager recruitmentdetailviewmanager;
+
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
 	public RecruitmentManager(float ParentScale, Player player, bool IsFirstRun)
 	{
@@ -54,6 +59,7 @@ internal class RecruitmentManager
 		bool result = false;
 		lerper.UpdateLerpHandler(DeltaTime);
 		CurrentOffset = new Vector2(Math.Min(lerper.Value, 0f), 0f);
+		RegisterKeyboardFocus(player, MasterOffset, MasterOffset + CurrentOffset);
 		recruitmentpanel.UpdateRecruitmentPanel(DeltaTime, player, MasterOffset + CurrentOffset, townarmymanager, popoutvikingmanager);
 		bool flag = swapToWeaponsbutton.UpdateSwapButton(Vector2.Zero, player, DeltaTime);
 		bool flag2 = swapToHeroesbutton.UpdateSwapButton(Vector2.Zero, player, DeltaTime);
@@ -77,6 +83,18 @@ internal class RecruitmentManager
 			result = true;
 		}
 		return result;
+	}
+
+	private void RegisterKeyboardFocus(Player player, Vector2 masterOffset, Vector2 panelOffset)
+	{
+		focusTargets.Clear();
+		if (!IsExiting && masterOffset.X == 0f && TownTutorialManager.activetowntutorial != ActiveTownTutorial.EquipWeapon && TownTutorialManager.activetowntutorial != ActiveTownTutorial.EquipHero_Seqyn_SeaBattle)
+		{
+			recruitmentpanel.AddKeyboardFocusTargets(panelOffset, focusTargets);
+			swapToWeaponsbutton.AddKeyboardFocusTargets(focusTargets);
+			swapToHeroesbutton.AddKeyboardFocusTargets(focusTargets);
+		}
+		KeyboardFocusManager.UpdatePanel("Recruitment", player, focusTargets);
 	}
 
 	public void PlayerIniatedExitBackToTown()

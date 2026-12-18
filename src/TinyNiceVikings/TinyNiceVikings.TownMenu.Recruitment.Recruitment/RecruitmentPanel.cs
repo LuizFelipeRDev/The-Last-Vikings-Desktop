@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
@@ -51,6 +52,17 @@ internal class RecruitmentPanel : GameObject
 		CostDisplay.vLocation.Y = -65f * Sengine.ScreenRatioUpwardsMultiplier.Y;
 		CostDisplay.scale = AssetContainer.TextBoxTextSize;
 		CostDisplay.vLocation.X = 8f;
+	}
+
+	internal void AddKeyboardFocusTargets(Vector2 offset, List<KeyboardFocusTarget> targets)
+	{
+		if (offset.X != -761.5f)
+		{
+			return;
+		}
+		Vector2 center = offset + newvikingmanager.Location;
+		Vector2 size = new Vector2(200f, 300f);
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
 	}
 
 	public void UpdateRecruitmentPanel(float DeltaTime, Player player, Vector2 Offset, TownArmyManager townarmymanager, PopOutVikingManager popoutvikingmanager)

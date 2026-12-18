@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.PremiumCurrency.FSM;
 using TinyNiceVikings.PremiumCurrency.Layout;
 
@@ -11,6 +13,8 @@ internal class OverlayFrame
 	private FadingBackground fadingBg;
 
 	private LayoutFSM layoutFSM;
+
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
 	public OverlayFrame()
 	{
@@ -90,6 +94,18 @@ internal class OverlayFrame
 	public bool HasAllLayoutsLerpedOut()
 	{
 		return layoutFSM.HaveAllLayoutsLerpedOut();
+	}
+
+	public void UpdateKeyboardFocus(Player player)
+	{
+		focusTargets.Clear();
+		if (!PremiumCurrencyManager.PremiumOverlayactive)
+		{
+			KeyboardFocusManager.UpdateOverlayPanel("PremiumOverlay", player, focusTargets);
+			return;
+		}
+		layoutFSM.AddKeyboardFocusTargets(focusTargets);
+		KeyboardFocusManager.UpdateOverlayPanel("PremiumOverlay:" + layoutFSM.CurrentState, player, focusTargets);
 	}
 
 	public bool Update(float DeltaTime, Player player, ref BUTTON_RESULT refButtonResult)

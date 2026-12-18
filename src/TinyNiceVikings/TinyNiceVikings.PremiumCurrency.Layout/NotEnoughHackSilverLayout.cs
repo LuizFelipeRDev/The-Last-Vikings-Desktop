@@ -79,6 +79,19 @@ internal class NotEnoughHackSilverLayout : BaseLayout
 		return BUTTON_RESULT.NONE;
 	}
 
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn())
+		{
+			return;
+		}
+		base.AddKeyboardFocusTargets(targets);
+		if (hacksilverButton != null && hacksilverButton.bActive && hacksilverButton.scale > 0f)
+		{
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(hacksilverButton, Vector2.Zero), hacksilverButton.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+		}
+	}
+
 	public override void Draw(SpriteBatch pointspritebatch)
 	{
 		if (!ShouldNotDraw())

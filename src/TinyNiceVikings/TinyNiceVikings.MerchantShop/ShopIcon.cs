@@ -30,6 +30,8 @@ internal class ShopIcon : GameObject
 
 	private bool Blocked;
 
+	internal bool IsBlocked => Blocked;
+
 	private string ProgressText;
 
 	public ShopIcon(ShopIconType icontype, Player player, FreeStuff freeestuff)

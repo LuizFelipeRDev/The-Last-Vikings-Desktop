@@ -44,6 +44,32 @@ internal class EquipmentInfoLayout : BaseLayout
 
 	private GachaRevealManager gacharevealscreen;
 
+	private static void AddButtonTarget(List<KeyboardFocusTarget> targets, UIButton button)
+	{
+		if (button == null || !button.bActive || button.scale <= 0f)
+		{
+			return;
+		}
+		targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(button, Vector2.Zero), button.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+	}
+
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn() || ShowingGacha)
+		{
+			return;
+		}
+		AddButtonTarget(targets, backButton);
+		if (forgeButton != null)
+		{
+			AddButtonTarget(targets, forgeButton);
+		}
+		if (SellButton != null && UsingSell)
+		{
+			AddButtonTarget(targets, SellButton);
+		}
+	}
+
 	public EquipmentInfoLayout(int _weaponSlotIndex, Player player)
 	{
 		WeaponID = _weaponSlotIndex;
@@ -178,6 +204,7 @@ internal class EquipmentInfoLayout : BaseLayout
 				PremiumCurrencyManager.HARDBLOCKSTATUSBAR = true;
 				gacharevealscreen = new GachaRevealManager(gachaPair, player, _WillUseLerper: true, 0f, GachaLocation.SellWeapons);
 				ShowingGacha = true;
+				KeyboardFocusManager.Clear();
 			}
 		}
 		if (ShowingGacha && gacharevealscreen.UpdateGachaRevealManager(DeltaTime, player))

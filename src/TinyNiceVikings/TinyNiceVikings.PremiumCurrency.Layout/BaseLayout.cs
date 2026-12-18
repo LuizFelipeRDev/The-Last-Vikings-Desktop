@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
 using TinyNiceVikings.GenericUI;
@@ -58,6 +59,23 @@ internal class BaseLayout
 	public virtual BUTTON_RESULT UpdateButtons(float DeltaTime, Player player)
 	{
 		return BUTTON_RESULT.NONE;
+	}
+
+	public virtual void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn() || buttons == null)
+		{
+			return;
+		}
+		for (int i = 0; i < buttons.Count; i++)
+		{
+			UIButton button = buttons[i];
+			if (button == null || !button.bActive || button.scale <= 0f)
+			{
+				continue;
+			}
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(button, Vector2.Zero), button.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+		}
 	}
 
 	public virtual void Update(float DeltaTime, Player player)

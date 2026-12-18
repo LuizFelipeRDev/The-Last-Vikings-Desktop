@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.HeroInfo;
 using TinyNiceVikings.LevelUpView;
 using TinyNiceVikings.TownMenu.Recruitment.Heroes.HeroButtons;
@@ -52,6 +54,8 @@ internal class HeroViewManager
 	private HEROTYPE LastSelectedherotype;
 
 	private TutorialPointers tutorialpointers;
+
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
 	public HeroViewManager(float ParentScale, Player player, bool IsFirstRun, ref HSData hsdata)
 	{
@@ -110,9 +114,13 @@ internal class HeroViewManager
 		}
 		bool result = false;
 		ActivateTipText = false;
-		if (TabIsActive && herotab.UpdateHeroDetailTabManager(player, DeltaTime))
+		if (TabIsActive)
 		{
-			TabIsActive = false;
+			RegisterTabKeyboardFocus(player);
+			if (herotab.UpdateHeroDetailTabManager(player, DeltaTime))
+			{
+				TabIsActive = false;
+			}
 		}
 		if (!TabIsActive)
 		{
@@ -121,6 +129,7 @@ internal class HeroViewManager
 			ExtraOffsetHasBeenSet = false;
 			lerper.UpdateLerpHandler(DeltaTime);
 			CurrentOffset = new Vector2(lerper.Value, 0f);
+			RegisterKeyboardFocus(player);
 			bool flag = heroviewframe.UpdateHeroViewFrame(player.player.touchinput, ExtraOffset);
 			bool flag2 = swapToWeaponsButton.UpdateSwapButton(Vector2.Zero, player, DeltaTime);
 			bool flag3 = SwapToRecruitButton.UpdateSwapButton(Vector2.Zero, player, DeltaTime);
@@ -184,6 +193,35 @@ internal class HeroViewManager
 			}
 		}
 		return result;
+	}
+
+	private void RegisterTabKeyboardFocus(Player player)
+	{
+		focusTargets.Clear();
+		Vector2 center = Sengine.ReferenceScreenRes * 0.5f;
+		focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, Sengine.ReferenceScreenRes), center, useReleaseTap: false, useMultiTouchTap: true));
+		KeyboardFocusManager.UpdatePanel("HeroViewTab", player, focusTargets);
+	}
+
+	private void RegisterKeyboardFocus(Player player)
+	{
+		focusTargets.Clear();
+		bool isCentered = Math.Abs(ExtraOffset.X - FramePosition.X) < 0.5f && Math.Abs(ExtraOffset.Y - FramePosition.Y) < 0.5f;
+		if (IsExiting || HeroSelectButtonManager.BlockAllInput || lerper.Value != 0f || dragcontroller.DragIconsIsActive || !isCentered)
+		{
+			KeyboardFocusManager.UpdatePanel("HeroView", player, focusTargets);
+			return;
+		}
+		heroiconmanager.AddKeyboardFocusTargets(WideScrrenOffsetForIcons + ExtraOffset + dragcontroller.CurrentOffset, focusTargets);
+		float detailViewDrag = herodetailviewmanager.DetailViewDrag;
+		herobuttons.AddKeyboardFocusTargets(detailViewDrag, focusTargets);
+		herodetailviewmanager.AddKeyboardFocusTargets(focusTargets);
+		if (TownTutorialManager.activetowntutorial != ActiveTownTutorial.EquipWeapon && TownTutorialManager.activetowntutorial != ActiveTownTutorial.EquipHero_Seqyn_SeaBattle)
+		{
+			swapToWeaponsButton.AddKeyboardFocusTargets(focusTargets);
+			SwapToRecruitButton.AddKeyboardFocusTargets(focusTargets);
+		}
+		KeyboardFocusManager.UpdatePanel("HeroView", player, focusTargets);
 	}
 
 	public void PlayerIniatedExitBackToTown()

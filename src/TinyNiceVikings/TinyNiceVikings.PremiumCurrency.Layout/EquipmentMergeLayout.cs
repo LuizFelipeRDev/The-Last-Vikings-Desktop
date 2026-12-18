@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SEngine;
@@ -21,6 +22,10 @@ internal class EquipmentMergeLayout : BaseLayout
 
 	private int WeaponID = 0;
 
+	private int minGoldAmt = 0;
+
+	private Player owner = null;
+
 	private UIButton backButton = null;
 
 	private UITextButton mergeButton = null;
@@ -42,6 +47,7 @@ internal class EquipmentMergeLayout : BaseLayout
 	public EquipmentMergeLayout(int _weaponSlotIndex, Player player, Weapon weapontobemerged)
 	{
 		LayoutSharedData.weaponRef = (Weapon)_weaponSlotIndex;
+		owner = player;
 		WeaponMergePercentages.MWeaponTypeToMerge = weapontobemerged;
 		weaponType = weapontobemerged;
 		WeaponMergePercentages.CurrentLevelOfWeapon = player.inventory.weaponsInventory.WeaponInventoryStatus[(int)weapontobemerged].CurrentUpgradeLevel;
@@ -50,7 +56,7 @@ internal class EquipmentMergeLayout : BaseLayout
 		frameBox = new UITiledFramebox(6, 4, SceneData.PixelScale);
 		frameBox.vLocation = CommonData.FrameboxInitialPosTopOfScreen;
 		frameBox.title = Localization.GetText(1385);
-		int minGoldAmt = (LayoutSharedData.goldToSpend = WeaponMergePercentages.GetWeaponBaseCost(weaponType, player.inventory.weaponsInventory.WeaponInventoryStatus[(int)weaponType].CurrentUpgradeLevel));
+		minGoldAmt = (LayoutSharedData.goldToSpend = WeaponMergePercentages.GetWeaponBaseCost(weaponType, player.inventory.weaponsInventory.WeaponInventoryStatus[(int)weaponType].CurrentUpgradeLevel));
 		successRateDisplay = new SuccessRateDisplay(weaponType);
 		successRateDisplay.vLocation.Y = -135f * Sengine.ScreenRatioUpwardsMultiplier.Y;
 		LayoutSharedData.weaponMergeSuccessRate = successRateDisplay.successRate;
@@ -91,6 +97,73 @@ internal class EquipmentMergeLayout : BaseLayout
 	private bool isMergeButtonRed()
 	{
 		return mergeButton.textColor == CommonData.FrameTextRedColor;
+	}
+
+	public override void AddKeyboardFocusTargets(List<KeyboardFocusTarget> targets)
+	{
+		if (!IsLerpedIn())
+		{
+			return;
+		}
+		base.AddKeyboardFocusTargets(targets);
+		if (plusButton != null && plusButton.bActive && plusButton.scale > 0.25f)
+		{
+			targets.Add(KeyboardFocusTarget.Direct(KeyboardFocusManager.GetButtonScreenRect(plusButton, frameBox.vLocation), StepMergeRateUp));
+		}
+		if (minusButton != null && minusButton.bActive && minusButton.scale > 0.25f)
+		{
+			targets.Add(KeyboardFocusTarget.Direct(KeyboardFocusManager.GetButtonScreenRect(minusButton, frameBox.vLocation), StepMergeRateDown));
+		}
+		if (maxButton != null && maxButton.bActive && maxButton.scale > 0.25f)
+		{
+			targets.Add(KeyboardFocusTarget.Direct(KeyboardFocusManager.GetButtonScreenRect(maxButton, frameBox.vLocation), ApplyMaxMergeRate));
+		}
+		if (getmoregoldButton != null && !hasEnoughGold && getmoregoldButton.scale > 0.1f && !FlagSettings.BlockConvertingCurrenyToGold)
+		{
+			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(getmoregoldButton, frameBox.vLocation), frameBox.vLocation + getmoregoldButton.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+		}
+	}
+
+	private void StepMergeRateUp()
+	{
+		if (successRateDisplay == null || !plusButton.bActive || successRateDisplay.successRate >= WeaponMergePercentages.MergeMaxSuccessRate)
+		{
+			return;
+		}
+		successRateDisplay.successRate++;
+		LayoutSharedData.goldToSpend = WeaponMergePercentages.GetCostForThisPercent(successRateDisplay.successRate);
+		maxButton.bActive = true;
+	}
+
+	private void StepMergeRateDown()
+	{
+		if (successRateDisplay == null || owner == null || !minusButton.bActive || LayoutSharedData.goldToSpend <= minGoldAmt)
+		{
+			return;
+		}
+		int gold = owner.inventory.GetItemCount(LootType.Gold);
+		do
+		{
+			successRateDisplay.successRate--;
+			LayoutSharedData.goldToSpend = WeaponMergePercentages.GetCostForThisPercent(successRateDisplay.successRate);
+			if (successRateDisplay.successRate <= 0)
+			{
+				break;
+			}
+		}
+		while (gold < LayoutSharedData.goldToSpend);
+		maxButton.bActive = true;
+	}
+
+	private void ApplyMaxMergeRate()
+	{
+		if (successRateDisplay == null || successRateDisplay.successRate >= WeaponMergePercentages.MergeMaxSuccessRate)
+		{
+			return;
+		}
+		successRateDisplay.successRate = WeaponMergePercentages.MergeMaxSuccessRate;
+		LayoutSharedData.goldToSpend = WeaponMergePercentages.GetCostForThisPercent(successRateDisplay.successRate);
+		maxButton.bActive = true;
 	}
 
 	public override BUTTON_RESULT UpdateButtons(float DeltaTime, Player player)
