@@ -175,18 +175,79 @@ internal class WeaponAssignementManager
 				continue;
 			}
 			Vector2 center = reserveOffset + icon.vLocation;
-			if (center.Y >= WeaponsInReserveManager.BottomOfZone || icon.vLocation.Y + reserveOffset.Y >= Sengine.ReferenceScreenRes.Y - 150f || icon.vLocation.Y + reserveOffset.Y <= 100f - (1f - Sengine.ScreenRationReductionMultiplier.Y) * 400f)
-			{
-				continue;
-			}
-			if (center.X <= frameTopLeft.X || center.X >= frameTopLeft.X + frameSize.X || center.Y <= frameTopLeft.Y || center.Y >= frameTopLeft.Y + frameSize.Y)
-			{
-				continue;
-			}
 			Vector2 size = new Vector2((float)icon.weaponiconframe.DrawRect.Width * icon.weaponiconframe.scale, (float)icon.weaponiconframe.DrawRect.Height * icon.weaponiconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+			int iconIndex = i;
 			Weapon weapon = (Weapon)weaponIndex;
-			focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false, () => EquipReserveWeapon(weapon, player)));
+			KeyboardFocusTarget target = KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false, () => EquipReserveWeapon(weapon, player));
+			target.IsVisible = IsReserveIconInFrame(center, icon.vLocation.Y + reserveOffset.Y, frameTopLeft, frameSize);
+			target.OnFocused = delegate
+			{
+				EnsureReserveIconVisible(iconIndex, pageOffset);
+				RefreshReserveTarget(iconIndex, pageOffset, target);
+			};
+			focusTargets.Add(target);
 		}
+	}
+
+	private static bool IsReserveIconInFrame(Vector2 center, float iconTop, Vector2 frameTopLeft, Vector2 frameSize)
+	{
+		if (center.Y >= WeaponsInReserveManager.BottomOfZone || iconTop >= Sengine.ReferenceScreenRes.Y - 150f || iconTop <= 100f - (1f - Sengine.ScreenRationReductionMultiplier.Y) * 400f)
+		{
+			return false;
+		}
+		return center.X > frameTopLeft.X && center.X < frameTopLeft.X + frameSize.X && center.Y > frameTopLeft.Y && center.Y < frameTopLeft.Y + frameSize.Y;
+	}
+
+	private void EnsureReserveIconVisible(int iconIndex, Vector2 pageOffset)
+	{
+		WeaponsInReserveManager reserve = inventory_weaponsrack.weaponsreserve;
+		if (iconIndex < 0 || iconIndex >= reserve.weaponicons.Count)
+		{
+			return;
+		}
+		HeroViewFrame frame = inventory_weaponsrack.weaponrackframe;
+		Vector2 frameTopLeft = frame.vLocation + pageOffset + inventory_weaponsrack.ExtraOffset;
+		float frameHeight = 121f * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
+		WeaponIconWithStats icon = reserve.weaponicons[iconIndex];
+		float iconHeight = (float)icon.weaponiconframe.DrawRect.Height * icon.weaponiconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
+		const float padding = 4f;
+		float minCenterY = frameTopLeft.Y + iconHeight * 0.5f + padding;
+		float maxCenterY = frameTopLeft.Y + frameHeight - iconHeight * 0.5f - padding;
+		if (maxCenterY < minCenterY)
+		{
+			minCenterY = frameTopLeft.Y + frameHeight * 0.5f;
+			maxCenterY = minCenterY;
+		}
+		float scrollY = inventory_weaponsrack.dragcontroller.CurrentOffset.Y;
+		float centerY = pageOffset.Y + inventory_weaponsrack.ExtraOffset.Y + scrollY + icon.vLocation.Y;
+		float targetScrollY = scrollY;
+		if (centerY < minCenterY)
+		{
+			targetScrollY += minCenterY - centerY;
+		}
+		else if (centerY > maxCenterY)
+		{
+			targetScrollY -= centerY - maxCenterY;
+		}
+		else
+		{
+			return;
+		}
+		inventory_weaponsrack.dragcontroller.SetScrollOffsetY(targetScrollY);
+	}
+
+	private void RefreshReserveTarget(int iconIndex, Vector2 pageOffset, KeyboardFocusTarget target)
+	{
+		WeaponsInReserveManager reserve = inventory_weaponsrack.weaponsreserve;
+		if (target == null || iconIndex < 0 || iconIndex >= reserve.weaponicons.Count)
+		{
+			return;
+		}
+		WeaponIconWithStats icon = reserve.weaponicons[iconIndex];
+		Vector2 center = pageOffset + inventory_weaponsrack.ExtraOffset + inventory_weaponsrack.dragcontroller.CurrentOffset + icon.vLocation;
+		Vector2 size = new Vector2((float)icon.weaponiconframe.DrawRect.Width * icon.weaponiconframe.scale, (float)icon.weaponiconframe.DrawRect.Height * icon.weaponiconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+		target.Bounds = KeyboardFocusManager.MakeScreenRect(center, size);
+		target.TapPoint = center;
 	}
 
 	private void UnequipActiveWeapon(int slotIndex, Player player)

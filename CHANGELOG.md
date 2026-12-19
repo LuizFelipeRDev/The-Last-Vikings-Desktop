@@ -14,7 +14,9 @@ semântico.
   taverna de poções, estaleiro, dicas, troca de ouro, compra de HackSilver,
   alquimista, fusão de armas e painéis de moeda premium. Na atribuição de
   armas, `Delete` desequipa a arma ativa ou equipa uma arma da reserva;
-  `Shift`+`↑`/`↓` continua como arrasto vertical fino.
+  `Shift`+`↑`/`↓` continua como arrasto vertical fino. A lista de armas da
+  reserva rola sozinha para acompanhar a mira quando ela passa das três
+  primeiras linhas.
 
 ### Alterado
 

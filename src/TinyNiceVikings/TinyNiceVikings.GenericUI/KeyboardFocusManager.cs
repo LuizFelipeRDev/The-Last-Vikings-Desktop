@@ -16,7 +16,7 @@ namespace TinyNiceVikings.GenericUI;
 /// either run a direct action or inject a synthetic tap so the panel's own
 /// existing hit handler performs the action.
 /// </summary>
-internal struct KeyboardFocusTarget
+internal class KeyboardFocusTarget
 {
 	public Rectangle Bounds;
 
@@ -29,6 +29,10 @@ internal struct KeyboardFocusTarget
 	public bool UseReleaseTap;
 
 	public bool UseMultiTouchTap;
+
+	public bool IsVisible = true;
+
+	public Action OnFocused;
 
 	internal static KeyboardFocusTarget Direct(Rectangle bounds, Action activate, Action altActivate = null)
 	{
@@ -163,6 +167,7 @@ internal class KeyboardFocusManager
 			}
 		}
 		bool shiftHeld = PC_KeyState.LShift_held || PC_KeyState.RShift_held;
+		int previouslyFocusedIndex = (FocusIsActive && ReticleIsVisible) ? FocusedIndex : -1;
 		if (!shiftHeld)
 		{
 			int direction = -1;
@@ -207,6 +212,10 @@ internal class KeyboardFocusManager
 		}
 		if (FocusedIndex >= 0 && FocusedIndex < count)
 		{
+			if (FocusIsActive && ReticleIsVisible && FocusedIndex != previouslyFocusedIndex)
+			{
+				targets[FocusedIndex].OnFocused?.Invoke();
+			}
 			if (PC_KeyState.E_PressedThisFrame && FocusIsActive && ReticleIsVisible)
 			{
 				ActivateTarget(targets[FocusedIndex], touchinput);
@@ -276,13 +285,23 @@ internal class KeyboardFocusManager
 
 	private static int PickEntryTarget(List<KeyboardFocusTarget> targets, int direction)
 	{
+		int best = PickEntryTarget(targets, direction, visibleOnly: true);
+		if (best < 0)
+		{
+			best = PickEntryTarget(targets, direction, visibleOnly: false);
+		}
+		return best;
+	}
+
+	private static int PickEntryTarget(List<KeyboardFocusTarget> targets, int direction, bool visibleOnly)
+	{
 		int best = -1;
 		float bestPrimary = 0f;
 		float bestPerp = 0f;
 		Vector2 screenCenter = Sengine.ReferenceScreenRes * 0.5f;
 		for (int i = 0; i < targets.Count; i++)
 		{
-			if (!IsValidTarget(targets[i]))
+			if (!IsValidTarget(targets[i]) || (visibleOnly && !targets[i].IsVisible))
 			{
 				continue;
 			}

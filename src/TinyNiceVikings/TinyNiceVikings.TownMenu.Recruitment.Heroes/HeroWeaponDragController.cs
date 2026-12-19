@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using SEngine;
 using SEngine.Input;
@@ -79,6 +80,14 @@ internal class HeroWeaponDragController
 	{
 		ForceDrag = true;
 		TargetY = TgtY;
+	}
+
+	public void SetScrollOffsetY(float value)
+	{
+		float min = 0f - MaxDrag;
+		float max = ExtraForScreenRatio;
+		CurrentOffset.Y = MathHelper.Clamp(value, Math.Min(min, max), Math.Max(min, max));
+		ForceDrag = false;
 	}
 
 	public void UpdateHeroWeaponDragController(TouchInput touchinput, Vector2 Offset, bool OverrideDragStart = false, bool ForceDragStartedInFrame = false)
