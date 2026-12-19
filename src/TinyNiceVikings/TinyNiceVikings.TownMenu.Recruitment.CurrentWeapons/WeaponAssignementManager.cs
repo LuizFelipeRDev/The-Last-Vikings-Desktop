@@ -36,6 +36,16 @@ internal class WeaponAssignementManager
 
 	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
+	private const float ReserveScrollPadding = 4f;
+
+	// HeroViewFrame draws the base bar's rows 0-2 and 97-102 over the
+	// reserve icons; only rows 3-96 are the transparent opening.
+	private const float ReserveApertureTopSourceY = 3f;
+
+	private const float ReserveApertureBottomSourceY = 97f;
+
+	private const float ReserveBaseBarOffsetY = 18f;
+
 	public bool SwitchingPage;
 
 	internal static bool ResetIconsNow = false;
@@ -166,6 +176,7 @@ internal class WeaponAssignementManager
 		HeroViewFrame frame = inventory_weaponsrack.weaponrackframe;
 		Vector2 frameTopLeft = frame.vLocation + pageOffset + inventory_weaponsrack.ExtraOffset;
 		Vector2 frameSize = new Vector2((float)frame.DrawRect.Width * frame.scale, 121f * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+		GetReserveAperture(frameTopLeft, frame, out float apertureTop, out float apertureBottom);
 		for (int i = 0; i < reserve.weaponicons.Count; i++)
 		{
 			WeaponIconWithStats icon = reserve.weaponicons[i];
@@ -179,7 +190,7 @@ internal class WeaponAssignementManager
 			int iconIndex = i;
 			Weapon weapon = (Weapon)weaponIndex;
 			KeyboardFocusTarget target = KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false, () => EquipReserveWeapon(weapon, player));
-			target.IsVisible = IsReserveIconInFrame(center, icon.vLocation.Y + reserveOffset.Y, frameTopLeft, frameSize);
+			target.IsVisible = IsReserveIconInFrame(center, size.Y, frameTopLeft, frameSize, apertureTop, apertureBottom);
 			target.OnFocused = delegate
 			{
 				EnsureReserveIconVisible(iconIndex, pageOffset);
@@ -189,13 +200,23 @@ internal class WeaponAssignementManager
 		}
 	}
 
-	private static bool IsReserveIconInFrame(Vector2 center, float iconTop, Vector2 frameTopLeft, Vector2 frameSize)
+	private static void GetReserveAperture(Vector2 frameTopLeft, HeroViewFrame frame, out float apertureTop, out float apertureBottom)
 	{
-		if (center.Y >= WeaponsInReserveManager.BottomOfZone || iconTop >= Sengine.ReferenceScreenRes.Y - 150f || iconTop <= 100f - (1f - Sengine.ScreenRationReductionMultiplier.Y) * 400f)
+		float baseBarTop = frameTopLeft.Y + ReserveBaseBarOffsetY * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y;
+		float sourcePixelHeight = frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
+		apertureTop = baseBarTop + ReserveApertureTopSourceY * sourcePixelHeight;
+		apertureBottom = baseBarTop + ReserveApertureBottomSourceY * sourcePixelHeight;
+	}
+
+	private static bool IsReserveIconInFrame(Vector2 center, float iconHeight, Vector2 frameTopLeft, Vector2 frameSize, float apertureTop, float apertureBottom)
+	{
+		if (center.Y >= WeaponsInReserveManager.BottomOfZone || center.Y >= Sengine.ReferenceScreenRes.Y - 150f || center.Y <= 100f - (1f - Sengine.ScreenRationReductionMultiplier.Y) * 400f)
 		{
 			return false;
 		}
-		return center.X > frameTopLeft.X && center.X < frameTopLeft.X + frameSize.X && center.Y > frameTopLeft.Y && center.Y < frameTopLeft.Y + frameSize.Y;
+		float iconTop = center.Y - iconHeight * 0.5f;
+		float iconBottom = center.Y + iconHeight * 0.5f;
+		return center.X > frameTopLeft.X && center.X < frameTopLeft.X + frameSize.X && iconBottom > apertureTop && iconTop < apertureBottom;
 	}
 
 	private void EnsureReserveIconVisible(int iconIndex, Vector2 pageOffset)
@@ -207,16 +228,16 @@ internal class WeaponAssignementManager
 		}
 		HeroViewFrame frame = inventory_weaponsrack.weaponrackframe;
 		Vector2 frameTopLeft = frame.vLocation + pageOffset + inventory_weaponsrack.ExtraOffset;
-		float frameHeight = 121f * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
+		GetReserveAperture(frameTopLeft, frame, out float apertureTop, out float apertureBottom);
 		WeaponIconWithStats icon = reserve.weaponicons[iconIndex];
 		float iconHeight = (float)icon.weaponiconframe.DrawRect.Height * icon.weaponiconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
-		const float padding = 4f;
-		float minCenterY = frameTopLeft.Y + iconHeight * 0.5f + padding;
-		float maxCenterY = frameTopLeft.Y + frameHeight - iconHeight * 0.5f - padding;
+		float minCenterY = apertureTop + iconHeight * 0.5f + ReserveScrollPadding;
+		float maxCenterY = apertureBottom - iconHeight * 0.5f - ReserveScrollPadding;
 		if (maxCenterY < minCenterY)
 		{
-			minCenterY = frameTopLeft.Y + frameHeight * 0.5f;
-			maxCenterY = minCenterY;
+			float apertureCenterY = (apertureTop + apertureBottom) * 0.5f;
+			minCenterY = apertureCenterY;
+			maxCenterY = apertureCenterY;
 		}
 		float scrollY = inventory_weaponsrack.dragcontroller.CurrentOffset.Y;
 		float centerY = pageOffset.Y + inventory_weaponsrack.ExtraOffset.Y + scrollY + icon.vLocation.Y;

@@ -50,7 +50,7 @@ como um toque; na fusão de armas, `E` em `+`, `-` ou `Máx` ajusta o percentual
 Na atribuição de armas, `E` no ícone de uma arma equipada abre o detalhe e
 `Delete` desequipa a arma; num ícone da reserva, `Delete` equipa no primeiro
 espaço vazio compatível. A reserva rola sozinha para manter o ícone marcado
-visível quando a mira passa das três primeiras linhas. A mira some quando o
+inteiro dentro da moldura. A mira some quando o
 mouse se move. Enquanto ela está ativa, `Shift` + `↑`/`↓` continua funcionando
 como arrasto vertical fino.
 

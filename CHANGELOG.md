@@ -15,8 +15,7 @@ semântico.
   alquimista, fusão de armas e painéis de moeda premium. Na atribuição de
   armas, `Delete` desequipa a arma ativa ou equipa uma arma da reserva;
   `Shift`+`↑`/`↓` continua como arrasto vertical fino. A lista de armas da
-  reserva rola sozinha para acompanhar a mira quando ela passa das três
-  primeiras linhas.
+  reserva rola sozinha para manter o ícone focado inteiro dentro da moldura.
 
 ### Alterado
 

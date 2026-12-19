@@ -152,8 +152,7 @@ remains a fine vertical drag. Moving the mouse hides the reticle. This works in
 the travelling merchant, recruitment, hero selection/view, weapon assignment,
 potion tavern, boat yard, shop hints, gold exchange, HackSilver purchase,
 alchemist, weapon merge and premium currency panels. In weapon assignment the
-reserve rack scrolls on its own to keep the focused icon visible when the arrow
-keys move past the first three rows.
+reserve rack scrolls on its own to keep the focused icon fully inside the frame.
 
 The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
 
