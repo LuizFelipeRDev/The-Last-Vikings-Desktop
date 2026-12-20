@@ -131,6 +131,11 @@ internal class KeyboardFocusManager
 
 	private static void UpdatePanelCore(string panelId, Player player, List<KeyboardFocusTarget> targets, bool allowPremiumOverlay)
 	{
+		if (InputConfigMenu.IsOpen)
+		{
+			Clear();
+			return;
+		}
 		TouchInput touchinput = player?.player?.touchinput;
 		if (panelId != ActivePanel)
 		{

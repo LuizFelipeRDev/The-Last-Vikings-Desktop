@@ -128,6 +128,9 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | A / D | Drag the screen sideways (free scrolling) |
 | Escape / Right-click | Back / close menu (also skips the intro cutscene) |
 | F11 | Toggle fullscreen |
+| F1 | Open / close the input configuration overlay (gamepad) |
+| Gamepad stick / D-pad | Move the on-screen pointer (when enabled in F1) |
+| Gamepad A / B / X | Click / back / interact-fire |
 | P | Debug pause |
 | S | Debug speed up |
 | Enter | Debug skip |
@@ -155,6 +158,14 @@ alchemist, weapon merge and premium currency panels. In weapon assignment the
 reserve rack scrolls on its own to keep the focused icon fully inside the frame.
 
 The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
+
+Press `F1` to open a simple **Input Configuration** overlay. Its first option
+toggles gamepad support (`USE CONTROLLER: ON/OFF`). The choice is stored in
+`InputConfig.txt` in the same folder as the save and does not change the save
+format. When enabled, a connected Xbox controller draws a gold crosshair:
+left stick / D-pad moves it, `A` clicks at it, `B` goes back (`Esc`) and `X`
+interacts / fires (`E`). While the overlay is open, clicks and held touches are
+consumed so the screen behind it does not react.
 
 PC battle shortcuts:
 

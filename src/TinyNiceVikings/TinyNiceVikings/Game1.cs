@@ -81,6 +81,8 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 
 	private static bool previousF11State;
 
+	private static bool previousF1State;
+
 	internal static ContentManager MusicMngr;
 
 	internal static ContentManager SFXMngr;
@@ -115,6 +117,7 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 		AssetContainer.LoadAssets(base.Content);
 		gamestatemanager = new GameStateManager();
 		GameVariables.InitializeGameVariables(ref players);
+		InputConfigMenu.Initialize();
 		if (!FlagSettings.MouseSupport)
 		{
 			base.IsMouseVisible = true;
@@ -150,6 +153,13 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 			graphics.ToggleFullScreen();
 		}
 		previousF11State = f11Down;
+		KeyboardState keyboardState = Keyboard.GetState();
+		bool f1Down = keyboardState.IsKeyDown(Keys.F1);
+		if (f1Down && !previousF1State)
+		{
+			InputConfigMenu.Toggle();
+		}
+		previousF1State = f1Down;
 		AdvertManager.Update();
 		ClsCLR.UpdateCLSColour(DeltaTime);
 		Updates.UpdateEveryFrame(DeltaTime, base.GraphicsDevice);
@@ -158,6 +168,7 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 		// keeps working as a click at the cursor.
 		TouchInput.DesktopSpaceHoldPoint = ((gamestate == GameState.Game) ? RowButton.BTNPos : (Vector2?)null);
 		UpdateEveryFrameVGame(players[0], graphics, ref eventholder, gamestatemanager.pcversionmanager);
+		InputConfigMenu.Update(players[0]);
 		gamestatemanager.UpdateGameStateManager(DeltaTime, ref players, base.Content, ref persistentnetworkmanager, ref eventholder, ref offlineeventscheduler);
 		Initialization.GetScreenResolution(base.GraphicsDevice);
 		RenderMath.SetUpScreenRatio();
@@ -244,6 +255,7 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 			spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone);
 			frontlayerpointspritebatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone);
 			gamestatemanager.DrawGameStateManager(pointspritebatch, spriteBatch, frontlayerpointspritebatch, players[0]);
+			InputConfigMenu.Draw(pointspritebatch);
 			num++;
 			pointspritebatch.End();
 			spriteBatch.End();

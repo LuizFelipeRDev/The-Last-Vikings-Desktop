@@ -85,7 +85,26 @@ Cada alvo acertado libera o próximo viking da tripulação para atacar. A tecla
 | `Espaço` | Toca no cursor do mouse |
 | `Esc` / botão direito | Volta / fecha menu (também pula a introdução) |
 | `F11` | Alterna tela cheia |
+| `F1` | Abre/fecha o menu de configuração de entrada (controle/gamepad) |
 | `L` | Alterna o idioma (inglês / japonês) — usado para testes |
+
+## Controle / gamepad
+
+Pressione `F1` para abrir o menu de configuração de entrada. A primeira opção
+é `USE CONTROLLER: ON/OFF`; clique nela (ou toque com o controle) para ativar
+ou desativar o gamepad. A escolha fica salva em `InputConfig.txt`, na mesma
+pasta do save, e não altera o save do jogo.
+
+Com o controle ativado, um gamepad Xbox conectado controla a mira dourada:
+
+| Controle | Ação |
+| --- | --- |
+| Stick esquerdo / D-pad | Move o ponteiro pela tela |
+| `A` | Toca/clica no ponto do ponteiro |
+| `B` | Volta / fecha (equivale a `Esc`) |
+| `X` | Interação / disparo (equivale a `E`) |
+
+O ponteiro aparece como uma cruz dourada. O menu `F1` fecha com `F1` ou `Esc`.
 
 ## Teclas de depuração
 

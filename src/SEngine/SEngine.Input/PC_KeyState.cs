@@ -630,7 +630,8 @@ public class PC_KeyState
 		UpdateKeyboardState(ref Tab_Held, ref Tab_Released, ref Tab_PressedThisFrame, newKeyState.IsKeyDown(Keys.Tab), newKeyState.IsKeyUp(Keys.Tab));
 		UpdateKeyboardState(ref Q_Held, ref Q_Released, ref Q_PressedThisFrame, newKeyState.IsKeyDown(Keys.Q), newKeyState.IsKeyUp(Keys.Q));
 		UpdateKeyboardState(ref W_Held, ref W_Released, ref W_PressedThisFrame, newKeyState.IsKeyDown(Keys.W), newKeyState.IsKeyUp(Keys.W));
-		UpdateKeyboardState(ref E_Held, ref E_Released, ref E_PressedThisFrame, newKeyState.IsKeyDown(Keys.E), newKeyState.IsKeyUp(Keys.E));
+		bool eDown = newKeyState.IsKeyDown(Keys.E) || (ControllerInput.Enabled && ControllerInput.InteractHeld);
+		UpdateKeyboardState(ref E_Held, ref E_Released, ref E_PressedThisFrame, eDown, !eDown);
 		UpdateKeyboardState(ref R_Held, ref R_Released, ref R_PressedThisFrame, newKeyState.IsKeyDown(Keys.R), newKeyState.IsKeyUp(Keys.R));
 		UpdateKeyboardState(ref T_Held, ref T_Released, ref T_PressedThisFrame, newKeyState.IsKeyDown(Keys.T), newKeyState.IsKeyUp(Keys.T));
 		UpdateKeyboardState(ref Y_Held, ref Y_Released, ref Y_PressedThisFrame, newKeyState.IsKeyDown(Keys.Y), newKeyState.IsKeyUp(Keys.Y));
@@ -666,7 +667,8 @@ public class PC_KeyState
 		UpdateKeyboardState(ref Spacebar_Held, ref Spacebar_Released, ref Spacebar_PressedThisFrame, newKeyState.IsKeyDown(Keys.Space), newKeyState.IsKeyUp(Keys.Space));
 		UpdateKeyboardState(ref Tilde_Held, ref Tilde_Released, ref Tilde_PressedThisFrame, newKeyState.IsKeyDown(Keys.OemTilde), newKeyState.IsKeyUp(Keys.OemTilde));
 		UpdateKeyboardState(ref Backspace_Held, ref Backspace_Released, ref Backspace_PressedThisFrame, newKeyState.IsKeyDown(Keys.Back), newKeyState.IsKeyUp(Keys.Back));
-		UpdateKeyboardState(ref Escape_Held, ref Escape_Released, ref Escape_PressedThisFrame, newKeyState.IsKeyDown(Keys.Escape), newKeyState.IsKeyUp(Keys.Escape));
+		bool escapeDown = newKeyState.IsKeyDown(Keys.Escape) || (ControllerInput.Enabled && ControllerInput.BackHeld);
+		UpdateKeyboardState(ref Escape_Held, ref Escape_Released, ref Escape_PressedThisFrame, escapeDown, !escapeDown);
 		UpdateKeyboardState(ref RShift_held, ref RShift_Released, ref RShift_PressedThisFrame, newKeyState.IsKeyDown(Keys.RightShift), newKeyState.IsKeyUp(Keys.RightShift));
 		UpdateKeyboardState(ref LShift_held, ref LShift_Released, ref LShift_PressedThisFrame, newKeyState.IsKeyDown(Keys.LeftShift), newKeyState.IsKeyUp(Keys.LeftShift));
 		UpdateKeyboardState(ref F1_Held, ref F1_Released, ref F1_PressedThisFrame, newKeyState.IsKeyDown(Keys.F1), newKeyState.IsKeyUp(Keys.F1));

@@ -101,6 +101,10 @@ public class TouchInput
 
 	private const int DesktopKeyboardDragTouchId = 1002;
 
+	private const int DesktopControllerTouchId = 1003;
+
+	private bool desktopControllerWasDown;
+
 	private const float DesktopKeyboardDragScreenWidthsPerSecond = 0.9f;
 
 	private const float DesktopKeyboardDragScreenHeightsPerSecond = 0.9f;
@@ -141,6 +145,7 @@ public class TouchInput
 
 	public void SetTouchInput(float DeltaTime)
 	{
+		ControllerInput.Update(DeltaTime);
 		EmptyTouchInput();
 		DragStartedThisFrame = false;
 		SetUpInputLocation(DeltaTime);
@@ -387,8 +392,19 @@ public class TouchInput
 		{
 			desktopSpaceWasDown = false;
 			desktopKeyboardDragTouchThisFrame = false;
+			desktopControllerWasDown = false;
 			return MakeDesktopTouch(DesktopMouseTouchId, mouseDown, ref desktopMouseWasDown, cursorPosition);
 		}
+
+		// Controller support (F1 input configuration): A presses at the virtual
+		// pointer just like the mouse does at the OS cursor.
+		if (ControllerInput.Enabled && ControllerInput.IsConnected && (ControllerInput.PointerDown || desktopControllerWasDown))
+		{
+			desktopSpaceWasDown = false;
+			desktopKeyboardDragTouchThisFrame = false;
+			return MakeDesktopTouch(DesktopControllerTouchId, ControllerInput.PointerDown, ref desktopControllerWasDown, ControllerInput.PointerScreenPosition);
+		}
+		desktopControllerWasDown = false;
 
 		bool spaceDown = keyboardState.IsKeyDown(Keys.Space);
 		if (spaceDown || desktopSpaceWasDown)
