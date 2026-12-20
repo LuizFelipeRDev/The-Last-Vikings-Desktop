@@ -157,6 +157,11 @@ the travelling merchant, recruitment, hero selection/view, weapon assignment,
 potion tavern, boat yard, shop hints, gold exchange, HackSilver purchase,
 alchemist, weapon merge and premium currency panels. In weapon assignment the
 reserve rack scrolls on its own to keep the focused icon fully inside the frame.
+The same focus works on the boat departure (raid route) menu: the arrow keys
+move the reticle between the available route icons — Solo Adventure, Dailies,
+Missions, Ghost Merchant, Multiplayer and World Boss — and `E` selects the
+focused one. Locked or hidden icons are skipped. The back button can also be
+focused and confirmed with `E`.
 
 The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
 

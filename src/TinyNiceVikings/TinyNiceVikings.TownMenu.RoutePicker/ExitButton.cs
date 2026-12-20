@@ -13,6 +13,10 @@ internal class ExitButton
 
 	private bool Exiting;
 
+	public bool IsOnScreen => lerper.Value == 0f;
+
+	internal UITextButton BackButton => BackBtn;
+
 	public ExitButton()
 	{
 		BackBtn = ButtonGetter.GetBackButton();

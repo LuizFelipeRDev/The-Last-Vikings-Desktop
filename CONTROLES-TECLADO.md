@@ -54,6 +54,12 @@ inteiro dentro da moldura. A mira some quando o
 mouse se move. Enquanto ela está ativa, `Shift` + `↑`/`↓` continua funcionando
 como arrasto vertical fino.
 
+No menu que abre ao clicar no barco para zarpar (seleção de rota de raid), as
+setas movem a mira dourada entre os ícones disponíveis — Solo Adventure,
+Dailies, Missões, Ghost Merchant, Multiplayer e World Boss — e `E` escolhe o
+ícone marcado. Os ícones bloqueados/ocultos não recebem foco. O botão de voltar
+também pode ser marcado e confirmado com `E`; `Esc` continua voltando ao cais.
+
 ## Batalha de navegação (mar)
 
 | Tecla | Ação |

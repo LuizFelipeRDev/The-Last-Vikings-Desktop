@@ -26,6 +26,8 @@ internal class RouteIcon : GameObject
 
 	public bool IsDisabled;
 
+	internal bool IsFocusable => !DoNotDraw && !IsDisabled;
+
 	private bool DoNotDraw;
 
 	private bool IsDark;

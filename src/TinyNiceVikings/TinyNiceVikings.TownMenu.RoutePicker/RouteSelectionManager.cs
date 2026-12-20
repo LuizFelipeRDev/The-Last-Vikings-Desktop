@@ -5,6 +5,7 @@ using SEngine;
 using SEngine.Input;
 using Spring.Comms;
 using TinyNiceVikings.Events.CurrentEvent;
+using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.Game.Colossus;
 using TinyNiceVikings.Game.GameBoat.BoatArmy;
 using TinyNiceVikings.Game.TownAttackIcon;
@@ -66,6 +67,8 @@ internal class RouteSelectionManager
 	private MercenariesManager mercenariesmanager;
 
 	private bool Exiting;
+
+	private readonly List<KeyboardFocusTarget> focusTargets = new List<KeyboardFocusTarget>();
 
 	public bool ExitingBackToPierView;
 
@@ -238,6 +241,7 @@ internal class RouteSelectionManager
 		ForceToFaceBookSignIn = false;
 		lerper.UpdateLerpHandler(DeltaTime);
 		Offset = new Vector2(lerper.Value, 0f);
+		RegisterKeyboardFocus(player);
 		for (int i = 0; i < routeicons.Count; i++)
 		{
 			bool flag = routeicons[i].UpdateRouteIcon(DeltaTime, touchinput, Offset, player, ref ForceNextState, eventholder);
@@ -384,6 +388,32 @@ internal class RouteSelectionManager
 			}
 		}
 		return result;
+	}
+
+	private void RegisterKeyboardFocus(Player player)
+	{
+		focusTargets.Clear();
+		bool canFocus = !Exiting && !GettingReadyForMercenaries && Offset.X == 0f && TownShortcut_OverrideManager.ForceOpenThisSubMenu != SHOPTYPE.DailyCheckIn;
+		if (canFocus)
+		{
+			for (int i = 0; i < routeicons.Count; i++)
+			{
+				RouteIcon icon = routeicons[i];
+				if (!icon.IsFocusable)
+				{
+					continue;
+				}
+				Vector2 center = icon.vLocation;
+				Vector2 size = new Vector2(icon.DrawRect.Width * icon.scale, icon.DrawRect.Height * icon.scale * Sengine.ScreenRatioUpwardsMultiplier.Y);
+				focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: false, useMultiTouchTap: true));
+			}
+			UITextButton backButton = exitbutton.BackButton;
+			if (exitbutton.IsOnScreen && backButton != null && backButton.bActive)
+			{
+				focusTargets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.GetButtonScreenRect(backButton, Vector2.Zero), backButton.vLocation, useReleaseTap: true, useMultiTouchTap: false));
+			}
+		}
+		KeyboardFocusManager.UpdatePanel("RoutePicker", player, focusTargets);
 	}
 
 	public void DrawRouteSelectionManager(SpriteBatch pointspriteatch, Player player)

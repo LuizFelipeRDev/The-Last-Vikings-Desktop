@@ -8,6 +8,11 @@ semântico.
 
 ### Adicionado
 
+- Navegação por teclado no menu de zarpar (seleção de rota de raid): as setas
+  movem a mira dourada entre os ícones disponíveis (Solo Adventure, Dailies,
+  Missões, Ghost Merchant, Multiplayer e World Boss) e `E` escolhe o ícone
+  marcado. Ícones bloqueados ou ocultos são ignorados e o botão de voltar também
+  pode ser focado e confirmado com `E`.
 - Botões de lojas e painéis operáveis só pelo teclado: as setas movem uma mira
   dourada de botão em botão e `E` confirma (abre, compra, equipa ou ajusta).
   Funciona no mercador viajante, recrutamento, heróis, atribuição de armas,
