@@ -190,6 +190,8 @@ internal class CheckInSystem
 			HasClaimedDailyToday = true;
 			// Desktop: the daily reward also tops the Loot Cave up to a full cycle.
 			TunnelOfTimeDesktopRules.ChargeToFull(player);
+			// Desktop: claiming the daily reward also brings the ghost merchant back.
+			GhostMerchantDesktopRules.GrantAppearance(player);
 			return true;
 		}
 		gcor.loottype = LootType.Gold;

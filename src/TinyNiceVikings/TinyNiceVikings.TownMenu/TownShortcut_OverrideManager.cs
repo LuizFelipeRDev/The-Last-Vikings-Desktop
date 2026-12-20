@@ -64,7 +64,10 @@ internal class TownShortcut_OverrideManager
 			ForceToThisMenuState = MenuState.CampFire;
 			break;
 		case SHORTCUT.BarryGhostShipGacha:
-			ForceToThisMenuState = MenuState.Mercenaries;
+			if (GhostMerchantDesktopRules.IsAvailable(player))
+			{
+				ForceToThisMenuState = MenuState.Mercenaries;
+			}
 			break;
 		case SHORTCUT.Nomad_Gift:
 			ForceToThisMenuState = MenuState.CampFire;

@@ -64,9 +64,12 @@ internal class CannotAffordBoatSeatLayout : BaseLayout
 			list = StringData.CANNOT_AFFORD_BOAT_SEATS_NO_GOLD_AND_RESOURCES.ToList();
 			NeedMoreGoldSubLayoutShort needMoreGoldSubLayoutShort = new NeedMoreGoldSubLayoutShort(this);
 			needMoreGoldSubLayoutShort.SetRequiredGold(itemCount);
-			NeedMoreResourcesSubLayoutShort item = new NeedMoreResourcesSubLayoutShort(this);
 			subLayouts.Add(needMoreGoldSubLayoutShort);
-			subLayouts.Add(item);
+			if (GhostMerchantDesktopRules.IsAvailable(player))
+			{
+				NeedMoreResourcesSubLayoutShort item = new NeedMoreResourcesSubLayoutShort(this);
+				subLayouts.Add(item);
+			}
 		}
 		else if (flag)
 		{
@@ -78,9 +81,12 @@ internal class CannotAffordBoatSeatLayout : BaseLayout
 		else
 		{
 			list = StringData.CANNOT_AFFORD_BOAT_SEATS_NO_RESOURCES.ToList();
-			NeedMoreResourcesSubLayout item2 = new NeedMoreResourcesSubLayout(this);
 			hacksilverLabel = new UIIconAndLabel(IconData.SPRITE.HACKSILVER_SMALL);
-			subLayouts.Add(item2);
+			if (GhostMerchantDesktopRules.IsAvailable(player))
+			{
+				NeedMoreResourcesSubLayout item2 = new NeedMoreResourcesSubLayout(this);
+				subLayouts.Add(item2);
+			}
 		}
 		frameText = new FrameStringPlacementManager(list, this, FrameStringPlacementManager.ALIGNMENT.CENTER);
 		frameText.textColor = CommonData.FrameTextRedColor;

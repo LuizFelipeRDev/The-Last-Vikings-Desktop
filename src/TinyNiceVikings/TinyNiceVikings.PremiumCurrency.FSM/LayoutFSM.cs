@@ -401,7 +401,18 @@ internal class LayoutFSM
 		case LAYOUT_TYPE.MERCENARIES:
 			if (innerState == 0)
 			{
-				TownShortcut_OverrideManager.ForceToBlackHandGhostMerchentMercenary();
+				if (GhostMerchantDesktopRules.IsAvailable(player))
+				{
+					TownShortcut_OverrideManager.ForceToBlackHandGhostMerchentMercenary();
+				}
+				else
+				{
+					// No appearance: close the overlay instead of teleporting to
+					// the mercenaries screen. Latch the state so the fade-out is
+					// requested only once instead of restarting every frame.
+					closeOverlay = true;
+					innerState = 3;
+				}
 			}
 			if (innerState == 1)
 			{

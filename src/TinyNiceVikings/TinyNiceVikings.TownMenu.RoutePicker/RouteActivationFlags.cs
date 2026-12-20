@@ -29,5 +29,9 @@ internal class RouteActivationFlags
 			Route2Enabled = false;
 			EVENT_Enabled = false;
 		}
+		if (!GhostMerchantDesktopRules.IsAvailable(player))
+		{
+			BlackHandEnabled = false;
+		}
 	}
 }

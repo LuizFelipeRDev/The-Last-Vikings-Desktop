@@ -261,13 +261,16 @@ internal class RouteSelectionManager
 			if (routeicons[i].route == Route.Mercenaries)
 			{
 				flag2 = false;
-				if (!FlagSettings.UseNewGacha)
+				if (GhostMerchantDesktopRules.IsAvailable(player))
 				{
-					PremiumCurrencyManager.ActivatePremiumCurrencyManager(IAPType.Mercenaries);
+					if (!FlagSettings.UseNewGacha)
+					{
+						PremiumCurrencyManager.ActivatePremiumCurrencyManager(IAPType.Mercenaries);
+					}
+					GettingReadyForMercenaries = true;
+					mercenariesmanager = new MercenariesManager();
+					player.annalyicsSaveFlags.ClickedGhostShipShortCut();
 				}
-				GettingReadyForMercenaries = true;
-				mercenariesmanager = new MercenariesManager();
-				player.annalyicsSaveFlags.ClickedGhostShipShortCut();
 			}
 			else if (routeicons[i].route == Route.DailyCI)
 			{

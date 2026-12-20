@@ -85,7 +85,7 @@ internal class Game1 : Microsoft.Xna.Framework.Game
 
 	internal static ContentManager SFXMngr;
 
-	internal static int VersionNumber = 65;
+	internal static int VersionNumber = 66;
 
 	private PersistentNetworkManager persistentnetworkmanager;
 

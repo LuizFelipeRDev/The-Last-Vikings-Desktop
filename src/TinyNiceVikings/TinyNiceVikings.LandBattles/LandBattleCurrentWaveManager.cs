@@ -90,6 +90,8 @@ internal class LandBattleCurrentWaveManager
 			{
 				// Spending stamina charges the Loot Cave, two spins per point.
 				TunnelOfTimeDesktopRules.RechargeFromStamina(player, costForPlay);
+				// Every ten stamina points bring the ghost merchant back.
+				GhostMerchantDesktopRules.CreditStaminaSpent(player, costForPlay);
 			}
 			player.annalyicsSaveFlags.ClickedOnLandBattleGoToBattleSign();
 			combatmanager.StartNewRun(LandBattleLocationManager.CurrentStageInLandBattle, player);

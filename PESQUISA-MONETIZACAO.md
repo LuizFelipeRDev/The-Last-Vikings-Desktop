@@ -149,6 +149,17 @@ Detalhes:
 - O modo antigo de mercenários é ignorado: `FlagSettings.UseNewGacha = true`
   faz o jogo ir direto para o Black Hand. `MercenariesLayout` nunca define
   `LayoutSharedData.hacksilverToSpend`.
+- **Aparições no desktop:** o navio fantasma não fica sempre disponível.
+  `GhostMerchantDesktopRules` controla a contagem (`GhostMerchantAppearances` e
+  `GhostMerchantStaminaProgress`, salvos no chunk v66). Resgatar a recompensa
+  diária soma **+1 aparição**; cada **10 pontos** de estamina principal gasta em
+  batalha marítima ou terrestre somam **+1** (o resto abaixo de 10 acumula). A
+  estamina de evento não conta. Entrar no navio consome **1 aparição** e salva
+  na hora. Sem aparição, o ícone do navio fantasma no mapa fica bloqueado
+  (`Locked`), o atalho rápido some e os botões `GHOST MERCHANT` dos painéis de
+  falta de recurso ficam ocultos. A primeira visita do tutorial
+  (`Town_IntroduceBarry`) garante 1 aparição se o contador estiver zerado.
+  Saves antigos carregam com 0 aparições, sem concessão retroativa.
 
 ### 3.2 Estamina
 

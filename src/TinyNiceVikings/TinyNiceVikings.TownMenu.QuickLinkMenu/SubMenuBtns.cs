@@ -109,7 +109,7 @@ internal class SubMenuBtns
 		{
 			buttonsTypes.Add(ButtonTypeForSubMeny.Merchant);
 		}
-		if (player.stats.IsNewTutorialShown(NEWTUTORIALS.Town_IntroduceBarry))
+		if (player.stats.IsNewTutorialShown(NEWTUTORIALS.Town_IntroduceBarry) && GhostMerchantDesktopRules.IsAvailable(player))
 		{
 			buttonsTypes.Add(ButtonTypeForSubMeny.Barry);
 		}

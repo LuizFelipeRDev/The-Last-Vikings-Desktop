@@ -174,7 +174,14 @@ PC battle shortcuts:
   usually runs **20–70 HS**.
 - **Black Hand:** the gold ball costs **50 HS** and pays **450/500/550 gold**.
   Legacy saves that still hold the old 3,000–5,000 predictions are repaired
-  when Barry opens, so the old payout cannot happen again.
+  when Barry opens, so the old payout cannot happen again. The ghost merchant
+  is no longer permanently available: claiming the daily reward grants **+1
+  appearance**, and every **10 stamina** spent in sea or land battles grants
+  another (the remainder carries over). Entering the ship spends one appearance
+  and saves immediately; with none left, the route icon is locked, the quick-link
+  disappears and the `GHOST MERCHANT` resource buttons are hidden. Legacy saves
+  start with 0 appearances; the first-visit tutorial grants one if the counter
+  is empty.
 - **Loot Cave:** a spin costs **50 gold**. The **250 gold** prize has a **3%**
   chance, and the **6th spin** grants **20 HS (70%)**, **30 HS (20%)** or
   **60 HS (10%)** instead of the rolled prize (otherwise it gives 2/4/8

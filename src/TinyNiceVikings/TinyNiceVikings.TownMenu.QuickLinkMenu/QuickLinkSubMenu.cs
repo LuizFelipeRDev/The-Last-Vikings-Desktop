@@ -52,6 +52,10 @@ internal class QuickLinkSubMenu
 			}
 			goto default;
 		case ButtonTypeForSubMeny.Barry:
+			if (!GhostMerchantDesktopRules.IsAvailable(player))
+			{
+				break;
+			}
 			ShortCutmanager.lastshortcutpressed = SHORTCUT.BarryGhostShipGacha;
 			menuStateManager.lastmenustate = MenuState.Pier;
 			MenuPositionHandler.BlockMenuDrag = true;

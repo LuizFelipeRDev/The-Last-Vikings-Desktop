@@ -151,6 +151,9 @@ internal class TownMenuTutorialChecker
 			{
 				TownTutorialManager.activetowntutorial = ActiveTownTutorial.ShowBarry;
 				QuickLinkPlusButton.BlockQuickLinks = true;
+				// The first visit needs a charge even on saves that have not
+				// earned one yet; do not stack charges on repeated checks.
+				GhostMerchantDesktopRules.EnsureTutorialAppearance(player);
 				if (player.inventory.Gipc() < 350)
 				{
 					player.inventory.Gipc(350, PCSource.StartOfGame);

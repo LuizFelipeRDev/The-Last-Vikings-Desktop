@@ -97,6 +97,10 @@ internal class Player
 
 	public int DaysSinceStartedPlaying = 0;
 
+	public int GhostMerchantAppearances = 0;
+
+	public int GhostMerchantStaminaProgress = 0;
+
 	public SirgeTowerStatus siegetowerstatus;
 
 	public PetInventory petinventory;
@@ -548,6 +552,7 @@ internal class Player
 			SaveV60(writer);
 			SaveV61(writer);
 			SaveV62(writer);
+			SaveV66(writer);
 			if (GetSaveAsString)
 			{
 				return writer.PrepareAndGetDataToWrite();
@@ -807,6 +812,12 @@ internal class Player
 	private void SaveV62(Writer writer)
 	{
 		Game1.timemanager.SaveTimeDifferences(writer);
+	}
+
+	private void SaveV66(Writer writer)
+	{
+		writer.WriteInt("gm", GhostMerchantAppearances);
+		writer.WriteInt("gm", GhostMerchantStaminaProgress);
 	}
 
 	public bool LoadThisPlayer(bool LoadBackUp = false)
@@ -1112,6 +1123,10 @@ internal class Player
 		{
 			Game1.timemanager.LoadTimeDifferences(reader);
 		}
+		if (_out > 65)
+		{
+			LoadV66(reader);
+		}
 		if (_out <= 62)
 		{
 			// Desktop v63 swapped the first FTB pack (now the Wolf pet pack)
@@ -1160,6 +1175,12 @@ internal class Player
 			inventory.weaponsInventory.GiveWeaponToPlayerFromGP(3, this);
 		}
 		LootList.VallidateInvisibleCurrency(this);
+	}
+
+	private void LoadV66(Reader reader)
+	{
+		reader.ReadInt("gm", ref GhostMerchantAppearances);
+		reader.ReadInt("gm", ref GhostMerchantStaminaProgress);
 	}
 
 	private void LoadV3Data(Reader reader)

@@ -47,6 +47,10 @@ internal class MercenaryViewManager
 		{
 			revisedblackhand = new NewBlackHandManager();
 		}
+		// Entering the ghost ship spends one appearance. Every path that opens
+		// this view is gated on IsAvailable, so the counter cannot underflow.
+		GhostMerchantDesktopRules.ConsumeAppearance(player);
+		player.SaveThisPlayer();
 	}
 
 	public void UpdateMercenaryManager(float DeltaTime, Player player)
