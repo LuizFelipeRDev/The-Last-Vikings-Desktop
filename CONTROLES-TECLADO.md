@@ -95,14 +95,17 @@ Pressione `F1` para abrir o menu de configuração de entrada. A primeira opçã
 ou desativar o gamepad. A escolha fica salva em `InputConfig.txt`, na mesma
 pasta do save, e não altera o save do jogo.
 
-Com o controle ativado, um gamepad Xbox conectado controla a mira dourada:
+Com o controle ativado, um gamepad Xbox conectado controla a mira dourada e
+reproduz as teclas do desktop:
 
 | Controle | Ação |
 | --- | --- |
-| Stick esquerdo / D-pad | Move o ponteiro pela tela |
+| Stick esquerdo | Move o ponteiro pela tela |
+| D-pad | Navegação por teclado: `←`/`→`/`↑`/`↓` (foco nos painéis e troca de telas na cidade) |
 | `A` | Toca/clica no ponto do ponteiro |
 | `B` | Volta / fecha (equivale a `Esc`) |
 | `X` | Interação / disparo (equivale a `E`) |
+| `Y` | Segura `Espaço` no ponto do ponteiro (equivale a `Space`) |
 
 O ponteiro aparece como uma cruz dourada. O menu `F1` fecha com `F1` ou `Esc`.
 

@@ -398,7 +398,7 @@ public class TouchInput
 
 		// Controller support (F1 input configuration): A presses at the virtual
 		// pointer just like the mouse does at the OS cursor.
-		if (ControllerInput.Enabled && ControllerInput.IsConnected && (ControllerInput.PointerDown || desktopControllerWasDown))
+		if (ControllerInput.PointerDown || desktopControllerWasDown)
 		{
 			desktopSpaceWasDown = false;
 			desktopKeyboardDragTouchThisFrame = false;
@@ -406,7 +406,7 @@ public class TouchInput
 		}
 		desktopControllerWasDown = false;
 
-		bool spaceDown = keyboardState.IsKeyDown(Keys.Space);
+		bool spaceDown = keyboardState.IsKeyDown(Keys.Space) || ControllerInput.SpaceHeld;
 		if (spaceDown || desktopSpaceWasDown)
 		{
 			desktopKeyboardDragTouchThisFrame = false;
@@ -416,6 +416,11 @@ public class TouchInput
 				// The hold point is stored in reference-screen coordinates;
 				// SetUpInputLocation converts touches back from screen space.
 				spacePosition = DesktopSpaceHoldPoint.Value / Sengine.ReferenceScreenRes * Game1.ScreenResolution;
+			}
+			else if (ControllerInput.SpaceHeld && ControllerInput.PointerVisible)
+			{
+				// Y holds Space at the virtual pointer instead of the OS cursor.
+				spacePosition = ControllerInput.PointerScreenPosition;
 			}
 			return MakeDesktopTouch(DesktopSpaceTouchId, spaceDown, ref desktopSpaceWasDown, spacePosition);
 		}
@@ -441,12 +446,12 @@ public class TouchInput
 		float directionY = 0f;
 		if (allowVerticalArrowDrag)
 		{
-			if (keyboardState.IsKeyDown(Keys.Up))
+			if (keyboardState.IsKeyDown(Keys.Up) || ControllerInput.DpadUp)
 			{
 				// Dragging the finger down reveals the content above it.
 				directionY += 1f;
 			}
-			if (keyboardState.IsKeyDown(Keys.Down))
+			if (keyboardState.IsKeyDown(Keys.Down) || ControllerInput.DpadDown)
 			{
 				directionY -= 1f;
 			}

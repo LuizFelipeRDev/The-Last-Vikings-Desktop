@@ -129,8 +129,9 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | Escape / Right-click | Back / close menu (also skips the intro cutscene) |
 | F11 | Toggle fullscreen |
 | F1 | Open / close the input configuration overlay (gamepad) |
-| Gamepad stick / D-pad | Move the on-screen pointer (when enabled in F1) |
-| Gamepad A / B / X | Click / back / interact-fire |
+| Gamepad left stick | Move the on-screen pointer (when enabled in F1) |
+| Gamepad D-pad | Arrow keys: move the focus reticle / browse town screens |
+| Gamepad A / B / X / Y | Click / back (Esc) / interact-fire (E) / Space at pointer |
 | P | Debug pause |
 | S | Debug speed up |
 | Enter | Debug skip |
@@ -163,9 +164,12 @@ Press `F1` to open a simple **Input Configuration** overlay. Its first option
 toggles gamepad support (`USE CONTROLLER: ON/OFF`). The choice is stored in
 `InputConfig.txt` in the same folder as the save and does not change the save
 format. When enabled, a connected Xbox controller draws a gold crosshair:
-left stick / D-pad moves it, `A` clicks at it, `B` goes back (`Esc`) and `X`
-interacts / fires (`E`). While the overlay is open, clicks and held touches are
-consumed so the screen behind it does not react.
+the left stick moves it, `A` clicks at it, `B` goes back (`Esc`), `X` interacts
+/ fires (`E`) and `Y` holds `Space` at the pointer. The D-pad mirrors the
+arrow keys, so it moves the keyboard focus reticle and browses the town
+screens exactly like `Left`/`Right`/`Up`/`Down`. The overlay lists this
+mapping. While the overlay is open, clicks and held touches are consumed so
+the screen behind it does not react.
 
 PC battle shortcuts:
 

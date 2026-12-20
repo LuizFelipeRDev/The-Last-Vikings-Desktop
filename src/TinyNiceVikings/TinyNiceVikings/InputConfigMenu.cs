@@ -24,9 +24,9 @@ internal static class InputConfigMenu
 	private static bool loaded;
 
 	// Reference-screen layout (1024x768).
-	private static readonly Rectangle PanelRef = new Rectangle(212, 174, 600, 420);
+	private static readonly Rectangle PanelRef = new Rectangle(212, 156, 600, 468);
 
-	private static readonly Rectangle ToggleRef = new Rectangle(252, 312, 520, 64);
+	private static readonly Rectangle ToggleRef = new Rectangle(252, 300, 520, 64);
 
 	private static readonly Color GoldColor = ToColour(ColourData.BrightGoldTextColour);
 
@@ -150,15 +150,17 @@ internal static class InputConfigMenu
 		Rectangle toggle = RefToScreenRect(ToggleRef);
 		DrawSolidRect(pointspritebatch, toggle, new Color(0.16f, 0.2f, 0.28f));
 		DrawBorder(pointspritebatch, toggle, ControllerInput.Enabled ? GoldColor : GreyColor, 2);
-		TextFunctions.DrawJustifiedText("INPUT CONFIGURATION", 5f, new Vector2(512f, 216f), GoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: true, Uppercase: true);
+		TextFunctions.DrawJustifiedText("INPUT CONFIGURATION", 5f, new Vector2(512f, 198f), GoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: true, Uppercase: true);
 		string toggleText = "USE CONTROLLER: " + (ControllerInput.Enabled ? "ON" : "OFF");
-		TextFunctions.DrawJustifiedText(toggleText, 4f, new Vector2(512f, 344f), ControllerInput.Enabled ? GoldColor : Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: true, Uppercase: true);
+		TextFunctions.DrawJustifiedText(toggleText, 4f, new Vector2(512f, 332f), ControllerInput.Enabled ? GoldColor : Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: true, Uppercase: true);
 		string statusText = ControllerInput.IsConnected ? "GAMEPAD: CONNECTED" : "GAMEPAD: NOT CONNECTED";
-		TextFunctions.DrawJustifiedText(statusText, 3f, new Vector2(512f, 406f), ControllerInput.IsConnected ? PaleGoldColor : GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("LEFT STICK / D-PAD: MOVE POINTER", 3f, new Vector2(512f, 456f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("A: CLICK    B: BACK    X: INTERACT / FIRE", 3f, new Vector2(512f, 488f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("WORKS IN THE TOWN, MENUS AND BATTLES", 3f, new Vector2(512f, 520f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("F1 OR ESC: CLOSE    CLICK OPTION: TOGGLE", 2.5f, new Vector2(512f, 562f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText(statusText, 3f, new Vector2(512f, 392f), ControllerInput.IsConnected ? PaleGoldColor : GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("LEFT STICK: MOVE POINTER", 3f, new Vector2(512f, 438f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("D-PAD: MOVE FOCUS / MENUS (ARROWS)", 3f, new Vector2(512f, 468f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("A: CLICK    B: BACK (ESC)", 3f, new Vector2(512f, 498f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("X: INTERACT / FIRE (E)    Y: SPACE", 3f, new Vector2(512f, 528f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("WORKS IN THE TOWN, MENUS AND BATTLES", 3f, new Vector2(512f, 558f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("F1 OR ESC: CLOSE    CLICK OPTION: TOGGLE", 2.5f, new Vector2(512f, 586f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 	}
 
 	private static void DrawControllerPointer(SpriteBatch pointspritebatch)

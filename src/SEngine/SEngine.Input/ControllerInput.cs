@@ -6,9 +6,10 @@ namespace SEngine.Input;
 
 /// <summary>
 /// Desktop gamepad support for the touch-driven UI. When enabled from the F1
-/// Input Configuration overlay, an Xbox-style controller drives a virtual
-/// pointer that the game already treats like the mouse: left stick / D-pad
-/// move it, A taps, B goes back and X presses E (interact / fire).
+/// Input Configuration overlay, an Xbox-style controller drives the same input
+/// the desktop already understands: the left stick moves a virtual pointer
+/// that acts like the mouse, the D-pad mirrors the arrow keys, A clicks at the
+/// pointer, B goes back (Esc), X interacts / fires (E) and Y holds Space.
 /// </summary>
 public static class ControllerInput
 {
@@ -30,6 +31,16 @@ public static class ControllerInput
 
 	public static bool InteractHeld { get; private set; }
 
+	public static bool SpaceHeld { get; private set; }
+
+	public static bool DpadLeft { get; private set; }
+
+	public static bool DpadRight { get; private set; }
+
+	public static bool DpadUp { get; private set; }
+
+	public static bool DpadDown { get; private set; }
+
 	private static bool pointerInitialized;
 
 	private static Vector2 pointerScreenPosition;
@@ -44,9 +55,7 @@ public static class ControllerInput
 		IsConnected = pad.IsConnected;
 		if (!Enabled || !IsConnected)
 		{
-			PointerDown = false;
-			BackHeld = false;
-			InteractHeld = false;
+			ClearState();
 			return;
 		}
 		if (!pointerInitialized)
@@ -59,22 +68,6 @@ public static class ControllerInput
 		{
 			move = Vector2.Zero;
 		}
-		if (pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.DPadLeft))
-		{
-			move.X = -1f;
-		}
-		else if (pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.DPadRight))
-		{
-			move.X = 1f;
-		}
-		if (pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.DPadUp))
-		{
-			move.Y = 1f;
-		}
-		else if (pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.DPadDown))
-		{
-			move.Y = -1f;
-		}
 		if (move.LengthSquared() > 1f)
 		{
 			move.Normalize();
@@ -85,17 +78,32 @@ public static class ControllerInput
 		pointerScreenPosition.Y -= move.Y * speed * elapsed;
 		pointerScreenPosition.X = MathHelper.Clamp(pointerScreenPosition.X, 0f, Math.Max(0f, SEngine.Game1.ScreenResolution.X - 1f));
 		pointerScreenPosition.Y = MathHelper.Clamp(pointerScreenPosition.Y, 0f, Math.Max(0f, SEngine.Game1.ScreenResolution.Y - 1f));
-		PointerDown = pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.A);
-		BackHeld = pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.B);
-		InteractHeld = pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.X);
+		PointerDown = pad.Buttons.A == ButtonState.Pressed;
+		BackHeld = pad.Buttons.B == ButtonState.Pressed;
+		InteractHeld = pad.Buttons.X == ButtonState.Pressed;
+		SpaceHeld = pad.Buttons.Y == ButtonState.Pressed;
+		DpadLeft = pad.DPad.Left == ButtonState.Pressed;
+		DpadRight = pad.DPad.Right == ButtonState.Pressed;
+		DpadUp = pad.DPad.Up == ButtonState.Pressed;
+		DpadDown = pad.DPad.Down == ButtonState.Pressed;
 	}
 
 	/// <summary>Forgets the virtual pointer so the next enabled frame centres it.</summary>
 	public static void ResetPointer()
 	{
 		pointerInitialized = false;
+		ClearState();
+	}
+
+	private static void ClearState()
+	{
 		PointerDown = false;
 		BackHeld = false;
 		InteractHeld = false;
+		SpaceHeld = false;
+		DpadLeft = false;
+		DpadRight = false;
+		DpadUp = false;
+		DpadDown = false;
 	}
 }
