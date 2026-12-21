@@ -363,8 +363,8 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
 | Loot Cave | Túnel do Tempo | **20 / 30 / 60 HS** (média 26) | todo 6º giro; 1 giro por ponto de estamina, teto 12 (§4.1) |
-| Primeira vitória terrestre | painel de recompensa da cidade | 20 / 40 / 60 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
-| Repetir uma vitória terrestre | painel de recompensa da cidade | 4 / 8 / 12 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten >= 2` |
+| Primeira vitória terrestre | painel de recompensa da cidade | 40 / 50 / 60 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
+| Repetir uma vitória terrestre | painel de recompensa da cidade | 8 / 10 / 12 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten >= 2` |
 
 Detalhes:
 
@@ -376,14 +376,14 @@ Detalhes:
   `num2 = 1`, então o prêmio é **1 HS** (o código permite 1–10, mas o caminho
   usado dá 1).
 - A primeira vitória terrestre em cada cidade (por onda) sorteia HS ponderado:
-  **20 HS em 60%**, **40 HS em 30%** e **60 HS em 10%** (média **30 HS**). Vale
+  **40 HS em 60%**, **50 HS em 30%** e **60 HS em 10%** (média **43 HS**). Vale
   só quando `TimesThisLandBattleBeaten` chega a **1**, então recapturar uma
   cidade perdida não paga de novo. O valor aparece numa faixa escura abaixo dos
   três espaços de recompensa (`CaptureHackSilverBanner`), sem ocupar nem alterar
   os três slots. Os três slots do painel já vêm sempre preenchidos (ouro,
   recurso e herói/pet/recrutas), então não há espaço livre para recursos extras.
 - Repetir uma batalha terrestre já vencida paga um sorteio menor, também na faixa
-  escura: **4 HS em 60%**, **8 HS em 30%** e **12 HS em 10%** (média **6,4 HS**),
+  escura: **8 HS em 60%**, **10 HS em 30%** e **12 HS em 10%** (média **9,2 HS**),
   ou seja, **1/5** do prêmio da primeira vitória. A regra vale para
   `TimesThisLandBattleBeaten >= 2`; como exige vencer a batalha e gastar
   estamina, continua sendo uma fonte limitada de HS.

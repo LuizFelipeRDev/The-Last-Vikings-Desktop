@@ -7,9 +7,9 @@ namespace TinyNiceVikings.Economy;
 /// </summary>
 internal static class FirstCaptureHackSilverReward
 {
-	internal const int SmallReward = 20;
+	internal const int SmallReward = 40;
 
-	internal const int MediumReward = 40;
+	internal const int MediumReward = 50;
 
 	internal const int LargeReward = 60;
 

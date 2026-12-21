@@ -8,9 +8,9 @@ semântico.
 
 ### Alterado
 
-- Vitória terrestre: o prêmio de HS da primeira vitória em cada cidade dobrou,
-  de **10 / 20 / 30 HS** para **20 / 40 / 60 HS** (60% / 30% / 10%). Repetir
-  uma batalha já vencida paga **1/5** disso: **4 / 8 / 12 HS**.
+- Vitória terrestre: o prêmio de HS da primeira vitória em cada cidade passou
+  de **10 / 20 / 30 HS** para **40 / 50 / 60 HS** (60% / 30% / 10%). Repetir
+  uma batalha já vencida paga **1/5** disso: **8 / 10 / 12 HS**.
 
 ## [0.3.0] - 2026-12-20
 
