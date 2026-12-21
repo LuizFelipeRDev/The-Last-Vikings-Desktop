@@ -4,7 +4,7 @@ Todas as mudanças relevantes do port desktop. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento
 semântico.
 
-## [Não lançado]
+## [0.3.0] - 2026-12-20
 
 ### Adicionado
 
@@ -76,6 +76,12 @@ semântico.
   classes do portal. O herói nunca é perdido neste port (`DiableLosingHerosToOdin`),
   então não há cobrança em HS: o esquilo ainda fecha a cena e a coruja leva de
   volta para a cidade.
+
+### Documentação
+
+- `README.md`, `PESQUISA-MONETIZACAO.md` e `CONTROLES-TECLADO.md` atualizados
+  para o balanceamento da Loot Cave, o navio fantasma por aparições, o revive
+  removido e o mapeamento de teclado/controle.
 
 ## [0.2.0] - 2026-12-14
 
