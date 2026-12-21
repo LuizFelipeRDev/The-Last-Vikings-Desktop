@@ -59,9 +59,10 @@ internal class PierManager
 		bool result = false;
 		boatmanager.UpdateBoatManager(DeltaTime);
 		bool flag = uimanaeger.UpdatePierUIManager(DeltaTime, player, RaidAnimationPlaying, heromanager, pierguy);
+		bool boatRequested = TownShopFocusManager.ConsumeRequest(TownShopKind.PierBoat);
 		if (!flag)
 		{
-			flag = boatmanager.CheckTaps(touchinput);
+			flag = boatmanager.CheckTaps(touchinput) || boatRequested;
 			if (flag && (TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipWeapon || TownTutorialManager.activetowntutorial == ActiveTownTutorial.EquipHero_Seqyn_SeaBattle || GameFlags.GetBlockDialogueButtons()))
 			{
 				flag = false;

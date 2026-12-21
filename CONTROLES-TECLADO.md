@@ -10,7 +10,7 @@ teclado cobre a navegação principal.
 | --- | --- |
 | `←` | Marca a loja anterior na tela; na borda, vai para a tela anterior |
 | `→` | Marca a próxima loja na tela; na borda, vai para a próxima tela |
-| `E` | Abre a loja marcada pela mira |
+| `E` | Abre a loja marcada pela mira (no cais, abre o menu do navio) |
 | `↑` / `↓` | Rola painéis verticais abertos (detalhes de herói, mapa, listas, seleção de armas etc.) |
 | `A` / `D` | Arrasta a tela lateralmente, como um dedo (rolagem fina) |
 | `Espaço` | Toca no ponto onde o mouse está |
@@ -21,7 +21,9 @@ tela: casa de recrutamento e taverna no centro da cidade, estaleiro no cais e
 mercador viajante na fogueira. A primeira seta marca a loja mais próxima do lado
 para onde você está indo; ao chegar numa tela vindo da direita, a loja mais à
 direita já aparece marcada. Só quando a mira está na última loja daquele lado é
-que a mesma tecla troca de tela. `E` abre a loja marcada.
+que a mesma tecla troca de tela. `E` abre a loja marcada. No cais, a mira
+aparece em volta do navio ao chegar na tela, e `E` abre o menu de seleção de
+rota da raid sem precisar usar o mouse.
 
 A mira das lojas some quando o mouse se move, quando uma loja ou painel está
 aberto e durante tutoriais ou transições de câmera. `A` e `D` continuam

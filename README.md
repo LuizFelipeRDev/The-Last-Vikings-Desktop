@@ -144,7 +144,10 @@ The original game has no keyboard movement: it is a touch game. Mouse drags are
 translated into the same swipe gestures the Android build used. Space emulates a
 tap at the cursor. In the town, `Left` and `Right` first move a pulsing gold
 reticle between the physical shops of the current screen and only switch screens
-at the edges; `E` opens the marked shop. `Up`/`Down` scroll vertical panels, so
+at the edges; `E` opens the marked shop. On the pier screen the gold reticle
+automatically frames the ship, and `E` opens the raid route menu with the
+keyboard or controller instead of requiring the mouse or virtual pointer.
+`Up`/`Down` scroll vertical panels, so
 the town can be browsed without holding the mouse. `A` and `D` still emulate the
 horizontal drag for free scrolling.
 

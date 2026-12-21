@@ -29,8 +29,11 @@ internal class PierBoatManager
 
 	private bool HasTeleported;
 
+	private static PierBoatManager current;
+
 	public PierBoatManager(Player player)
 	{
+		current = this;
 		playerr = player;
 		IsSailing = false;
 		PlayerBoatData mostRecentlySelectedBoatData = player.GetMostRecentlySelectedBoatData();
@@ -62,6 +65,27 @@ internal class PierBoatManager
 		HasTeleported = false;
 		ReverseTimer = 0f;
 		MenuCameraManager.GoToState(MenuState.Pier);
+	}
+
+	/// <summary>
+	/// Reference-screen rectangle around the parked ship, used by the keyboard
+	/// focus reticle on the pier screen.
+	/// </summary>
+	internal static Rectangle GetCurrentFocusScreenRect()
+	{
+		if (current == null)
+		{
+			return Rectangle.Empty;
+		}
+		return current.GetFocusScreenRect();
+	}
+
+	private Rectangle GetFocusScreenRect()
+	{
+		Vector2 location = RenderMath.TranslateWorldSpaceToScreenSpace(boat.BoatPosition);
+		float height = ((boat.sail == null) ? boat.boatpieces[0].DrawRect.Height : boat.sail.DrawRect.Height);
+		height = (int)(height * boat.boatpieces[0].scale);
+		return new Rectangle((int)(location.X - boat.FullBoatLength), (int)(location.Y - height), (int)boat.FullBoatLength, (int)height);
 	}
 
 	public bool CheckTaps(TouchInput touchinput)

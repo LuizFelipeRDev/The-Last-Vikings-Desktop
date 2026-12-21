@@ -8,6 +8,9 @@ semântico.
 
 ### Adicionado
 
+- Foco por teclado/controle no navio do cais: ao chegar na tela do porto a mira
+  dourada aparece em volta do navio e `E` (ou `X` no controle) abre o menu de
+  seleção de rota da raid sem precisar mover o mouse ou o ponteiro virtual.
 - Navegação por teclado no menu de zarpar (seleção de rota de raid): as setas
   movem a mira dourada entre os ícones disponíveis (Solo Adventure, Dailies,
   Missões, Ghost Merchant, Multiplayer e World Boss) e `E` escolhe o ícone

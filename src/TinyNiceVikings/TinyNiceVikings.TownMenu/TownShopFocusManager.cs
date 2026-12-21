@@ -7,6 +7,7 @@ using TinyNiceVikings.GenericUI;
 using TinyNiceVikings.TownMenu.ShortCuts;
 using TinyNiceVikings.TownMenu.World.FrontTreeLayer;
 using TinyNiceVikings.TownMenu.World.MainLayer;
+using TinyNiceVikings.TownMenu.Pier;
 using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
 using TinyNiceVikings.VikingCharacters.VillagePeople.TravellingMerchent;
 
@@ -18,7 +19,8 @@ internal enum TownShopKind
 	TownHubWeaponHut,
 	TownHubTavern,
 	BoatYardBoatHouse,
-	CampFireMerchant
+	CampFireMerchant,
+	PierBoat
 }
 
 /// <summary>
@@ -56,11 +58,15 @@ internal class TownShopFocusManager
 
 	private static readonly FocusTarget MerchantTarget = new FocusTarget(TownShopKind.CampFireMerchant, TravellingMerchantGuy.GetMerchantFocusRect);
 
+	private static readonly FocusTarget PierBoatTarget = new FocusTarget(TownShopKind.PierBoat, PierBoatManager.GetCurrentFocusScreenRect);
+
 	private static readonly FocusTarget[] TownHubTargets = new FocusTarget[2] { HutTarget, TavernTarget };
 
 	private static readonly FocusTarget[] BoatYardTargets = new FocusTarget[1] { BoatHouseTarget };
 
 	private static readonly FocusTarget[] CampFireTargets = new FocusTarget[1] { MerchantTarget };
+
+	private static readonly FocusTarget[] PierTargets = new FocusTarget[1] { PierBoatTarget };
 
 	private static TownShopKind RequestedShop;
 
@@ -111,8 +117,12 @@ internal class TownShopFocusManager
 			FocusIsActive = false;
 			ReticleIsVisible = false;
 			FocusIndex = 0;
-			if (flag && player != null && PendingEntryDirection.HasValue)
+			if (flag && player != null && (PendingEntryDirection.HasValue || state == MenuState.Pier))
 			{
+				if (!PendingEntryDirection.HasValue)
+				{
+					PendingEntryDirection = 1;
+				}
 				ApplyEntryFocus(state, player);
 			}
 			else
@@ -302,6 +312,7 @@ internal class TownShopFocusManager
 		case MenuState.CampFire:
 		case MenuState.BoatYard:
 		case MenuState.TownHub:
+		case MenuState.Pier:
 			return true;
 		default:
 			return false;
@@ -321,6 +332,8 @@ internal class TownShopFocusManager
 			return MenuState.CampFire;
 		case MenuState.BoatYardSetUp:
 			return MenuState.BoatYard;
+		case MenuState.PierSetUp:
+			return MenuState.Pier;
 		case MenuState.TownHubSetUp:
 			return MenuState.TownHub;
 		default:
@@ -366,6 +379,8 @@ internal class TownShopFocusManager
 				return Array.Empty<FocusTarget>();
 			}
 			return CampFireTargets;
+		case MenuState.Pier:
+			return PierTargets;
 		default:
 			return Array.Empty<FocusTarget>();
 		}
