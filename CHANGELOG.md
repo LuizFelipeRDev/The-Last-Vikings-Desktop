@@ -60,10 +60,12 @@ semântico.
 - Navio fantasma (Black Hand): deixou de estar sempre disponível. Cada
   recompensa diária resgatada dá **+1 aparição** e cada **10 de estamina** gasta
   em batalhas marítimas ou terrestres dá **+1** (o resto acumula). Entrar no
-  navio consome **1 aparição** e salva na hora; sem aparições, o ícone fica
-  bloqueado, o atalho rápido some e os botões `GHOST MERCHANT` de recurso ficam
-  ocultos. Saves antigos começam com 0; o tutorial da primeira visita garante 1
-  aparição.
+  navio consome **1 aparição** e salva na hora; cada visita permite comprar
+  apenas **um dos três baús** (recurso, ouro ou herói/arma) e depois do prêmio
+  o jogador volta ao cais, sem uma nova rodada de baús. Sem aparições, o ícone
+  fica bloqueado, o atalho rápido some e os botões `GHOST MERCHANT` de recurso
+  ficam ocultos. Saves antigos começam com 0; o tutorial da primeira visita
+  garante 1 aparição.
 - Save v66: guarda as aparições do navio fantasma e o progresso de estamina
   rumo à próxima aparição. Saves anteriores carregam zerados, sem concessão
   retroativa.

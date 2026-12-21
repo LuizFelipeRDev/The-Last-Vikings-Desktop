@@ -32,8 +32,6 @@ internal class NewBlackHandManager
 
 	private bool WaitingToReset;
 
-	private bool WillAutoVomit;
-
 	internal static bool ForceActivateBackButtonForTutorial = false;
 
 	private BarrysSTuffManager barrysstuffmanager;
@@ -50,7 +48,6 @@ internal class NewBlackHandManager
 		blackhandgacha = new BlackHandGacha();
 		screendfade = new ScreenFade(Game1.WHitePixelRect);
 		WaitingToReset = false;
-		WillAutoVomit = false;
 		premiumdisplay = new PremiumCurrencyDisplayManager();
 		VomitIsActive = false;
 		SpeedUpIsGo = false;
@@ -87,8 +84,9 @@ internal class NewBlackHandManager
 		screendfade.UpdateScreenFade(DeltaTime);
 		if (WaitingToReset && screendfade.FadeToBlackComplete)
 		{
-			screendfade.BeginFade(FadeToBlack: false);
-			DoNewScreen();
+			// One purchase per visit: after the reward screen, leave the ghost
+			// ship instead of serving a fresh set of chests.
+			return true;
 		}
 		bool flag = buttonmanager.UpdateBlackHandButtonManager(DeltaTime, player);
 		if (flag && !screendfade.FadeActive && !vomitballs.GettingReadyToBuy)
@@ -99,7 +97,7 @@ internal class NewBlackHandManager
 		{
 			flag = false;
 		}
-		if (vomitcontroller.UpdateBarryTheBoatVomitController(ref DeltaTime, boatmanager, mercarmyTalkingIsDone, player, mercarmy, WillAutoVomit, ref VomitIsActive))
+		if (vomitcontroller.UpdateBarryTheBoatVomitController(ref DeltaTime, boatmanager, mercarmyTalkingIsDone, player, mercarmy, false, ref VomitIsActive))
 		{
 			premiumdisplay.Activate();
 			if (TownTutorialManager.activetowntutorial != ActiveTownTutorial.ShowBarry)
@@ -132,19 +130,6 @@ internal class NewBlackHandManager
 		}
 		premiumdisplay.UpdatePremiumCurrencyDisplayManager(DeltaTime, player, Vector2.Zero);
 		return flag;
-	}
-
-	private void DoNewScreen()
-	{
-		buttonmanager = new BlackHandButtonManager();
-		vomitcontroller = new BarryTheBoatVomitController();
-		vomitballs = new VomitBallManager();
-		blackhandgacha = new BlackHandGacha();
-		WaitingToReset = false;
-		ShowingGacha = false;
-		FadingToShowGacha = false;
-		WillAutoVomit = true;
-		premiumdisplay = new PremiumCurrencyDisplayManager();
 	}
 
 	public void PreDrawBlackHandManager(SpriteBatch pointspritebatch)

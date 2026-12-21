@@ -155,7 +155,9 @@ Detalhes:
   diária soma **+1 aparição**; cada **10 pontos** de estamina principal gasta em
   batalha marítima ou terrestre somam **+1** (o resto abaixo de 10 acumula). A
   estamina de evento não conta. Entrar no navio consome **1 aparição** e salva
-  na hora. Sem aparição, o ícone do navio fantasma no mapa fica bloqueado
+  na hora. Cada visita permite comprar apenas **um dos três baús** (recurso,
+  ouro ou herói/arma); depois do prêmio a tela volta ao cais, sem uma nova
+  rodada de baús. Sem aparição, o ícone do navio fantasma no mapa fica bloqueado
   (`Locked`), o atalho rápido some e os botões `GHOST MERCHANT` dos painéis de
   falta de recurso ficam ocultos. A primeira visita do tutorial
   (`Town_IntroduceBarry`) garante 1 aparição se o contador estiver zerado.

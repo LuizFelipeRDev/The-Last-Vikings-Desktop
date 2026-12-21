@@ -203,7 +203,9 @@ PC battle shortcuts:
   is no longer permanently available: claiming the daily reward grants **+1
   appearance**, and every **10 stamina** spent in sea or land battles grants
   another (the remainder carries over). Entering the ship spends one appearance
-  and saves immediately; with none left, the route icon is locked, the quick-link
+  and saves immediately; each visit lets you buy only one of the three chests,
+  and after the reward you return to the pier. With none left, the route icon
+  is locked, the quick-link
   disappears and the `GHOST MERCHANT` resource buttons are hidden. Legacy saves
   start with 0 appearances; the first-visit tutorial grants one if the counter
   is empty.
