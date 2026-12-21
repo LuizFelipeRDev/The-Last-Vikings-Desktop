@@ -3,22 +3,23 @@ namespace TinyNiceVikings.Economy;
 /// <summary>
 /// Desktop offline reward: the first land-battle victory in a city rolls weighted
 /// HackSilver so capturing new cities keeps funding the premium currency.
-/// Replaying a land battle already beaten pays a smaller roll so farming the same
-/// city cannot outpace the Loot Cave.
+/// Replaying a land battle already beaten pays one fifth of the first-victory roll.
 /// </summary>
 internal static class FirstCaptureHackSilverReward
 {
-	internal const int SmallReward = 10;
+	internal const int SmallReward = 20;
 
-	internal const int MediumReward = 20;
+	internal const int MediumReward = 40;
 
-	internal const int LargeReward = 30;
+	internal const int LargeReward = 60;
 
-	internal const int SmallRepeatReward = 2;
+	private const int RepeatDivisor = 5;
 
-	internal const int MediumRepeatReward = 4;
+	internal const int SmallRepeatReward = SmallReward / RepeatDivisor;
 
-	internal const int LargeRepeatReward = 6;
+	internal const int MediumRepeatReward = MediumReward / RepeatDivisor;
+
+	internal const int LargeRepeatReward = LargeReward / RepeatDivisor;
 
 	private static readonly int[] Rewards = { SmallReward, MediumReward, LargeReward };
 

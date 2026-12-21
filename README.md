@@ -225,11 +225,12 @@ PC battle shortcuts:
   + 250 HS) unlocks at 20 wins and again every 10 wins. Locked pack icons show
   a compact progress label (for example `7/10 BATTLES` or `22/30 BATTLES`), and
   the merchant's dialogue says how many land battles are still needed.
-- **First capture:** the first land-battle victory in a city rolls **10 HS
-  (60%)**, **20 HS (30%)** or **30 HS (10%)**. The amount is shown in a dark
+- **First capture:** the first land-battle victory in a city rolls **20 HS
+  (60%)**, **40 HS (30%)** or **60 HS (10%)**. The amount is shown in a dark
   strip under the three reward slots and is paid only once per city; the three
-  regular slots are untouched. Beating the same land battle again pays a smaller
-  roll on the same strip: **2 HS (60%)**, **4 HS (30%)** or **6 HS (10%)**.
+  regular slots are untouched. Beating the same land battle again pays one
+  fifth of that roll on the same strip: **4 HS (60%)**, **8 HS (30%)** or
+  **12 HS (10%)**.
 
 ## Desktop fixes
 
