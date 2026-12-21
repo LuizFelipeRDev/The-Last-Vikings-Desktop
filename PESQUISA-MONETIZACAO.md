@@ -290,11 +290,13 @@ só acontece se houver saldo; sem ouro, o botão fica desabilitado.
 - O sorteio de ouro roda antes do bônus, então no 6º giro a chance de ouro é
   zero. No longo prazo, a chance efetiva de 250 ouro é `(5/6) × 3% ≈ 2,5%`.
 - A caverna guarda **giros** (`stats.LootCaveChargedSpins`, save v65). Cada ponto
-  de estamina gasto numa batalha (marítima ou terrestre) rende **2 giros**, com
-  teto de **6** (um ciclo); o giro só acontece com saldo e a legenda mostra
-  `CAVE RECHARGING` quando ele zera. Resgatar a recompensa diária enche a caverna
-  até o teto de 6 giros. Saves v64 convertem o sinal antigo (liberada → 6 giros,
-  recarregando → 0).
+  de estamina gasto numa batalha (marítima ou terrestre) rende **1 giro**, com
+  teto de **12** (dois ciclos; o 6º e o 12º giro pagam HS); o giro só acontece
+  com saldo e a legenda mostra `CAVE RECHARGING` quando ele zera. Resgatar a
+  recompensa diária enche a caverna até o teto de 12 giros. No topo da tela da
+  caverna, uma barra no visual da barra de estamina (`LootCaveSpinBar`) mostra
+  um segmento por giro guardado, salvo até ser gasto, e para de encher no teto.
+  Saves v64 convertem o sinal antigo (liberada → 12 giros, recarregando → 0).
 - O ouro é um **sorvedouro**: o retorno esperado é `0,025 × 250 ≈ 6,25` ouro por
   giro, contra **50** de custo.
 - No build Android os valores eram 4/6/8 recursos, 20% de ouro e 5 HS após
@@ -358,7 +360,7 @@ estiver conectada e a estamina estiver `< 10`; ele espera 3 s e libera um
 | Check-in diário | calendário de 28 dias | 10 / 15 / 25 / 50 HS | dias 7, 14, 21 e 28 |
 | Baú da Maria | praia / tracker | **5 HS** por dia | `TotalRaidsAttempted > 4` e hora do servidor |
 | Evento idle (baldes Songkran) | evento sazonal | **1 HS** a cada 10 recompensas | `GetLootDrop` |
-| Loot Cave | Túnel do Tempo | **20 / 30 / 60 HS** (média 26) | todo 6º giro; 2 giros por ponto de estamina, teto 6 (§4.1) |
+| Loot Cave | Túnel do Tempo | **20 / 30 / 60 HS** (média 26) | todo 6º giro; 1 giro por ponto de estamina, teto 12 (§4.1) |
 | Primeira vitória terrestre | painel de recompensa da cidade | 10 / 20 / 30 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten == 1` |
 | Repetir uma vitória terrestre | painel de recompensa da cidade | 2 / 4 / 6 HS (60% / 30% / 10%) | `TimesThisLandBattleBeaten >= 2` |
 

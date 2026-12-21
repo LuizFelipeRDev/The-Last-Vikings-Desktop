@@ -26,6 +26,9 @@ semântico.
   reserva rola sozinha para manter o ícone focado inteiro dentro da moldura; na
   seleção de heróis a lista de heróis também rola para acompanhar o herói focado,
   inclusive inteiro na última linha.
+- Loot Cave: barra de giros no topo da tela da caverna, no visual da barra de
+  estamina: cada segmento é um giro guardado (até **12**); o saldo fica salvo
+  até ser gasto e para de encher quando a barra lota.
 - Menu `F1` de configuração de entrada com suporte a **controle/gamepad**: a
   primeira opção liga/desliga o controle (salvo em `InputConfig.txt` fora do
   save). Com o controle ativo, o stick esquerdo move um ponteiro na tela, o
@@ -43,8 +46,9 @@ semântico.
 - Loot Cave: os giros normais dão **2 / 4 / 8** recursos (70% / 20% / 10%) no
   lugar de 5 / 10 / 20.
 - Loot Cave: a caverna agora guarda **giros**: cada ponto de estamina gasto numa
-  batalha marítima ou terrestre rende **2 giros**, com teto de **6**. Resgatar a
-  recompensa diária enche a caverna até o teto.
+  batalha marítima ou terrestre rende **1 giro**, com teto de **12** (dois ciclos
+  de 6; o 6º e o 12º giro pagam HS). Resgatar a recompensa diária enche a
+  caverna até o teto.
 - Batalha terrestre repetida: vencer de novo uma cidade já conquistada passou a
   pagar **2 / 4 / 6 HS** (60% / 30% / 10%) na faixa do painel de recompensa, em
   vez de não pagar nada. A primeira vitória continua valendo **10 / 20 / 30 HS**.
@@ -52,7 +56,7 @@ semântico.
   restaurado (piso de **20 HS**), e o preço exibido no painel já é o valor
   cobrado. Na prática a recarga custa **20–70 HS**.
 - Save v65: guarda o saldo de giros da Loot Cave. Saves v64 convertem o sinal
-  antigo: caverna liberada vira **6 giros** e caverna recarregando vira **0**.
+  antigo: caverna liberada vira **12 giros** e caverna recarregando vira **0**.
 - Navio fantasma (Black Hand): deixou de estar sempre disponível. Cada
   recompensa diária resgatada dá **+1 aparição** e cada **10 de estamina** gasta
   em batalhas marítimas ou terrestres dá **+1** (o resto acumula). Entrar no

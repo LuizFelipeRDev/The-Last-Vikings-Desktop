@@ -148,9 +148,9 @@ internal class PlayerStats
 
 	public int VideoViewer_WeaponStacker;
 
-	// Spins the Loot Cave has banked. Raiding adds two charges per stamina point
-	// spent and a cycle is one charge per spin. Save v64 stored only a recharge
-	// flag; v65 replaced it with this bank.
+	// Spins the Loot Cave has banked. Raiding adds one charge per stamina point
+	// spent and a cycle is six spins; the bank holds two cycles (12 spins).
+	// Save v64 stored only a recharge flag; v65 replaced it with this bank.
 	public int LootCaveChargedSpins = TunnelOfTimeDesktopRules.MaxChargedSpins;
 
 	public int RaidsSinceWoodWasGiven;

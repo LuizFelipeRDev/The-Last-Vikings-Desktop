@@ -6,6 +6,7 @@ using SpringAdvert;
 using TinyNiceVikings.Adverrtising.StaminaRewardScreen;
 using TinyNiceVikings.Adverrtising.TunelWorld;
 using TinyNiceVikings.Adverrtising.TunnelOfTimeButtonManager;
+using TinyNiceVikings.Adverrtising.UI;
 using TinyNiceVikings.Annalytics.gpgs;
 using TinyNiceVikings.LootUsage;
 using TinyNiceVikings.TownMenu;
@@ -45,10 +46,16 @@ internal class TunnelOfTimeManager
 
 	private bool GoldMode;
 
+	private LootCaveSpinBar spinbar;
+
 	public TunnelOfTimeManager()
 	{
 		ShortCutmanager.EnteredTunnelOfTime();
 		GoldMode = location == ADVERTLOCATION.LootCave;
+		if (GoldMode)
+		{
+			spinbar = new LootCaveSpinBar(new Vector2(512f, 40f));
+		}
 		videoplaybackmanager = new VideoPlayBackStateHandler(location);
 		internallinksManager = new InternalLinksController(CameFromMapScreen);
 		BlockPlayButtonDueToComingFromMapScreenAndStaminaBeingAtCap = false;
@@ -157,6 +164,10 @@ internal class TunnelOfTimeManager
 				Game1.gamestate = GameState.CustomeAdvertsSetUp;
 			}
 		}
+		if (spinbar != null)
+		{
+			spinbar.Update(DeltaTime, player);
+		}
 		ScreenTimer += DeltaTime;
 		if (PressedBack && !Exiting)
 		{
@@ -180,6 +191,10 @@ internal class TunnelOfTimeManager
 		if (!GachaViewIsActive)
 		{
 			messageguy.DrawMessagePerson(pointspritebatch);
+		}
+		if (spinbar != null)
+		{
+			spinbar.Draw(pointspritebatch);
 		}
 		bool isForINternalAdvert = internallinksManager.CanPlayInternalAdvert;
 		if (CameFromMapScreen && BlockPlayButtonDueToComingFromMapScreenAndStaminaBeingAtCap)

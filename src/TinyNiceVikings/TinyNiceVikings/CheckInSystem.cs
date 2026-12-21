@@ -188,7 +188,7 @@ internal class CheckInSystem
 		if (gcor.loottype == gachaPair.loottype && gcor.CountOrIndex == gachaPair.CountOrIndex && gcor.GetGachaType() == gachaPair.GetGachaType() && !HasClaimedDailyToday)
 		{
 			HasClaimedDailyToday = true;
-			// Desktop: the daily reward also tops the Loot Cave up to a full cycle.
+			// Desktop: the daily reward also tops the Loot Cave up to the full 12-spin bank.
 			TunnelOfTimeDesktopRules.ChargeToFull(player);
 			// Desktop: claiming the daily reward also brings the ghost merchant back.
 			GhostMerchantDesktopRules.GrantAppearance(player);

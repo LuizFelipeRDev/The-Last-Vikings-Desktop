@@ -32,10 +32,11 @@ internal static class TunnelOfTimeDesktopRules
 	private static readonly int[] HacksilverBonusWeights = { 70, 20, 10 };
 
 	// Raiding charges the cave instead of fully reopening it: every stamina
-	// point spent adds two spins and the cave stores at most one cycle.
-	internal const int ChargedSpinsPerStaminaPoint = 2;
+	// point spent adds one spin and the cave stores at most two cycles.
+	internal const int ChargedSpinsPerStaminaPoint = 1;
 
-	internal const int MaxChargedSpins = SpinsPerHacksilverBonus;
+	// Two six-spin cycles: the 6th and 12th spins each pay Hacksilver.
+	internal const int MaxChargedSpins = SpinsPerHacksilverBonus * 2;
 
 	internal static int RollHacksilverBonus()
 	{
@@ -59,7 +60,7 @@ internal static class TunnelOfTimeDesktopRules
 
 	/// <summary>
 	/// The cave only spins while it holds charges. A cycle is six spins and the
-	/// last one pays the Hacksilver bonus.
+	/// last one pays the Hacksilver bonus; the bank holds up to two cycles.
 	/// </summary>
 	internal static bool IsRecharging(Player player)
 	{
@@ -67,8 +68,8 @@ internal static class TunnelOfTimeDesktopRules
 	}
 
 	/// <summary>
-	/// Spending stamina reopens the cave: two spins per point, capped at one
-	/// full cycle so charges cannot be stockpiled between raids.
+	/// Spending stamina fills the cave: one spin per point, capped at two
+	/// cycles (12 spins) so charges cannot be stockpiled beyond that.
 	/// </summary>
 	internal static void RechargeFromStamina(Player player, int staminaSpent)
 	{
@@ -80,7 +81,7 @@ internal static class TunnelOfTimeDesktopRules
 		player.stats.LootCaveChargedSpins = ((charged < MaxChargedSpins) ? charged : MaxChargedSpins);
 	}
 
-	/// <summary>The daily reward tops the cave up to a full cycle.</summary>
+	/// <summary>The daily reward tops the cave up to the full 12-spin bank.</summary>
 	internal static void ChargeToFull(Player player)
 	{
 		if (player != null)

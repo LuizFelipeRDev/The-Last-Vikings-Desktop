@@ -211,9 +211,11 @@ PC battle shortcuts:
   chance, and the **6th spin** grants **20 HS (70%)**, **30 HS (20%)** or
   **60 HS (10%)** instead of the rolled prize (otherwise it gives 2/4/8
   resources). The cave banks spins: each stamina point spent in a sea or land
-  battle adds two spins (up to six), and claiming the daily reward fills it.
+  battle adds one spin (up to twelve), and claiming the daily reward fills it.
+  A bar in the stamina style at the top of the cave shows the stored spins, one
+  segment per spin, and stays saved until spent; it stops filling at the cap.
   When the bank is empty the spin button is disabled (`CAVE RECHARGING`), so the
-  loop is raid → up to 6 spins → raid.
+  loop is raid → up to 12 spins → raid, with HS paid on the 6th and 12th spins.
 - **Travelling merchant:** the shop opens every day after 3 raids attempted;
   the weekly hero box is still Thursday–Sunday (UTC). The first FTB pack is the
   **Wolf pet** at 10 land-battle wins (500 gold, 400 hero souls and 600 HS).

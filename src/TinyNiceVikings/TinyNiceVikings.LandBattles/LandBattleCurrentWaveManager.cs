@@ -88,7 +88,7 @@ internal class LandBattleCurrentWaveManager
 			int costForPlay = staminaCosts.GetCostForPlay(IsLandBattle: true, RouteSelectionManager.GetIndexForTown(), RouteSelectionManager.CurrentWave);
 			if (player.stam.UseStamina(costForPlay))
 			{
-				// Spending stamina charges the Loot Cave, two spins per point.
+				// Spending stamina charges the Loot Cave, one spin per point.
 				TunnelOfTimeDesktopRules.RechargeFromStamina(player, costForPlay);
 				// Every ten stamina points bring the ghost merchant back.
 				GhostMerchantDesktopRules.CreditStaminaSpent(player, costForPlay);

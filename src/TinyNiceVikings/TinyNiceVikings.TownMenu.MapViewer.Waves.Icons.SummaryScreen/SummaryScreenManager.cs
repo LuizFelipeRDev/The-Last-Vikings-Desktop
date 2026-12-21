@@ -67,7 +67,7 @@ internal class SummaryScreenManager
 						flag = player.stam.UseStamina(costForPlay);
 						if (flag)
 						{
-							// Spending stamina charges the Loot Cave, two spins per point.
+							// Spending stamina charges the Loot Cave, one spin per point.
 							TunnelOfTimeDesktopRules.RechargeFromStamina(player, costForPlay);
 							// Every ten stamina points bring the ghost merchant back.
 							GhostMerchantDesktopRules.CreditStaminaSpent(player, costForPlay);
