@@ -27,6 +27,16 @@ internal class HeroIconManager
 
 	private bool IsForHeroPartyPVPAssignment;
 
+	private const float HeroScrollPadding = 4f;
+
+	// HeroViewFrame draws the base bar's rows 0-2 and 97-101 over the
+	// hero icons; only rows 3-96 are the transparent opening.
+	private const float HeroApertureTopSourceY = 3f;
+
+	private const float HeroApertureBottomSourceY = 97f;
+
+	private const float HeroBaseBarOffsetY = 18f;
+
 	public HeroIconManager(Player player, float _ParentScale, bool _IsForReveal, ref HSData hsdata, out float HeightOfFirstNew, out float HeightOfFirstUpgrade, bool _IsForHeroPartyPVPAssignment, bool IsForLandBattleSiegeTower)
 	{
 		AutoSelectThisHero = -1;
@@ -152,20 +162,96 @@ internal class HeroIconManager
 		}
 	}
 
-	internal void AddKeyboardFocusTargets(Vector2 offset, List<KeyboardFocusTarget> targets)
+	internal void AddKeyboardFocusTargets(Vector2 iconBaseOffset, Vector2 frameTopLeft, HeroViewFrame frame, HeroWeaponDragController dragController, List<KeyboardFocusTarget> targets)
 	{
+		Vector2 frameSize = new Vector2((float)frame.DrawRect.Width * frame.scale, 120f * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier);
+		GetHeroAperture(frameTopLeft, frame, out float apertureTop, out float apertureBottom);
 		for (int i = 0; i < heroicons.Count; i++)
 		{
 			HeroIcon heroicon = heroicons[i];
-			float screenY = heroicon.vLocation.Y + offset.Y;
-			if (screenY < 0f || screenY > Sengine.ReferenceScreenRes.Y)
+			Vector2 center = iconBaseOffset + dragController.CurrentOffset + heroicon.vLocation;
+			Vector2 size = GetHeroIconSize(heroicon);
+			int iconIndex = i;
+			KeyboardFocusTarget target = KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false);
+			target.IsVisible = IsHeroIconInFrame(center, size.Y, frameTopLeft, frameSize, apertureTop, apertureBottom);
+			target.OnFocused = delegate
 			{
-				continue;
-			}
-			Vector2 center = offset + heroicon.vLocation;
-			Vector2 size = new Vector2((float)heroicon.iconframe.DrawRect.Width * heroicon.iconframe.scale, (float)heroicon.iconframe.DrawRect.Height * heroicon.iconframe.scale);
-			targets.Add(KeyboardFocusTarget.Tap(KeyboardFocusManager.MakeScreenRect(center, size), center, useReleaseTap: true, useMultiTouchTap: false));
+				EnsureHeroIconVisible(iconIndex, iconBaseOffset, frameTopLeft, frame, dragController);
+				RefreshHeroTarget(iconIndex, iconBaseOffset, dragController, target);
+			};
+			targets.Add(target);
 		}
+	}
+
+	private static Vector2 GetHeroIconSize(HeroIcon heroicon)
+	{
+		return new Vector2((float)heroicon.iconframe.DrawRect.Width * heroicon.iconframe.scale, (float)heroicon.iconframe.DrawRect.Height * heroicon.iconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y);
+	}
+
+	private static void GetHeroAperture(Vector2 frameTopLeft, HeroViewFrame frame, out float apertureTop, out float apertureBottom)
+	{
+		float baseBarTop = frameTopLeft.Y + HeroBaseBarOffsetY * frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y;
+		float sourcePixelHeight = frame.scale * Sengine.ScreenRatioUpwardsMultiplier.Y * Sengine.UltraWideSreenDownardsMultiplier;
+		apertureTop = baseBarTop + HeroApertureTopSourceY * sourcePixelHeight;
+		apertureBottom = baseBarTop + HeroApertureBottomSourceY * sourcePixelHeight;
+	}
+
+	private static bool IsHeroIconInFrame(Vector2 center, float iconHeight, Vector2 frameTopLeft, Vector2 frameSize, float apertureTop, float apertureBottom)
+	{
+		if (center.Y < 0f || center.Y > Sengine.ReferenceScreenRes.Y)
+		{
+			return false;
+		}
+		float iconTop = center.Y - iconHeight * 0.5f;
+		float iconBottom = center.Y + iconHeight * 0.5f;
+		return center.X > frameTopLeft.X && center.X < frameTopLeft.X + frameSize.X && iconBottom > apertureTop && iconTop < apertureBottom;
+	}
+
+	private void EnsureHeroIconVisible(int iconIndex, Vector2 iconBaseOffset, Vector2 frameTopLeft, HeroViewFrame frame, HeroWeaponDragController dragController)
+	{
+		if (iconIndex < 0 || iconIndex >= heroicons.Count)
+		{
+			return;
+		}
+		GetHeroAperture(frameTopLeft, frame, out float apertureTop, out float apertureBottom);
+		HeroIcon heroicon = heroicons[iconIndex];
+		float iconHeight = GetHeroIconSize(heroicon).Y;
+		float minCenterY = apertureTop + iconHeight * 0.5f + HeroScrollPadding;
+		float maxCenterY = apertureBottom - iconHeight * 0.5f - HeroScrollPadding;
+		if (maxCenterY < minCenterY)
+		{
+			float apertureCenterY = (apertureTop + apertureBottom) * 0.5f;
+			minCenterY = apertureCenterY;
+			maxCenterY = apertureCenterY;
+		}
+		float scrollY = dragController.CurrentOffset.Y;
+		float centerY = iconBaseOffset.Y + scrollY + heroicon.vLocation.Y;
+		float targetScrollY = scrollY;
+		if (centerY < minCenterY)
+		{
+			targetScrollY += minCenterY - centerY;
+		}
+		else if (centerY > maxCenterY)
+		{
+			targetScrollY -= centerY - maxCenterY;
+		}
+		else
+		{
+			return;
+		}
+		dragController.SetScrollOffsetY(targetScrollY);
+	}
+
+	private void RefreshHeroTarget(int iconIndex, Vector2 iconBaseOffset, HeroWeaponDragController dragController, KeyboardFocusTarget target)
+	{
+		if (target == null || iconIndex < 0 || iconIndex >= heroicons.Count)
+		{
+			return;
+		}
+		HeroIcon heroicon = heroicons[iconIndex];
+		Vector2 center = iconBaseOffset + dragController.CurrentOffset + heroicon.vLocation;
+		target.Bounds = KeyboardFocusManager.MakeScreenRect(center, GetHeroIconSize(heroicon));
+		target.TapPoint = center;
 	}
 
 	public void UpdateHeroIconManager(TouchInput touchinput, Vector2 ParentFramePosition, float DeltaTime, bool TouchIsInFrame, HSData hsdata, out HEROTYPE PressedThisHeroType, Player player)

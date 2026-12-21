@@ -212,7 +212,7 @@ internal class HeroViewManager
 			KeyboardFocusManager.UpdatePanel("HeroView", player, focusTargets);
 			return;
 		}
-		heroiconmanager.AddKeyboardFocusTargets(WideScrrenOffsetForIcons + ExtraOffset + dragcontroller.CurrentOffset, focusTargets);
+		heroiconmanager.AddKeyboardFocusTargets(WideScrrenOffsetForIcons + ExtraOffset, heroviewframe.vLocation + ExtraOffset, heroviewframe, dragcontroller, focusTargets);
 		float detailViewDrag = herodetailviewmanager.DetailViewDrag;
 		herobuttons.AddKeyboardFocusTargets(detailViewDrag, focusTargets);
 		herodetailviewmanager.AddKeyboardFocusTargets(focusTargets);

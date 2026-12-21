@@ -23,7 +23,8 @@ semântico.
   alquimista, fusão de armas e painéis de moeda premium. Na atribuição de
   armas, `Delete` desequipa a arma ativa ou equipa uma arma da reserva;
   `Shift`+`↑`/`↓` continua como arrasto vertical fino. A lista de armas da
-  reserva rola sozinha para manter o ícone focado inteiro dentro da moldura.
+  reserva rola sozinha para manter o ícone focado inteiro dentro da moldura; na
+  seleção de heróis a lista de heróis também rola para acompanhar o herói focado.
 - Menu `F1` de configuração de entrada com suporte a **controle/gamepad**: a
   primeira opção liga/desliga o controle (salvo em `InputConfig.txt` fora do
   save). Com o controle ativo, o stick esquerdo move um ponteiro na tela, o
