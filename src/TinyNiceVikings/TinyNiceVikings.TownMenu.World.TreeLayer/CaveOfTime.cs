@@ -43,6 +43,12 @@ internal class CaveOfTime : GameObject
 		AnimatedCaveBack.SetZDepth(SceneData.ZDepthOfBarrel);
 	}
 
+	internal Rectangle GetFocusScreenRect()
+	{
+		RenderMath.TranslateWorldOffsetDistanceToScreenSpace(this, out var topLeft, out var bottomRight);
+		return new Rectangle((int)topLeft.X, (int)topLeft.Y, (int)(bottomRight.X - topLeft.X), (int)(bottomRight.Y - topLeft.Y));
+	}
+
 	public bool CheckForTaps(TouchInput touchinput)
 	{
 		bool result = false;

@@ -6,6 +6,14 @@ semântico.
 
 ## [Não lançado]
 
+### Adicionado
+
+- Foco por teclado/controle na tela de Opções: a mira dourada aparece ao chegar
+  e marca a Loot Cave e as corujas disponíveis. As quatro setas movem a mira na
+  direção pressionada e `E` (ou `X` no controle) ativa o alvo marcado, abrindo a
+  Loot Cave ou a tela da coruja. Corujas ocultas, desativadas ou offline não
+  recebem foco; `←`/`→` só trocam de tela quando não há alvo naquela direção.
+
 ### Alterado
 
 - Vitória terrestre: o prêmio de HS da primeira vitória em cada cidade passou

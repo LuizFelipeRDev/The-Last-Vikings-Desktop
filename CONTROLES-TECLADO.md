@@ -10,8 +10,8 @@ teclado cobre a navegação principal.
 | --- | --- |
 | `←` | Marca a loja anterior na tela; na borda, vai para a tela anterior |
 | `→` | Marca a próxima loja na tela; na borda, vai para a próxima tela |
-| `E` | Abre a loja marcada pela mira (no cais, abre o menu do navio) |
-| `↑` / `↓` | Rola painéis verticais abertos (detalhes de herói, mapa, listas, seleção de armas etc.) |
+| `E` | Abre o alvo marcado pela mira: loja, menu do navio no cais, Loot Cave ou coruja nas Opções |
+| `↑` / `↓` | Rola painéis verticais abertos; nas Opções, movem a mira entre os alvos |
 | `A` / `D` | Arrasta a tela lateralmente, como um dedo (rolagem fina) |
 | `Espaço` | Toca no ponto onde o mouse está |
 | `Esc` / botão direito | Volta / fecha a tela aberta |
@@ -24,6 +24,13 @@ direita já aparece marcada. Só quando a mira está na última loja daquele lad
 que a mesma tecla troca de tela. `E` abre a loja marcada. No cais, a mira
 aparece em volta do navio ao chegar na tela, e `E` abre o menu de seleção de
 rota da raid sem precisar usar o mouse.
+
+Na tela de Opções, a mira dourada aparece ao chegar e marca a Loot Cave e as
+corujas disponíveis. As quatro setas movem a mira na direção pressionada e `E`
+(ou `X` no controle) ativa o alvo marcado: abre a Loot Cave ou a tela da coruja.
+Corujas ocultas, desativadas ou que dependem do servidor offline não recebem
+foco. `←` e `→` só trocam para a tela vizinha quando não há nenhum alvo naquela
+direção; `↑` e `↓` dentro das Opções apenas movem a mira.
 
 A mira das lojas some quando o mouse se move, quando uma loja ou painel está
 aberto e durante tutoriais ou transições de câmera. `A` e `D` continuam

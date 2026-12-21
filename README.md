@@ -120,7 +120,7 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | E (sea battle) | Enter the city when a port is in the clickable area |
 | Click / E / Space (gate) | Hit the gate target without aiming |
 | Left / Right | Move the town shop focus, then previous / next town screen |
-| E (town) | Open the shop marked by the gold reticle |
+| E (town) | Open the focused shop or town target (pier ship, Loot Cave or owl on Options) |
 | Arrows (panel) | Move the gold focus reticle between the panel buttons |
 | E (panel) | Activate the focused button |
 | Delete (panel) | Unequip an active weapon / equip a reserve weapon |
@@ -147,7 +147,11 @@ reticle between the physical shops of the current screen and only switch screens
 at the edges; `E` opens the marked shop. On the pier screen the gold reticle
 automatically frames the ship, and `E` opens the raid route menu with the
 keyboard or controller instead of requiring the mouse or virtual pointer.
-`Up`/`Down` scroll vertical panels, so
+On the Options screen the gold reticle appears on arrival and marks the Loot
+Cave and the available owls; all four arrow keys move it in the pressed
+direction and `E` activates the focused target. Hidden, disabled or offline-only
+owls are skipped, and `Left`/`Right` only switch screens when no target lies in
+that direction. `Up`/`Down` scroll vertical panels, so
 the town can be browsed without holding the mouse. `A` and `D` still emulate the
 horizontal drag for free scrolling.
 

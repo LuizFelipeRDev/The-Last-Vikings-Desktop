@@ -26,13 +26,19 @@ internal class OptionsManager
 
 	internal static bool ForceActivateTunnelOfTume = false;
 
+	internal static OptionsManager Current { get; private set; }
+
+	internal OwlManager Owls => owlmanager;
+
 	public OptionsManager(Player player)
 	{
+		Current = this;
 		MenuMode = OwlButtonType.None;
 		owlmanager = new OwlManager(player);
 		optionslady = new OptionsLady(player);
 		TransitioningToAdverts = false;
 		IsInSubMenu = false;
+		TownShopFocusManager.NotifyOptionsReady(player);
 	}
 
 	public void KillSpeech()
@@ -61,14 +67,23 @@ internal class OptionsManager
 			}
 			player.inputmap.ConsumBackButton();
 		}
-		if (flag && worldmanager.treelayermanager.caveoftime.CheckForTaps(player.player.touchinput) && !TransitioningToAdverts && !Game1.screenfade.FadeActive)
+		if (flag)
 		{
-			TransitioningToAdverts = true;
-			Game1.screenfade.BeginFade(FadeToBlack: true);
-			Game1.nextgamestate = GameState.AdvertisingSetUp;
-			TunnelOfTimeManager.location = ADVERTLOCATION.LootCave;
+			bool caveActivated = worldmanager.treelayermanager.caveoftime.CheckForTaps(player.player.touchinput) || TownShopFocusManager.ConsumeCaveRequest();
+			if (caveActivated && !TransitioningToAdverts && !Game1.screenfade.FadeActive)
+			{
+				TransitioningToAdverts = true;
+				Game1.screenfade.BeginFade(FadeToBlack: true);
+				Game1.nextgamestate = GameState.AdvertisingSetUp;
+				TunnelOfTimeManager.location = ADVERTLOCATION.LootCave;
+			}
 		}
 		OwlButtonType owlButtonType = owlmanager.UpdateOwlManager(DeltaTime, player.player.touchinput, allowButtonUpdates, player);
+		bool hasFocusedOwlRequest = TownShopFocusManager.ConsumeOwlRequest(out OwlButtonType focusedOwl);
+		if (owlButtonType == OwlButtonType.None && hasFocusedOwlRequest && OwlButton.IsSelectableType(focusedOwl, player))
+		{
+			owlButtonType = focusedOwl;
+		}
 		if (ForceActivateTunnelOfTume)
 		{
 			owlButtonType = OwlButtonType.None;

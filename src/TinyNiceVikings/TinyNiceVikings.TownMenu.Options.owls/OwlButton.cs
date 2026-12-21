@@ -42,6 +42,50 @@ internal class OwlButton : AnimatedGameObject
 		}
 	}
 
+	internal Rectangle GetFocusScreenRect()
+	{
+		Vector2 location = RenderMath.TranslateWorldSpaceToScreenSpace(ActualPosition + dualsinoscillator.CurrentOffset * FlightVariance + FlyInOffset.Value);
+		int width = (int)((float)DrawRect.Width * scale);
+		int height = (int)((float)DrawRect.Height * scale * Sengine.ScreenRatioUpwardsMultiplier.Y);
+		return new Rectangle((int)location.X, (int)location.Y, width, height);
+	}
+
+	internal static bool IsSelectableType(OwlButtonType type, Player player)
+	{
+		if (type == OwlButtonType.None || type == OwlButtonType.Count || type == OwlButtonType.Facebook || type == OwlButtonType.SkipToTownFromValhalla)
+		{
+			return false;
+		}
+		if (FlagSettings.DisableLeaderboads && type == OwlButtonType.Leaderboards)
+		{
+			return false;
+		}
+		if (FlagSettings.DisableCloudSave && type == OwlButtonType.CloudSave)
+		{
+			return false;
+		}
+		if (type == OwlButtonType.Pixona || type == OwlButtonType.Leaderboards || type == OwlButtonType.CloudSave)
+		{
+			if (!SpringCommManager.Singleton.ConnectedToServer)
+			{
+				return false;
+			}
+			if (type == OwlButtonType.CloudSave)
+			{
+				bool signedIn = player != null && player.socialData.HasPixonaID;
+				if (SpringCenterManager.Instance().IsSignedIn())
+				{
+					signedIn = true;
+				}
+				if (!signedIn)
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
 	public void FlyBackIn(Player player)
 	{
 		FlyInOffset.SetLerp(SetStartingSize: false, Vector2.Zero, Vector2.Zero, (float)Game1.Rnd.Next(300, 400) * 0.002f, ForceResetSpeed: true);

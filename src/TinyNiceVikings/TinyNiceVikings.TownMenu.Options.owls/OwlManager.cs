@@ -8,6 +8,8 @@ internal class OwlManager
 {
 	private List<OwlButton> owlbuttons;
 
+	internal IReadOnlyList<OwlButton> Buttons => owlbuttons;
+
 	public OwlManager(Player player)
 	{
 		owlbuttons = new List<OwlButton>();

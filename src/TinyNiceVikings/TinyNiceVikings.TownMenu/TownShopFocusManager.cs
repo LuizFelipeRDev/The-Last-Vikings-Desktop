@@ -1,12 +1,17 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using SEngine;
+using SEngine.Input;
 using TinyNiceVikings.GenericUI;
+using TinyNiceVikings.TownMenu.Options;
+using TinyNiceVikings.TownMenu.Options.owls;
 using TinyNiceVikings.TownMenu.ShortCuts;
 using TinyNiceVikings.TownMenu.World.FrontTreeLayer;
 using TinyNiceVikings.TownMenu.World.MainLayer;
+using TinyNiceVikings.TownMenu.World.TreeLayer;
 using TinyNiceVikings.TownMenu.Pier;
 using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
 using TinyNiceVikings.VikingCharacters.VillagePeople.TravellingMerchent;
@@ -23,11 +28,21 @@ internal enum TownShopKind
 	PierBoat
 }
 
+internal enum TownFocusDirection
+{
+	Left,
+	Right,
+	Up,
+	Down
+}
+
 /// <summary>
-/// Keyboard focus for the physical shops of the town screens. Left/Right move
-/// the focus between the shops of the current screen; only when the focus is at
-/// an edge does the same key switch to the neighbouring town screen. E opens
-/// the focused shop and a pulsing gold reticle marks it.
+/// Keyboard focus for the physical shops of the town screens and for the
+/// selectable targets of the Options screen (Loot Cave and available owls).
+/// Left/Right move the focus between the shops of the current screen; only
+/// when the focus is at an edge does the same key switch to the neighbouring
+/// town screen. On Options, the arrows move in the pressed direction and a
+/// pulsing gold reticle marks the focused target. E activates it.
 /// </summary>
 internal class TownShopFocusManager
 {
@@ -35,11 +50,33 @@ internal class TownShopFocusManager
 	{
 		internal readonly TownShopKind Kind;
 
+		internal readonly OwlButtonType OwlType;
+
+		internal readonly bool IsOptionsCave;
+
 		internal readonly Func<Rectangle> GetScreenRect;
 
 		internal FocusTarget(TownShopKind kind, Func<Rectangle> getScreenRect)
 		{
 			Kind = kind;
+			OwlType = OwlButtonType.None;
+			IsOptionsCave = false;
+			GetScreenRect = getScreenRect;
+		}
+
+		internal FocusTarget(OwlButtonType owlType, Func<Rectangle> getScreenRect)
+		{
+			Kind = TownShopKind.None;
+			OwlType = owlType;
+			IsOptionsCave = false;
+			GetScreenRect = getScreenRect;
+		}
+
+		internal FocusTarget(Func<Rectangle> getScreenRect)
+		{
+			Kind = TownShopKind.None;
+			OwlType = OwlButtonType.None;
+			IsOptionsCave = true;
 			GetScreenRect = getScreenRect;
 		}
 	}
@@ -70,6 +107,10 @@ internal class TownShopFocusManager
 
 	private static TownShopKind RequestedShop;
 
+	private static OwlButtonType RequestedOwl = OwlButtonType.None;
+
+	private static bool RequestedCave;
+
 	private static MenuState LastState;
 
 	private static int FocusIndex;
@@ -98,10 +139,34 @@ internal class TownShopFocusManager
 		return true;
 	}
 
+	internal static bool ConsumeCaveRequest()
+	{
+		if (!RequestedCave)
+		{
+			return false;
+		}
+		RequestedCave = false;
+		return true;
+	}
+
+	internal static bool ConsumeOwlRequest(out OwlButtonType owlType)
+	{
+		if (RequestedOwl == OwlButtonType.None)
+		{
+			owlType = OwlButtonType.None;
+			return false;
+		}
+		owlType = RequestedOwl;
+		RequestedOwl = OwlButtonType.None;
+		return true;
+	}
+
 	internal static void BeginFrame(MenuState state, Player player, float deltaTime)
 	{
 		state = NormalizeState(state);
 		RequestedShop = TownShopKind.None;
+		RequestedOwl = OwlButtonType.None;
+		RequestedCave = false;
 		PulseTimer += Math.Min(deltaTime, 0.1f);
 		UpdateMouseVisibility();
 		if (TownTutorialManager.activetowntutorial != ActiveTownTutorial.None)
@@ -111,13 +176,23 @@ internal class TownShopFocusManager
 			PendingEntryDirection = null;
 		}
 		bool flag = IsFocusableState(state);
+		bool optionsState = state == MenuState.Options;
+		if (flag && optionsState)
+		{
+			TouchInput.SuppressArrowDrag = true;
+		}
 		if (state != LastState)
 		{
 			LastState = state;
 			FocusIsActive = false;
 			ReticleIsVisible = false;
 			FocusIndex = 0;
-			if (flag && player != null && (PendingEntryDirection.HasValue || state == MenuState.Pier))
+			if (optionsState)
+			{
+				// Options focus waits for NotifyOptionsReady() once the new
+				// OptionsManager (and its owls) exists. Keep the entry direction.
+			}
+			else if (flag && player != null && (PendingEntryDirection.HasValue || state == MenuState.Pier))
 			{
 				if (!PendingEntryDirection.HasValue)
 				{
@@ -130,29 +205,83 @@ internal class TownShopFocusManager
 				PendingEntryDirection = null;
 			}
 		}
-		else if (flag && player != null && PendingEntryDirection.HasValue)
+		else if (!optionsState && flag && player != null && PendingEntryDirection.HasValue)
 		{
 			ApplyEntryFocus(state, player);
 		}
-		if (!flag)
+		if (!flag && !optionsState)
 		{
 			FocusIsActive = false;
 			ReticleIsVisible = false;
 		}
 	}
 
-	internal static bool MoveFocus(bool movingRight, Player player)
+	/// <summary>
+	/// Called by OptionsManager once its owls are built. The Options screen
+	/// receives keyboard focus even on the first visit, before the mouse moves.
+	/// </summary>
+	internal static void NotifyOptionsReady(Player player)
 	{
-		FocusTarget[] targets = GetTargets(NormalizeState(menuStateManager.menustate), player);
+		if (NormalizeState(menuStateManager.menustate) != MenuState.Options || player == null)
+		{
+			return;
+		}
+		FocusTarget[] targets = GetTargets(MenuState.Options, player);
+		if (targets.Length == 0)
+		{
+			FocusIsActive = false;
+			ReticleIsVisible = false;
+			PendingEntryDirection = null;
+			return;
+		}
+		if (!FocusIsActive || FocusIndex < 0 || FocusIndex >= targets.Length)
+		{
+			if (PendingEntryDirection.HasValue)
+			{
+				TownFocusDirection direction = ((PendingEntryDirection.Value > 0) ? TownFocusDirection.Right : TownFocusDirection.Left);
+				int pickedIndex = PickDirectionalEntryTarget(targets, direction);
+				FocusIndex = ((pickedIndex >= 0) ? pickedIndex : 0);
+			}
+			else
+			{
+				FocusIndex = 0;
+			}
+		}
+		FocusIsActive = true;
+		ReticleIsVisible = true;
+		PendingEntryDirection = null;
+	}
+
+	internal static bool MoveFocus(TownFocusDirection direction, Player player)
+	{
+		MenuState state = NormalizeState(menuStateManager.menustate);
+		FocusTarget[] targets = GetTargets(state, player);
 		if (targets.Length == 0)
 		{
 			FocusIsActive = false;
 			ReticleIsVisible = false;
 			return false;
 		}
+		bool optionsDirectional = state == MenuState.Options;
+		if (!optionsDirectional && (direction == TownFocusDirection.Up || direction == TownFocusDirection.Down))
+		{
+			return false;
+		}
 		if (!FocusIsActive || FocusIndex < 0 || FocusIndex >= targets.Length)
 		{
-			FocusIndex = (movingRight ? 0 : (targets.Length - 1));
+			if (optionsDirectional)
+			{
+				int firstIndex = PickDirectionalEntryTarget(targets, direction);
+				if (firstIndex < 0)
+				{
+					return false;
+				}
+				FocusIndex = firstIndex;
+			}
+			else
+			{
+				FocusIndex = ((direction == TownFocusDirection.Right) ? 0 : (targets.Length - 1));
+			}
 			FocusIsActive = true;
 			ReticleIsVisible = true;
 			return true;
@@ -162,7 +291,17 @@ internal class TownShopFocusManager
 			ReticleIsVisible = true;
 			return true;
 		}
-		if (movingRight)
+		if (optionsDirectional)
+		{
+			int nextIndex = FindNextDirectionalTarget(targets, FocusIndex, direction);
+			if (nextIndex >= 0)
+			{
+				FocusIndex = nextIndex;
+				return true;
+			}
+			return false;
+		}
+		if (direction == TownFocusDirection.Right)
 		{
 			if (FocusIndex < targets.Length - 1)
 			{
@@ -179,7 +318,7 @@ internal class TownShopFocusManager
 		return false;
 	}
 
-	internal static bool TryRequestOpenFocusedShop(Player player)
+	internal static bool TryRequestActivateFocusedTarget(Player player)
 	{
 		if (!FocusIsActive || !IsFocusAllowed(player))
 		{
@@ -190,7 +329,19 @@ internal class TownShopFocusManager
 		{
 			return false;
 		}
-		RequestedShop = targets[FocusIndex].Kind;
+		FocusTarget target = targets[FocusIndex];
+		if (target.IsOptionsCave)
+		{
+			RequestedCave = true;
+		}
+		else if (target.OwlType != OwlButtonType.None)
+		{
+			RequestedOwl = target.OwlType;
+		}
+		else
+		{
+			RequestedShop = target.Kind;
+		}
 		ReticleIsVisible = true;
 		return true;
 	}
@@ -283,7 +434,16 @@ internal class TownShopFocusManager
 			PendingEntryDirection = null;
 			return;
 		}
-		FocusIndex = ((PendingEntryDirection.Value > 0) ? 0 : (targets.Length - 1));
+		if (state == MenuState.Options && PendingEntryDirection.HasValue)
+		{
+			TownFocusDirection direction = ((PendingEntryDirection.Value > 0) ? TownFocusDirection.Right : TownFocusDirection.Left);
+			int pickedIndex = PickDirectionalEntryTarget(targets, direction);
+			FocusIndex = ((pickedIndex >= 0) ? pickedIndex : 0);
+		}
+		else
+		{
+			FocusIndex = ((PendingEntryDirection.Value > 0) ? 0 : (targets.Length - 1));
+		}
 		FocusIsActive = true;
 		ReticleIsVisible = true;
 		PendingEntryDirection = null;
@@ -314,6 +474,8 @@ internal class TownShopFocusManager
 		case MenuState.TownHub:
 		case MenuState.Pier:
 			return true;
+		case MenuState.Options:
+			return !OptionsManager.IsInSubMenu && OptionsManager.Current != null;
 		default:
 			return false;
 		}
@@ -336,6 +498,8 @@ internal class TownShopFocusManager
 			return MenuState.Pier;
 		case MenuState.TownHubSetUp:
 			return MenuState.TownHub;
+		case MenuState.OptionsSetUp:
+			return MenuState.Options;
 		default:
 			return state;
 		}
@@ -381,9 +545,148 @@ internal class TownShopFocusManager
 			return CampFireTargets;
 		case MenuState.Pier:
 			return PierTargets;
+		case MenuState.Options:
+			return GetOptionsTargets(player);
 		default:
 			return Array.Empty<FocusTarget>();
 		}
+	}
+
+	private static FocusTarget[] GetOptionsTargets(Player player)
+	{
+		OptionsManager optionsManager = OptionsManager.Current;
+		if (optionsManager == null || OptionsManager.IsInSubMenu)
+		{
+			return Array.Empty<FocusTarget>();
+		}
+		List<FocusTarget> targets = new List<FocusTarget>(10);
+		CaveOfTime cave = MenuManager.worldmanager?.treelayermanager?.caveoftime;
+		if (cave != null)
+		{
+			targets.Add(new FocusTarget(cave.GetFocusScreenRect));
+		}
+		IReadOnlyList<OwlButton> buttons = optionsManager.Owls.Buttons;
+		for (int i = 0; i < buttons.Count; i++)
+		{
+			OwlButton button = buttons[i];
+			if (!OwlButton.IsSelectableType(button.owlbuttontype, player))
+			{
+				continue;
+			}
+			targets.Add(new FocusTarget(button.owlbuttontype, button.GetFocusScreenRect));
+		}
+		return targets.ToArray();
+	}
+
+	private static int PickDirectionalEntryTarget(FocusTarget[] targets, TownFocusDirection direction)
+	{
+		int best = -1;
+		float bestPrimary = 0f;
+		float bestPerp = 0f;
+		Vector2 screenCenter = Sengine.ReferenceScreenRes * 0.5f;
+		for (int i = 0; i < targets.Length; i++)
+		{
+			Rectangle rectangle = targets[i].GetScreenRect();
+			if (rectangle.Width <= 0 || rectangle.Height <= 0)
+			{
+				continue;
+			}
+			Vector2 center = GetCenter(rectangle);
+			float primary;
+			float perp;
+			switch (direction)
+			{
+			case TownFocusDirection.Right:
+				primary = center.X;
+				perp = Math.Abs(center.Y - screenCenter.Y);
+				break;
+			case TownFocusDirection.Left:
+				primary = 0f - center.X;
+				perp = Math.Abs(center.Y - screenCenter.Y);
+				break;
+			case TownFocusDirection.Down:
+				primary = center.Y;
+				perp = Math.Abs(center.X - screenCenter.X);
+				break;
+			default:
+				primary = 0f - center.Y;
+				perp = Math.Abs(center.X - screenCenter.X);
+				break;
+			}
+			if (best < 0 || primary < bestPrimary || (Math.Abs(primary - bestPrimary) < 4f && perp < bestPerp))
+			{
+				best = i;
+				bestPrimary = primary;
+				bestPerp = perp;
+			}
+		}
+		return best;
+	}
+
+	private static int FindNextDirectionalTarget(FocusTarget[] targets, int currentIndex, TownFocusDirection direction)
+	{
+		if (currentIndex < 0 || currentIndex >= targets.Length)
+		{
+			return -1;
+		}
+		Rectangle currentRectangle = targets[currentIndex].GetScreenRect();
+		if (currentRectangle.Width <= 0 || currentRectangle.Height <= 0)
+		{
+			return -1;
+		}
+		Vector2 currentCenter = GetCenter(currentRectangle);
+		int best = -1;
+		float bestScore = float.MaxValue;
+		for (int i = 0; i < targets.Length; i++)
+		{
+			if (i == currentIndex)
+			{
+				continue;
+			}
+			Rectangle rectangle = targets[i].GetScreenRect();
+			if (rectangle.Width <= 0 || rectangle.Height <= 0)
+			{
+				continue;
+			}
+			Vector2 delta = GetCenter(rectangle) - currentCenter;
+			float primary;
+			float perp;
+			switch (direction)
+			{
+			case TownFocusDirection.Right:
+				primary = delta.X;
+				perp = Math.Abs(delta.Y);
+				break;
+			case TownFocusDirection.Left:
+				primary = 0f - delta.X;
+				perp = Math.Abs(delta.Y);
+				break;
+			case TownFocusDirection.Down:
+				primary = delta.Y;
+				perp = Math.Abs(delta.X);
+				break;
+			default:
+				primary = 0f - delta.Y;
+				perp = Math.Abs(delta.X);
+				break;
+			}
+			if (primary <= 2f)
+			{
+				continue;
+			}
+			float score = primary + perp * 2.25f;
+			if (score < bestScore)
+			{
+				bestScore = score;
+				best = i;
+			}
+		}
+		return best;
+	}
+
+	private static Vector2 GetCenter(Rectangle rectangle)
+	{
+		return new Vector2(rectangle.X + (float)rectangle.Width * 0.5f, rectangle.Y + (float)rectangle.Height * 0.57f);
 	}
 
 	private static Rectangle GetTavernScreenRect()

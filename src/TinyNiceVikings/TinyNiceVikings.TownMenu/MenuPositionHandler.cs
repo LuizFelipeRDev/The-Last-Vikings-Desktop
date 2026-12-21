@@ -125,7 +125,7 @@ internal class MenuPositionHandler
 		{
 			return false;
 		}
-		return TownShopFocusManager.TryRequestOpenFocusedShop(player);
+		return TownShopFocusManager.TryRequestActivateFocusedTarget(player);
 	}
 
 	/// <summary>
@@ -139,23 +139,41 @@ internal class MenuPositionHandler
 		{
 			return false;
 		}
-		bool movingRight;
+		TownFocusDirection direction;
 		if (PC_KeyState.Right_Pressed)
 		{
-			movingRight = true;
+			direction = TownFocusDirection.Right;
 		}
 		else if (PC_KeyState.Left_Pressed)
 		{
-			movingRight = false;
+			direction = TownFocusDirection.Left;
+		}
+		else if (PC_KeyState.Down_Pressed)
+		{
+			direction = TownFocusDirection.Down;
+		}
+		else if (PC_KeyState.Up_Pressed)
+		{
+			direction = TownFocusDirection.Up;
 		}
 		else
 		{
 			return false;
 		}
-		if (TownShopFocusManager.IsFocusAllowed(player) && TownShopFocusManager.MoveFocus(movingRight, player))
+		bool vertical = direction == TownFocusDirection.Up || direction == TownFocusDirection.Down;
+		if (vertical && menuStateManager.menustate != MenuState.Options)
+		{
+			return false;
+		}
+		if (TownShopFocusManager.IsFocusAllowed(player) && TownShopFocusManager.MoveFocus(direction, player))
 		{
 			return true;
 		}
+		if (vertical)
+		{
+			return menuStateManager.menustate == MenuState.Options;
+		}
+		bool movingRight = direction == TownFocusDirection.Right;
 		MenuState menuState = GetMenuStateNextToThisOne(movingRight, menuStateManager.menustate);
 		menuState = ApplyMenuRestrictions(menuState, player);
 		if (!menuStateManager.AreTheseTheSameState(menuState, menuStateManager.menustate))
