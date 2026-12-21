@@ -161,7 +161,7 @@ potion tavern, boat yard, shop hints, gold exchange, HackSilver purchase,
 alchemist, weapon merge and premium currency panels. In weapon assignment the
 reserve rack scrolls on its own to keep the focused icon fully inside the frame,
 and in hero selection/view the hero list scrolls the same way to follow the
-focused hero.
+focused hero, including the last row fully inside the frame.
 The same focus works on the boat departure (raid route) menu: the arrow keys
 move the reticle between the available route icons — Solo Adventure, Dailies,
 Missions, Ghost Merchant, Multiplayer and World Boss — and `E` selects the

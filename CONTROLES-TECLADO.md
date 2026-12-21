@@ -53,8 +53,8 @@ Na atribuição de armas, `E` no ícone de uma arma equipada abre o detalhe e
 `Delete` desequipa a arma; num ícone da reserva, `Delete` equipa no primeiro
 espaço vazio compatível. A reserva rola sozinha para manter o ícone marcado
 inteiro dentro da moldura. Na visualização e seleção de heróis, a lista de
-heróis também rola automaticamente para manter o herói marcado dentro da
-moldura. A mira some quando o
+heróis também rola automaticamente para manter o herói marcado inteiro dentro
+da moldura, inclusive na última linha. A mira some quando o
 mouse se move. Enquanto ela está ativa, `Shift` + `↑`/`↓` continua funcionando
 como arrasto vertical fino.
 

@@ -93,6 +93,7 @@ internal class HeroViewManager
 		WideScrrenOffsetForIcons = Vector2.Zero;
 		WideScrrenOffsetForIcons.Y += 100f * Sengine.ScreenRatioUpwardsMultiplier.Y;
 		WideScrrenOffsetForIcons.Y -= 100f;
+		dragcontroller.EnsureScrollDragLimit(heroiconmanager.GetNeededScrollDrag(WideScrrenOffsetForIcons + FramePosition, heroviewframe.vLocation + FramePosition, heroviewframe));
 	}
 
 	public void SetUpForFirstScreenAccess()

@@ -183,6 +183,27 @@ internal class HeroIconManager
 		}
 	}
 
+	internal float GetNeededScrollDrag(Vector2 iconBaseOffset, Vector2 frameTopLeft, HeroViewFrame frame)
+	{
+		if (heroicons.Count == 0)
+		{
+			return 0f;
+		}
+		HeroIcon lastIcon = heroicons[0];
+		for (int i = 1; i < heroicons.Count; i++)
+		{
+			if (heroicons[i].vLocation.Y > lastIcon.vLocation.Y)
+			{
+				lastIcon = heroicons[i];
+			}
+		}
+		GetHeroAperture(frameTopLeft, frame, out _, out float apertureBottom);
+		float iconHeight = GetHeroIconSize(lastIcon).Y;
+		float maxCenterY = apertureBottom - iconHeight * 0.5f - HeroScrollPadding;
+		float lastCenterY = iconBaseOffset.Y + lastIcon.vLocation.Y;
+		return System.Math.Max(0f, lastCenterY - maxCenterY);
+	}
+
 	private static Vector2 GetHeroIconSize(HeroIcon heroicon)
 	{
 		return new Vector2((float)heroicon.iconframe.DrawRect.Width * heroicon.iconframe.scale, (float)heroicon.iconframe.DrawRect.Height * heroicon.iconframe.scale * Sengine.ScreenRatioUpwardsMultiplier.Y);

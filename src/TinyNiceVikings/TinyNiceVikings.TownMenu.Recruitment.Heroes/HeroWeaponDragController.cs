@@ -90,6 +90,14 @@ internal class HeroWeaponDragController
 		ForceDrag = false;
 	}
 
+	public void EnsureScrollDragLimit(float requiredMaxDrag)
+	{
+		if (requiredMaxDrag > MaxDrag)
+		{
+			MaxDrag = requiredMaxDrag;
+		}
+	}
+
 	public void UpdateHeroWeaponDragController(TouchInput touchinput, Vector2 Offset, bool OverrideDragStart = false, bool ForceDragStartedInFrame = false)
 	{
 		if (ForceDrag)
