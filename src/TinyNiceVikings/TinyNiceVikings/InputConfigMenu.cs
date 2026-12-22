@@ -27,9 +27,9 @@ internal static class InputConfigMenu
 
 	private static readonly string[] ActionNames = new string[ActionCount]
 	{
-		"CLICK",
+		"CLICK AT POINTER",
 		"INTERACT / FIRE",
-		"SPACE"
+		"HOLD SPACE / ROW"
 	};
 
 	internal static bool IsOpen;
@@ -192,7 +192,7 @@ internal static class InputConfigMenu
 		// The click that opened the row may have come from a controller action
 		// button (the virtual pointer). Wait for every face button to be
 		// released before accepting the new assignment.
-		waitingForButtonRelease = ControllerInput.FaceButtonsHeld != PadButton.None;
+		waitingForButtonRelease = ControllerInput.MappableButtonsHeld != PadButton.None;
 	}
 
 	private static void CancelRemap()
@@ -210,13 +210,13 @@ internal static class InputConfigMenu
 		}
 		if (waitingForButtonRelease)
 		{
-			if (ControllerInput.FaceButtonsHeld == PadButton.None)
+			if (ControllerInput.MappableButtonsHeld == PadButton.None)
 			{
 				waitingForButtonRelease = false;
 			}
 			return;
 		}
-		PadButton pressed = ControllerInput.FaceButtonsPressedThisFrame;
+		PadButton pressed = ControllerInput.MappableButtonsPressedThisFrame;
 		PadButton actionButton = PadButton.None;
 		if ((pressed & PadButton.A) != PadButton.None)
 		{
@@ -229,6 +229,22 @@ internal static class InputConfigMenu
 		else if ((pressed & PadButton.Y) != PadButton.None)
 		{
 			actionButton = PadButton.Y;
+		}
+		else if ((pressed & PadButton.LeftShoulder) != PadButton.None)
+		{
+			actionButton = PadButton.LeftShoulder;
+		}
+		else if ((pressed & PadButton.RightShoulder) != PadButton.None)
+		{
+			actionButton = PadButton.RightShoulder;
+		}
+		else if ((pressed & PadButton.LeftTrigger) != PadButton.None)
+		{
+			actionButton = PadButton.LeftTrigger;
+		}
+		else if ((pressed & PadButton.RightTrigger) != PadButton.None)
+		{
+			actionButton = PadButton.RightTrigger;
 		}
 		if (actionButton == PadButton.None)
 		{
@@ -344,6 +360,18 @@ internal static class InputConfigMenu
 			return PadButton.X;
 		case "Y":
 			return PadButton.Y;
+		case "LB":
+		case "L1":
+			return PadButton.LeftShoulder;
+		case "RB":
+		case "R1":
+			return PadButton.RightShoulder;
+		case "LT":
+		case "L2":
+			return PadButton.LeftTrigger;
+		case "RT":
+		case "R2":
+			return PadButton.RightTrigger;
 		default:
 			return fallback;
 		}
@@ -356,6 +384,10 @@ internal static class InputConfigMenu
 			PadButton.A => "A",
 			PadButton.X => "X",
 			PadButton.Y => "Y",
+			PadButton.LeftShoulder => "LB",
+			PadButton.RightShoulder => "RB",
+			PadButton.LeftTrigger => "LT",
+			PadButton.RightTrigger => "RT",
 			_ => "A"
 		};
 	}
@@ -377,15 +409,16 @@ internal static class InputConfigMenu
 		TextFunctions.DrawJustifiedText(statusText, 3f, new Vector2(512f, 236f), ControllerInput.IsConnected ? PaleGoldColor : GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		TextFunctions.DrawJustifiedText("LEFT STICK: MOVE POINTER", 3f, new Vector2(512f, 270f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		TextFunctions.DrawJustifiedText("D-PAD: MOVE FOCUS / MENUS (ARROWS)", 3f, new Vector2(512f, 296f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("B: BACK (ESC) - FIXED", 3f, new Vector2(512f, 322f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("B: BACK / CANCEL (ESC) - FIXED", 3f, new Vector2(512f, 322f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		TextFunctions.DrawJustifiedText("ACTION BUTTONS: CLICK A ROW TO REMAP", 3f, new Vector2(512f, 356f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		for (int i = 0; i < RemapRowRefs.Length; i++)
 		{
 			DrawRemapRow(pointspritebatch, i);
 		}
-		TextFunctions.DrawJustifiedText("F1 OR ESC: CLOSE    CLICK OPTION: TOGGLE", 2.5f, new Vector2(512f, 530f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("B OR ESC CANCELS A REMAP", 3f, new Vector2(512f, 560f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("SAVED OUTSIDE THE SAVE IN INPUTCONFIG.TXT", 2.5f, new Vector2(512f, 590f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("MAPPABLE: A / X / Y / LB / RB / LT / RT", 2.5f, new Vector2(512f, 514f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("F1 OR ESC: CLOSE    CLICK OPTION: TOGGLE", 2.5f, new Vector2(512f, 544f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("B OR ESC CANCELS A REMAP", 3f, new Vector2(512f, 570f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("SAVED OUTSIDE THE SAVE IN INPUTCONFIG.TXT", 2.5f, new Vector2(512f, 596f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 	}
 
 	private static void DrawRemapRow(SpriteBatch pointspritebatch, int index)
@@ -401,7 +434,7 @@ internal static class InputConfigMenu
 		TextFunctions.DrawJustifiedText(ActionNames[index], 3f, new Vector2(400f, centerY), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		if (isRemapping)
 		{
-			TextFunctions.DrawJustifiedText("PRESS A / X / Y", 2.5f, new Vector2(660f, centerY), GoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+			TextFunctions.DrawJustifiedText("PRESS BUTTON...", 2.5f, new Vector2(660f, centerY), GoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		}
 		else
 		{

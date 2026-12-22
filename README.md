@@ -131,7 +131,7 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | F1 | Open / close the input configuration overlay (gamepad and remapping) |
 | Gamepad left stick | Move the on-screen pointer (when enabled in F1) |
 | Gamepad D-pad | Arrow keys: move the focus reticle / browse town screens |
-| Gamepad A / B / X / Y | Click / back (Esc) / interact-fire (E) / Space at pointer (A/X/Y remappable in F1) |
+| Gamepad A / B / X / Y | Click / back-cancel (Esc) / interact-fire (E) / Space-ROW at pointer (A/X/Y/LB/RB/LT/RT remappable in F1) |
 | P | Debug pause |
 | S | Debug speed up |
 | Enter | Debug skip |
@@ -176,16 +176,17 @@ The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLAD
 
 Press `F1` to open a simple **Input Configuration** overlay. Its first option
 toggles gamepad support (`USE CONTROLLER: ON/OFF`). The three rows below remap
-the action buttons: click a row (`CLICK`, `INTERACT / FIRE` or `SPACE`) and
-press `A`, `X` or `Y`; if the button already belongs to another action, the two
-swap. `B` always stays Back (`Esc`), and `B` or `Esc` cancels a remap in
-progress. The controller toggle and the mapping are stored in
+the action buttons and name what each one does: `CLICK AT POINTER`,
+`INTERACT / FIRE` and `HOLD SPACE / ROW`. Click a row and press `A`, `X`, `Y`,
+`LB`, `RB`, `LT` or `RT`; if the button already belongs to another action, the
+two swap. `B` always stays Back/Cancel (`Esc`), and `B` or `Esc` cancels a
+remap in progress. The controller toggle and the mapping are stored in
 `InputConfig.txt` in the same folder as the save and do not change the save
 format. When enabled, a connected Xbox controller draws a gold crosshair:
 the left stick moves it, `A` (default) clicks at it, `B` goes back (`Esc`), `X`
-(default) interacts / fires (`E`) and `Y` (default) holds `Space` at the
-pointer. The D-pad mirrors the arrow keys, so it moves the keyboard focus
-reticle and browses the town screens exactly like
+(default) interacts / fires (`E`) and `Y` (default) holds `Space` / the ROW
+button in sea battle. The D-pad mirrors the arrow keys, so it moves the
+keyboard focus reticle and browses the town screens exactly like
 `Left`/`Right`/`Up`/`Down`. The overlay lists this mapping. While the overlay
 is open, clicks, touches, keyboard actions and controller buttons are consumed
 so the screen behind it does not react.

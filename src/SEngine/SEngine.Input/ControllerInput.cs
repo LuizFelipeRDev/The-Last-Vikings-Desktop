@@ -26,9 +26,11 @@ public static class ControllerInput
 
 	private const float PointerSpeedScreenHeightsPerSecond = 1.15f;
 
+	private const float TriggerPressThreshold = 0.5f;
+
 	private const PadButton BackButton = PadButton.B;
 
-	private const PadButton ActionButtonMask = PadButton.A | PadButton.X | PadButton.Y;
+	private const PadButton ActionButtonMask = PadButton.A | PadButton.X | PadButton.Y | PadButton.LeftShoulder | PadButton.RightShoulder | PadButton.LeftTrigger | PadButton.RightTrigger;
 
 	private static readonly PadButton[] DefaultMappedButtons = new PadButton[3]
 	{
@@ -44,7 +46,7 @@ public static class ControllerInput
 		PadButton.Y
 	};
 
-	private static PadButton previousFaceButtons;
+	private static PadButton previousMappableButtons;
 
 	public static bool Enabled;
 
@@ -70,9 +72,9 @@ public static class ControllerInput
 
 	public static bool DpadDown { get; private set; }
 
-	public static PadButton FaceButtonsHeld { get; private set; }
+	public static PadButton MappableButtonsHeld { get; private set; }
 
-	public static PadButton FaceButtonsPressedThisFrame { get; private set; }
+	public static PadButton MappableButtonsPressedThisFrame { get; private set; }
 
 	private static bool pointerInitialized;
 
@@ -86,10 +88,10 @@ public static class ControllerInput
 	{
 		GamePadState pad = GamePad.GetState(PlayerIndex.One);
 		IsConnected = pad.IsConnected;
-		PadButton faceButtons = (IsConnected ? GetFaceButtons(pad) : PadButton.None);
-		FaceButtonsHeld = faceButtons;
-		FaceButtonsPressedThisFrame = faceButtons & ~previousFaceButtons;
-		previousFaceButtons = faceButtons;
+		PadButton mappableButtons = (IsConnected ? GetMappableButtons(pad) : PadButton.None);
+		MappableButtonsHeld = mappableButtons;
+		MappableButtonsPressedThisFrame = mappableButtons & ~previousMappableButtons;
+		previousMappableButtons = mappableButtons;
 		if (!Enabled || !IsConnected)
 		{
 			ClearState();
@@ -115,10 +117,10 @@ public static class ControllerInput
 		pointerScreenPosition.Y -= move.Y * speed * elapsed;
 		pointerScreenPosition.X = MathHelper.Clamp(pointerScreenPosition.X, 0f, Math.Max(0f, SEngine.Game1.ScreenResolution.X - 1f));
 		pointerScreenPosition.Y = MathHelper.Clamp(pointerScreenPosition.Y, 0f, Math.Max(0f, SEngine.Game1.ScreenResolution.Y - 1f));
-		PointerDown = pad.IsButtonDown(MappedButtons[(int)ControllerAction.Click]);
+		PointerDown = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Click]);
 		BackHeld = pad.IsButtonDown(BackButton);
-		InteractHeld = pad.IsButtonDown(MappedButtons[(int)ControllerAction.Interact]);
-		SpaceHeld = pad.IsButtonDown(MappedButtons[(int)ControllerAction.Space]);
+		InteractHeld = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Interact]);
+		SpaceHeld = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Space]);
 		DpadLeft = pad.DPad.Left == ButtonState.Pressed;
 		DpadRight = pad.DPad.Right == ButtonState.Pressed;
 		DpadUp = pad.DPad.Up == ButtonState.Pressed;
@@ -136,9 +138,9 @@ public static class ControllerInput
 	}
 
 	/// <summary>
-	/// Assigns an action button (A, X or Y) to a controller action. If another
-	/// action already uses that button, the two actions swap so every action
-	/// keeps its own button. B stays reserved for Back.
+	/// Assigns an action button (A, X, Y, LB, RB, LT or RT) to a controller
+	/// action. If another action already uses that button, the two actions
+	/// swap so every action keeps its own button. B stays reserved for Back.
 	/// </summary>
 	public static void SetMappedButton(ControllerAction action, PadButton button)
 	{
@@ -187,16 +189,25 @@ public static class ControllerInput
 		ClearState();
 	}
 
-	private static PadButton GetFaceButtons(GamePadState pad)
+	private static bool IsMappedButtonHeld(GamePadState pad, PadButton button)
+	{
+		if (button == PadButton.LeftTrigger)
+		{
+			return pad.Triggers.Left >= TriggerPressThreshold;
+		}
+		if (button == PadButton.RightTrigger)
+		{
+			return pad.Triggers.Right >= TriggerPressThreshold;
+		}
+		return pad.IsButtonDown(button);
+	}
+
+	private static PadButton GetMappableButtons(GamePadState pad)
 	{
 		PadButton buttons = PadButton.None;
 		if (pad.IsButtonDown(PadButton.A))
 		{
 			buttons |= PadButton.A;
-		}
-		if (pad.IsButtonDown(PadButton.B))
-		{
-			buttons |= PadButton.B;
 		}
 		if (pad.IsButtonDown(PadButton.X))
 		{
@@ -205,6 +216,22 @@ public static class ControllerInput
 		if (pad.IsButtonDown(PadButton.Y))
 		{
 			buttons |= PadButton.Y;
+		}
+		if (pad.IsButtonDown(PadButton.LeftShoulder))
+		{
+			buttons |= PadButton.LeftShoulder;
+		}
+		if (pad.IsButtonDown(PadButton.RightShoulder))
+		{
+			buttons |= PadButton.RightShoulder;
+		}
+		if (pad.Triggers.Left >= TriggerPressThreshold)
+		{
+			buttons |= PadButton.LeftTrigger;
+		}
+		if (pad.Triggers.Right >= TriggerPressThreshold)
+		{
+			buttons |= PadButton.RightTrigger;
 		}
 		return buttons;
 	}
