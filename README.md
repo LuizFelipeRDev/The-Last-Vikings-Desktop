@@ -133,8 +133,8 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | Gamepad D-pad | Arrow keys: move the focus reticle / browse town screens |
 | Gamepad A (default) | Click at the on-screen pointer (remappable) |
 | Gamepad B | Back / cancel (Esc) - fixed |
-| Gamepad X (default) | Interact / confirm (E) (remappable) |
-| Gamepad LB (default) | Fire weapon (Q) (remappable) |
+| Gamepad RT (default) | Interact / confirm (E) (remappable) |
+| Gamepad LT (default) | Fire weapon (Q) (remappable) |
 | Gamepad Y (default) | Hold Space / ROW in sea battle (remappable) |
 | P | Debug pause |
 | S | Debug speed up |
@@ -188,8 +188,8 @@ and the mapping are stored in `InputConfig.txt` in the same folder as the save
 and do not change the save format; old files without the `fire` key stay
 readable and get a free button for firing. When enabled, a connected Xbox
 controller draws a gold crosshair: the left stick moves it, `A` (default)
-clicks at it, `B` goes back (`Esc`), `X` (default) interacts / confirms (`E`),
-`LB` (default) fires (`Q`) and `Y` (default) holds `Space` / the ROW button in
+clicks at it, `B` goes back (`Esc`), `RT` (default) interacts / confirms (`E`),
+`LT` (default) fires (`Q`) and `Y` (default) holds `Space` / the ROW button in
 sea battle. The D-pad mirrors the arrow keys, so it moves the keyboard focus
 reticle and browses the town screens exactly like `Left`/`Right`/`Up`/`Down`.
 The overlay lists this mapping. While the overlay is open, clicks, touches,
@@ -199,11 +199,11 @@ does not react.
 PC battle shortcuts:
 
 - In the sea battle, hold `Space` to work the ROW button (release it to choose
-  the option) and press `Q` (or `LB` on the controller) to fire. When a port
-  enters the clickable area, `E` (or `X` on the controller) enters that city;
+  the option) and press `Q` (or `LT` on the controller) to fire. When a port
+  enters the clickable area, `E` (or `RT` on the controller) enters that city;
   firing no longer triggers the city by accident.
 - In the beach battle, the town gate has spinning targets. Any click or press
-  of `Space`, `E` or `Q` (or `LB` on the controller) hits the next target
+  of `Space`, `E` or `Q` (or `LT` on the controller) hits the next target
   without having to aim at it.
 
 ## Desktop balance changes

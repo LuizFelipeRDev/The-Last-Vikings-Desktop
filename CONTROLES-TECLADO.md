@@ -83,7 +83,7 @@ também pode ser marcado e confirmado com `E`; `Esc` continua voltando ao cais.
 Quando uma cidade entra na área clicável (a linha branca do porto aparece), `E`
 entra nela usando o mesmo alvo de um toque. Se houver mais de um porto
 disponível, o mais próximo do centro da tela é escolhido. O disparo fica só em
-`Q` (ou `LB` no controle), então atirar não entra mais na cidade por engano.
+`Q` (ou `LT` no controle), então atirar não entra mais na cidade por engano.
 
 ## Batalha terrestre
 
@@ -93,7 +93,7 @@ disponível, o mais próximo do centro da tela é escolhido. O disparo fica só 
 | `Esc` / botão direito | Pausa / volta |
 
 Cada alvo acertado libera o próximo viking da tripulação para atacar. `Q` (ou
-`LB` no controle) acerta o alvo do portão e é o disparo; `E` continua como
+`LT` no controle) acerta o alvo do portão e é o disparo; `E` continua como
 interação/confirmação e não dispara arma nessa batalha.
 
 ## Global / desktop
@@ -123,10 +123,10 @@ reproduz as teclas do desktop:
 | D-pad | Navegação por teclado: `←`/`→`/`↑`/`↓` (foco nos painéis e troca de telas na cidade) |
 | `A` (padrão) | Toca/clica no ponto do ponteiro (remapeável) |
 | `B` | Volta / cancela (equivale a `Esc`) — fixo |
-| `X` (padrão) | Interação / confirmação (equivale a `E`, remapeável) |
-| `LB` (padrão) | Dispara a arma (equivale a `Q`, remapeável) |
+| `RT` (padrão) | Interação / confirmação (equivale a `E`, remapeável) |
+| `LT` (padrão) | Dispara a arma (equivale a `Q`, remapeável) |
 | `Y` (padrão) | Segura `Espaço` / botão **ROW** no mar (remapeável) |
-| `RB` / `LT` / `RT` | Podem substituir qualquer uma das quatro ações acima |
+| `X` / `LB` / `RB` | Podem substituir qualquer uma das quatro ações acima |
 
 O ponteiro aparece como uma cruz dourada. O menu `F1` fecha com `F1` ou `Esc`.
 As teclas e botões do controle pressionados com o menu aberto são consumidos e

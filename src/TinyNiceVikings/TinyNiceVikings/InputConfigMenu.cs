@@ -290,8 +290,8 @@ internal static class InputConfigMenu
 		loaded = true;
 		bool enabled = false;
 		PadButton click = PadButton.A;
-		PadButton interact = PadButton.X;
-		PadButton fire = PadButton.LeftShoulder;
+		PadButton interact = PadButton.RightTrigger;
+		PadButton fire = PadButton.LeftTrigger;
 		PadButton space = PadButton.Y;
 		bool fireConfigured = false;
 		try

@@ -36,16 +36,16 @@ public static class ControllerInput
 	private static readonly PadButton[] DefaultMappedButtons = new PadButton[4]
 	{
 		PadButton.A,
-		PadButton.X,
-		PadButton.LeftShoulder,
+		PadButton.RightTrigger,
+		PadButton.LeftTrigger,
 		PadButton.Y
 	};
 
 	private static readonly PadButton[] MappedButtons = new PadButton[4]
 	{
 		PadButton.A,
-		PadButton.X,
-		PadButton.LeftShoulder,
+		PadButton.RightTrigger,
+		PadButton.LeftTrigger,
 		PadButton.Y
 	};
 
