@@ -9,6 +9,7 @@ public enum ControllerAction
 {
 	Click,
 	Interact,
+	Fire,
 	Space
 }
 
@@ -17,8 +18,8 @@ public enum ControllerAction
 /// Input Configuration overlay, an Xbox-style controller drives the same input
 /// the desktop already understands: the left stick moves a virtual pointer
 /// that acts like the mouse, the D-pad mirrors the arrow keys, the remappable
-/// action buttons click at the pointer, interact / fire (E) and hold Space,
-/// and B always goes back (Esc).
+/// action buttons click at the pointer, interact / confirm (E), fire (Q) and
+/// hold Space, and B always goes back (Esc).
 /// </summary>
 public static class ControllerInput
 {
@@ -32,17 +33,19 @@ public static class ControllerInput
 
 	private const PadButton ActionButtonMask = PadButton.A | PadButton.X | PadButton.Y | PadButton.LeftShoulder | PadButton.RightShoulder | PadButton.LeftTrigger | PadButton.RightTrigger;
 
-	private static readonly PadButton[] DefaultMappedButtons = new PadButton[3]
+	private static readonly PadButton[] DefaultMappedButtons = new PadButton[4]
 	{
 		PadButton.A,
 		PadButton.X,
+		PadButton.LeftShoulder,
 		PadButton.Y
 	};
 
-	private static readonly PadButton[] MappedButtons = new PadButton[3]
+	private static readonly PadButton[] MappedButtons = new PadButton[4]
 	{
 		PadButton.A,
 		PadButton.X,
+		PadButton.LeftShoulder,
 		PadButton.Y
 	};
 
@@ -61,6 +64,8 @@ public static class ControllerInput
 	public static bool BackHeld { get; private set; }
 
 	public static bool InteractHeld { get; private set; }
+
+	public static bool FireHeld { get; private set; }
 
 	public static bool SpaceHeld { get; private set; }
 
@@ -120,6 +125,7 @@ public static class ControllerInput
 		PointerDown = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Click]);
 		BackHeld = pad.IsButtonDown(BackButton);
 		InteractHeld = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Interact]);
+		FireHeld = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Fire]);
 		SpaceHeld = IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Space]);
 		DpadLeft = pad.DPad.Left == ButtonState.Pressed;
 		DpadRight = pad.DPad.Right == ButtonState.Pressed;
@@ -160,15 +166,16 @@ public static class ControllerInput
 		MappedButtons[index] = button;
 	}
 
-	public static void SetMappings(PadButton click, PadButton interact, PadButton space)
+	public static void SetMappings(PadButton click, PadButton interact, PadButton fire, PadButton space)
 	{
-		if (!IsActionButton(click) || !IsActionButton(interact) || !IsActionButton(space) || click == interact || click == space || interact == space)
+		if (!IsActionButton(click) || !IsActionButton(interact) || !IsActionButton(fire) || !IsActionButton(space) || click == interact || click == fire || click == space || interact == fire || interact == space || fire == space)
 		{
 			ResetMappings();
 			return;
 		}
 		MappedButtons[(int)ControllerAction.Click] = click;
 		MappedButtons[(int)ControllerAction.Interact] = interact;
+		MappedButtons[(int)ControllerAction.Fire] = fire;
 		MappedButtons[(int)ControllerAction.Space] = space;
 	}
 
@@ -241,6 +248,7 @@ public static class ControllerInput
 		PointerDown = false;
 		BackHeld = false;
 		InteractHeld = false;
+		FireHeld = false;
 		SpaceHeld = false;
 		DpadLeft = false;
 		DpadRight = false;

@@ -8,14 +8,16 @@ semântico.
 
 ### Adicionado
 
-- Remapeamento dos 3 botões de ação do controle no menu `F1`: clique numa linha
-  (`CLICK AT POINTER`, `INTERACT / FIRE` ou `HOLD SPACE / ROW`) e pressione
-  `A`, `X` ou `Y`, `LB`/`RB` ou `LT`/`RT` para trocar o comando; se o botão já
-  estiver em outra ação, as duas trocam de lugar. `B` continua fixo como voltar
-  / cancelar (`Esc`), com o rótulo `BACK / CANCEL`. O mapa fica salvo em
-  `InputConfig.txt` fora do save, mantendo compatibilidade com o formato antigo.
-  Enquanto o menu está aberto, teclas e botões do controle não acionam o jogo
-  atrás dele.
+- Remapeamento dos 4 botões de ação do controle no menu `F1`: clique numa linha
+  (`CLICK AT POINTER`, `INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)` ou
+  `SPACE / ROW (NAVIGATION)`) e pressione `A`, `X`, `Y`, `LB`, `RB`, `LT` ou
+  `RT` para trocar o comando; se o botão já estiver em outra ação, as duas
+  trocam de lugar. Padrões: `A` clica, `X` interage/confirma (`E`), `LB` atira
+  (`Q`) e `Y` segura `Espaço`/ROW. `B` continua fixo como voltar/cancelar
+  (`Esc`), com o rótulo `BACK / CANCEL`. O mapa fica salvo em `InputConfig.txt`
+  fora do save, mantendo compatibilidade com o formato antigo, inclusive
+  arquivos sem `fire=`. Enquanto o menu está aberto, teclas e botões do
+  controle não acionam o jogo atrás dele.
 - Foco por teclado/controle na tela de Opções: a mira dourada aparece ao chegar
   e marca a Loot Cave e as corujas disponíveis. As quatro setas movem a mira na
   direção pressionada e `E` (ou `X` no controle) ativa o alvo marcado, abrindo a
@@ -24,6 +26,10 @@ semântico.
 
 ### Alterado
 
+- Combate: o disparo foi separado da interação. `Q` (ou `LB` no controle)
+  atira nas batalhas naval e terrestre; `E` (ou `X` no controle) continua
+  confirmando, interagindo e entrando na cidade no mar, sem disparar. Isso
+  evita entrar numa cidade por engano ao atirar durante a batalha naval.
 - Vitória terrestre: o prêmio de HS da primeira vitória em cada cidade passou
   de **10 / 20 / 30 HS** para **40 / 50 / 60 HS** (60% / 30% / 10%). Repetir
   uma batalha já vencida paga **1/5** disso: **8 / 10 / 12 HS**.

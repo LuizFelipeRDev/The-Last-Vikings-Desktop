@@ -65,7 +65,7 @@ internal class InputMap
 		{
 			AutoScrollWorld = false;
 		}
-		if (PC_KeyState.E_PressedThisFrame || PC_KeyState.Q_PressedThisFrame)
+		if (PC_KeyState.Q_PressedThisFrame)
 		{
 			FireWeapon = true;
 		}

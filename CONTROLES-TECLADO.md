@@ -76,23 +76,25 @@ também pode ser marcado e confirmado com `E`; `Esc` continua voltando ao cais.
 | Tecla | Ação |
 | --- | --- |
 | `Espaço` | Segura o botão **ROW** (solte para escolher a zona) |
-| `E` / `Q` | Dispara a arma |
+| `Q` | Dispara a arma |
 | `E` | Entra na cidade quando um porto está na área clicável |
 | `Esc` / botão direito | Pausa / volta |
 
 Quando uma cidade entra na área clicável (a linha branca do porto aparece), `E`
 entra nela usando o mesmo alvo de um toque. Se houver mais de um porto
-disponível, o mais próximo do centro da tela é escolhido.
+disponível, o mais próximo do centro da tela é escolhido. O disparo fica só em
+`Q` (ou `LB` no controle), então atirar não entra mais na cidade por engano.
 
 ## Batalha terrestre
 
 | Tecla | Ação |
 | --- | --- |
-| Clique / `Espaço` / `E` | Acerta o próximo alvo do portão |
+| Clique / `Espaço` / `E` / `Q` | Acerta o próximo alvo do portão |
 | `Esc` / botão direito | Pausa / volta |
 
-Cada alvo acertado libera o próximo viking da tripulação para atacar. A tecla
-`E` acerta o alvo do portão; ela não dispara arma nessa batalha.
+Cada alvo acertado libera o próximo viking da tripulação para atacar. `Q` (ou
+`LB` no controle) acerta o alvo do portão e é o disparo; `E` continua como
+interação/confirmação e não dispara arma nessa batalha.
 
 ## Global / desktop
 
@@ -121,22 +123,25 @@ reproduz as teclas do desktop:
 | D-pad | Navegação por teclado: `←`/`→`/`↑`/`↓` (foco nos painéis e troca de telas na cidade) |
 | `A` (padrão) | Toca/clica no ponto do ponteiro (remapeável) |
 | `B` | Volta / cancela (equivale a `Esc`) — fixo |
-| `X` (padrão) | Interação / disparo (equivale a `E`, remapeável) |
+| `X` (padrão) | Interação / confirmação (equivale a `E`, remapeável) |
+| `LB` (padrão) | Dispara a arma (equivale a `Q`, remapeável) |
 | `Y` (padrão) | Segura `Espaço` / botão **ROW** no mar (remapeável) |
-| `LB` / `RB` / `LT` / `RT` | Podem substituir qualquer uma das três ações acima |
+| `RB` / `LT` / `RT` | Podem substituir qualquer uma das quatro ações acima |
 
 O ponteiro aparece como uma cruz dourada. O menu `F1` fecha com `F1` ou `Esc`.
 As teclas e botões do controle pressionados com o menu aberto são consumidos e
 não acionam o jogo atrás dele.
 
 No menu `F1`, cada linha mostra o que a ação faz: `CLICK AT POINTER` (clicar
-no ponteiro), `INTERACT / FIRE` (interagir/disparar) e `HOLD SPACE / ROW`
+no ponteiro), `INTERACT / CONFIRM (E)` (interagir, confirmar ou entrar na
+cidade), `FIRE WEAPON (Q)` (disparar a arma) e `SPACE / ROW (NAVIGATION)`
 (segurar `Espaço`, o botão ROW na batalha marítima). Clique numa linha e
 pressione `A`, `X`, `Y`, `LB`, `RB`, `LT` ou `RT` para trocar o comando. Se o
 botão já pertencer a outra ação, as duas trocam de lugar automaticamente; `B`
 permanece fixo como voltar/cancelar. `B` ou `Esc` cancela um remapeamento em
 andamento. O mapa é salvo em `InputConfig.txt`, junto com a opção de ativar o
-controle, sem alterar o save do jogo.
+controle, sem alterar o save do jogo; arquivos antigos sem `fire=` continuam
+compatíveis e recebem um botão livre para o disparo.
 
 ## Teclas de depuração
 
@@ -145,7 +150,6 @@ controle, sem alterar o save do jogo.
 | `P` | Pausa a depuração |
 | `S` | Acelera a depuração |
 | `Enter` | Pula a batalha atual (vai para a próxima cidade) |
-| `Q` | Dispara a arma |
 | `I` | Adiciona itens ao inventário |
 | `R` | Gira a tela (teste de resolução) |
 | `B` | Alterna o baú do tesouro como resgatado |

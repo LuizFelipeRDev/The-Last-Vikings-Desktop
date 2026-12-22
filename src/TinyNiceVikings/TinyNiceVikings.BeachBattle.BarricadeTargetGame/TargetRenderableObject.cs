@@ -96,12 +96,12 @@ internal class TargetRenderableObject : GameObject
 		if (IsActive)
 		{
 			// Desktop simplification: while the gate targets are up, a click
-			// anywhere (or Space / E) hits the active target. The player no
+			// anywhere (or Space / E / Q) hits the active target. The player no
 			// longer has to place the pointer over the spinning target. Targets
 			// that were already hit stay active only to fade out, so they must
 			// not swallow the click that belongs to the next untapped target.
 			bool hasTap = player.player.touchinput.MultiTouchTapArray[0].X >= 0f;
-			bool fireKey = PC_KeyState.Spacebar_PressedThisFrame || PC_KeyState.E_PressedThisFrame;
+			bool fireKey = PC_KeyState.Spacebar_PressedThisFrame || PC_KeyState.E_PressedThisFrame || PC_KeyState.Q_PressedThisFrame;
 			if ((hasTap || fireKey) && allowInputHit && !HasBeen)
 			{
 				flag = true;

@@ -632,7 +632,8 @@ public class PC_KeyState
 		UpdateKeyboardState(ref Minus__Held, ref Minus__Released, ref Minus_PressedThisFrame, newKeyState.IsKeyDown(Keys.OemMinus), newKeyState.IsKeyUp(Keys.OemMinus));
 		UpdateKeyboardState(ref Plus__Held, ref Plus__Released, ref Plus_PressedThisFrame, newKeyState.IsKeyDown(Keys.OemPlus), newKeyState.IsKeyUp(Keys.OemPlus));
 		UpdateKeyboardState(ref Tab_Held, ref Tab_Released, ref Tab_PressedThisFrame, newKeyState.IsKeyDown(Keys.Tab), newKeyState.IsKeyUp(Keys.Tab));
-		UpdateKeyboardState(ref Q_Held, ref Q_Released, ref Q_PressedThisFrame, newKeyState.IsKeyDown(Keys.Q), newKeyState.IsKeyUp(Keys.Q));
+		bool qDown = newKeyState.IsKeyDown(Keys.Q) || ControllerInput.FireHeld;
+		UpdateKeyboardState(ref Q_Held, ref Q_Released, ref Q_PressedThisFrame, qDown, !qDown);
 		UpdateKeyboardState(ref W_Held, ref W_Released, ref W_PressedThisFrame, newKeyState.IsKeyDown(Keys.W), newKeyState.IsKeyUp(Keys.W));
 		bool eDown = newKeyState.IsKeyDown(Keys.E) || ControllerInput.InteractHeld;
 		UpdateKeyboardState(ref E_Held, ref E_Released, ref E_PressedThisFrame, eDown, !eDown);

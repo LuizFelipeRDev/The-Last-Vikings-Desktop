@@ -14,22 +14,24 @@ namespace TinyNiceVikings;
 
 /// <summary>
 /// F1 input configuration overlay. The first option enables a gamepad, which
-/// drives the virtual pointer in SEngine.Input.ControllerInput. Three rows let
-/// the player remap the action buttons (click, interact/fire and Space); B is
-/// always reserved for Back. The choices are stored in a small text file next
-/// to the save so they survive sessions and never touch the save format.
+/// drives the virtual pointer in SEngine.Input.ControllerInput. Four rows let
+/// the player remap the action buttons (click, interact/confirm, fire and
+/// Space); B is always reserved for Back. The choices are stored in a small
+/// text file next to the save so they survive sessions and never touch the
+/// save format.
 /// </summary>
 internal static class InputConfigMenu
 {
 	private const string ConfigFileName = "InputConfig.txt";
 
-	private const int ActionCount = 3;
+	private const int ActionCount = 4;
 
 	private static readonly string[] ActionNames = new string[ActionCount]
 	{
 		"CLICK AT POINTER",
-		"INTERACT / FIRE",
-		"HOLD SPACE / ROW"
+		"INTERACT / CONFIRM (E)",
+		"FIRE WEAPON (Q)",
+		"SPACE / ROW (NAVIGATION)"
 	};
 
 	internal static bool IsOpen;
@@ -49,7 +51,8 @@ internal static class InputConfigMenu
 	{
 		new Rectangle(252, 376, 520, 36),
 		new Rectangle(252, 418, 520, 36),
-		new Rectangle(252, 460, 520, 36)
+		new Rectangle(252, 460, 520, 36),
+		new Rectangle(252, 502, 520, 36)
 	};
 
 	private static readonly Color GoldColor = ToColour(ColourData.BrightGoldTextColour);
@@ -190,7 +193,7 @@ internal static class InputConfigMenu
 	{
 		remappingAction = actionIndex;
 		// The click that opened the row may have come from a controller action
-		// button (the virtual pointer). Wait for every face button to be
+		// button (the virtual pointer). Wait for every mappable button to be
 		// released before accepting the new assignment.
 		waitingForButtonRelease = ControllerInput.MappableButtonsHeld != PadButton.None;
 	}
@@ -288,7 +291,9 @@ internal static class InputConfigMenu
 		bool enabled = false;
 		PadButton click = PadButton.A;
 		PadButton interact = PadButton.X;
+		PadButton fire = PadButton.LeftShoulder;
 		PadButton space = PadButton.Y;
+		bool fireConfigured = false;
 		try
 		{
 			string path = FilePathUtils.GetWritableFilePath_Android(ConfigFileName);
@@ -317,6 +322,11 @@ internal static class InputConfigMenu
 					{
 						interact = ParseButton(value, interact);
 					}
+					else if (key == "fire")
+					{
+						fire = ParseButton(value, fire);
+						fireConfigured = true;
+					}
 					else if (key == "space")
 					{
 						space = ParseButton(value, space);
@@ -328,8 +338,36 @@ internal static class InputConfigMenu
 		{
 			Logger.Print("InputConfig load failed: " + ex.Message);
 		}
+		if (!fireConfigured || fire == click || fire == interact || fire == space)
+		{
+			fire = PickFreeButton(fire, click, interact, space);
+		}
 		ControllerInput.Enabled = enabled;
-		ControllerInput.SetMappings(click, interact, space);
+		ControllerInput.SetMappings(click, interact, fire, space);
+	}
+
+	private static PadButton PickFreeButton(PadButton preferred, PadButton used1, PadButton used2, PadButton used3)
+	{
+		PadButton[] candidates = new PadButton[8]
+		{
+			preferred,
+			PadButton.LeftShoulder,
+			PadButton.RightShoulder,
+			PadButton.LeftTrigger,
+			PadButton.RightTrigger,
+			PadButton.A,
+			PadButton.X,
+			PadButton.Y
+		};
+		for (int i = 0; i < candidates.Length; i++)
+		{
+			PadButton candidate = candidates[i];
+			if (ControllerInput.IsActionButton(candidate) && candidate != used1 && candidate != used2 && candidate != used3)
+			{
+				return candidate;
+			}
+		}
+		return preferred;
 	}
 
 	private static void Save()
@@ -341,6 +379,7 @@ internal static class InputConfigMenu
 			builder.AppendLine(ControllerInput.Enabled ? "controller=1" : "controller=0");
 			builder.Append("click=").AppendLine(ButtonName(ControllerInput.GetMappedButton(ControllerAction.Click)));
 			builder.Append("interact=").AppendLine(ButtonName(ControllerInput.GetMappedButton(ControllerAction.Interact)));
+			builder.Append("fire=").AppendLine(ButtonName(ControllerInput.GetMappedButton(ControllerAction.Fire)));
 			builder.Append("space=").AppendLine(ButtonName(ControllerInput.GetMappedButton(ControllerAction.Space)));
 			File.WriteAllText(path, builder.ToString());
 		}
@@ -415,10 +454,10 @@ internal static class InputConfigMenu
 		{
 			DrawRemapRow(pointspritebatch, i);
 		}
-		TextFunctions.DrawJustifiedText("MAPPABLE: A / X / Y / LB / RB / LT / RT", 2.5f, new Vector2(512f, 514f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("F1 OR ESC: CLOSE    CLICK OPTION: TOGGLE", 2.5f, new Vector2(512f, 544f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("B OR ESC CANCELS A REMAP", 3f, new Vector2(512f, 570f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("SAVED OUTSIDE THE SAVE IN INPUTCONFIG.TXT", 2.5f, new Vector2(512f, 596f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("MAPPABLE: A / X / Y / LB / RB / LT / RT", 2.5f, new Vector2(512f, 560f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("F1 OR ESC: CLOSE    CLICK OPTION: TOGGLE", 2.5f, new Vector2(512f, 588f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("B OR ESC CANCELS A REMAP", 3f, new Vector2(512f, 614f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("SAVED OUTSIDE THE SAVE IN INPUTCONFIG.TXT", 2.5f, new Vector2(512f, 640f), GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 	}
 
 	private static void DrawRemapRow(SpriteBatch pointspritebatch, int index)
