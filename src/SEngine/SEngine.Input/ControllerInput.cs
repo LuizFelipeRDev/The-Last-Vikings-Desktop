@@ -1,21 +1,50 @@
 using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using PadButton = Microsoft.Xna.Framework.Input.Buttons;
 
 namespace SEngine.Input;
+
+public enum ControllerAction
+{
+	Click,
+	Interact,
+	Space
+}
 
 /// <summary>
 /// Desktop gamepad support for the touch-driven UI. When enabled from the F1
 /// Input Configuration overlay, an Xbox-style controller drives the same input
 /// the desktop already understands: the left stick moves a virtual pointer
-/// that acts like the mouse, the D-pad mirrors the arrow keys, A clicks at the
-/// pointer, B goes back (Esc), X interacts / fires (E) and Y holds Space.
+/// that acts like the mouse, the D-pad mirrors the arrow keys, the remappable
+/// action buttons click at the pointer, interact / fire (E) and hold Space,
+/// and B always goes back (Esc).
 /// </summary>
 public static class ControllerInput
 {
 	private const float StickDeadZone = 0.25f;
 
 	private const float PointerSpeedScreenHeightsPerSecond = 1.15f;
+
+	private const PadButton BackButton = PadButton.B;
+
+	private const PadButton ActionButtonMask = PadButton.A | PadButton.X | PadButton.Y;
+
+	private static readonly PadButton[] DefaultMappedButtons = new PadButton[3]
+	{
+		PadButton.A,
+		PadButton.X,
+		PadButton.Y
+	};
+
+	private static readonly PadButton[] MappedButtons = new PadButton[3]
+	{
+		PadButton.A,
+		PadButton.X,
+		PadButton.Y
+	};
+
+	private static PadButton previousFaceButtons;
 
 	public static bool Enabled;
 
@@ -41,6 +70,10 @@ public static class ControllerInput
 
 	public static bool DpadDown { get; private set; }
 
+	public static PadButton FaceButtonsHeld { get; private set; }
+
+	public static PadButton FaceButtonsPressedThisFrame { get; private set; }
+
 	private static bool pointerInitialized;
 
 	private static Vector2 pointerScreenPosition;
@@ -53,6 +86,10 @@ public static class ControllerInput
 	{
 		GamePadState pad = GamePad.GetState(PlayerIndex.One);
 		IsConnected = pad.IsConnected;
+		PadButton faceButtons = (IsConnected ? GetFaceButtons(pad) : PadButton.None);
+		FaceButtonsHeld = faceButtons;
+		FaceButtonsPressedThisFrame = faceButtons & ~previousFaceButtons;
+		previousFaceButtons = faceButtons;
 		if (!Enabled || !IsConnected)
 		{
 			ClearState();
@@ -78,14 +115,69 @@ public static class ControllerInput
 		pointerScreenPosition.Y -= move.Y * speed * elapsed;
 		pointerScreenPosition.X = MathHelper.Clamp(pointerScreenPosition.X, 0f, Math.Max(0f, SEngine.Game1.ScreenResolution.X - 1f));
 		pointerScreenPosition.Y = MathHelper.Clamp(pointerScreenPosition.Y, 0f, Math.Max(0f, SEngine.Game1.ScreenResolution.Y - 1f));
-		PointerDown = pad.Buttons.A == ButtonState.Pressed;
-		BackHeld = pad.Buttons.B == ButtonState.Pressed;
-		InteractHeld = pad.Buttons.X == ButtonState.Pressed;
-		SpaceHeld = pad.Buttons.Y == ButtonState.Pressed;
+		PointerDown = pad.IsButtonDown(MappedButtons[(int)ControllerAction.Click]);
+		BackHeld = pad.IsButtonDown(BackButton);
+		InteractHeld = pad.IsButtonDown(MappedButtons[(int)ControllerAction.Interact]);
+		SpaceHeld = pad.IsButtonDown(MappedButtons[(int)ControllerAction.Space]);
 		DpadLeft = pad.DPad.Left == ButtonState.Pressed;
 		DpadRight = pad.DPad.Right == ButtonState.Pressed;
 		DpadUp = pad.DPad.Up == ButtonState.Pressed;
 		DpadDown = pad.DPad.Down == ButtonState.Pressed;
+	}
+
+	public static PadButton GetMappedButton(ControllerAction action)
+	{
+		int index = (int)action;
+		if (index < 0 || index >= MappedButtons.Length)
+		{
+			return PadButton.None;
+		}
+		return MappedButtons[index];
+	}
+
+	/// <summary>
+	/// Assigns an action button (A, X or Y) to a controller action. If another
+	/// action already uses that button, the two actions swap so every action
+	/// keeps its own button. B stays reserved for Back.
+	/// </summary>
+	public static void SetMappedButton(ControllerAction action, PadButton button)
+	{
+		int index = (int)action;
+		if (index < 0 || index >= MappedButtons.Length || !IsActionButton(button) || MappedButtons[index] == button)
+		{
+			return;
+		}
+		for (int i = 0; i < MappedButtons.Length; i++)
+		{
+			if (i != index && MappedButtons[i] == button)
+			{
+				MappedButtons[i] = MappedButtons[index];
+				break;
+			}
+		}
+		MappedButtons[index] = button;
+	}
+
+	public static void SetMappings(PadButton click, PadButton interact, PadButton space)
+	{
+		if (!IsActionButton(click) || !IsActionButton(interact) || !IsActionButton(space) || click == interact || click == space || interact == space)
+		{
+			ResetMappings();
+			return;
+		}
+		MappedButtons[(int)ControllerAction.Click] = click;
+		MappedButtons[(int)ControllerAction.Interact] = interact;
+		MappedButtons[(int)ControllerAction.Space] = space;
+	}
+
+	public static void ResetMappings()
+	{
+		Array.Copy(DefaultMappedButtons, MappedButtons, MappedButtons.Length);
+	}
+
+	public static bool IsActionButton(PadButton button)
+	{
+		return (button & ~ActionButtonMask) == PadButton.None && button != PadButton.None;
 	}
 
 	/// <summary>Forgets the virtual pointer so the next enabled frame centres it.</summary>
@@ -93,6 +185,28 @@ public static class ControllerInput
 	{
 		pointerInitialized = false;
 		ClearState();
+	}
+
+	private static PadButton GetFaceButtons(GamePadState pad)
+	{
+		PadButton buttons = PadButton.None;
+		if (pad.IsButtonDown(PadButton.A))
+		{
+			buttons |= PadButton.A;
+		}
+		if (pad.IsButtonDown(PadButton.B))
+		{
+			buttons |= PadButton.B;
+		}
+		if (pad.IsButtonDown(PadButton.X))
+		{
+			buttons |= PadButton.X;
+		}
+		if (pad.IsButtonDown(PadButton.Y))
+		{
+			buttons |= PadButton.Y;
+		}
+		return buttons;
 	}
 
 	private static void ClearState()

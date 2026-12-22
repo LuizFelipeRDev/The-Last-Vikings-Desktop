@@ -119,12 +119,21 @@ reproduz as teclas do desktop:
 | --- | --- |
 | Stick esquerdo | Move o ponteiro pela tela |
 | D-pad | Navegação por teclado: `←`/`→`/`↑`/`↓` (foco nos painéis e troca de telas na cidade) |
-| `A` | Toca/clica no ponto do ponteiro |
-| `B` | Volta / fecha (equivale a `Esc`) |
-| `X` | Interação / disparo (equivale a `E`) |
-| `Y` | Segura `Espaço` no ponto do ponteiro (equivale a `Space`) |
+| `A` (padrão) | Toca/clica no ponto do ponteiro (remapeável) |
+| `B` | Volta / fecha (equivale a `Esc`) — fixo |
+| `X` (padrão) | Interação / disparo (equivale a `E`, remapeável) |
+| `Y` (padrão) | Segura `Espaço` no ponto do ponteiro (remapeável) |
 
 O ponteiro aparece como uma cruz dourada. O menu `F1` fecha com `F1` ou `Esc`.
+As teclas e botões do controle pressionados com o menu aberto são consumidos e
+não acionam o jogo atrás dele.
+
+No menu `F1`, clique numa das três linhas de ação (`CLICK`, `INTERACT / FIRE`
+ou `SPACE`) e pressione `A`, `X` ou `Y` para trocar o comando. Se o botão já
+pertencer a outra ação, as duas trocam de lugar automaticamente; `B` permanece
+fixo como voltar. `B` ou `Esc` cancela um remapeamento em andamento. O mapa é
+salvo em `InputConfig.txt`, junto com a opção de ativar o controle, sem alterar
+o save do jogo.
 
 ## Teclas de depuração
 

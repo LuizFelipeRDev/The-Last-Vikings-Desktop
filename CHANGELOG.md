@@ -8,6 +8,13 @@ semântico.
 
 ### Adicionado
 
+- Remapeamento dos 3 botões de ação do controle no menu `F1`: clique numa linha
+  (`CLICK`, `INTERACT / FIRE` ou `SPACE`) e pressione `A`, `X` ou `Y` para
+  trocar o comando; se o botão já estiver em outra ação, as duas trocam de
+  lugar. `B` continua fixo como voltar (`Esc`). O mapa fica salvo em
+  `InputConfig.txt` fora do save, mantendo compatibilidade com o formato antigo.
+  Enquanto o menu está aberto, teclas e botões do controle não acionam o jogo
+  atrás dele.
 - Foco por teclado/controle na tela de Opções: a mira dourada aparece ao chegar
   e marca a Loot Cave e as corujas disponíveis. As quatro setas movem a mira na
   direção pressionada e `E` (ou `X` no controle) ativa o alvo marcado, abrindo a
