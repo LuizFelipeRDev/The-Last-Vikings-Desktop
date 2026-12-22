@@ -58,6 +58,24 @@ public class AI_HorizontalWalkPause
 		character.TargetLocation.X = Rnd.Next((int)XMin, (int)XMax);
 	}
 
+	public void ResetToRandomTownPosition(Random Rnd)
+	{
+		Vector2 townLocation = new Vector2(Rnd.Next((int)XMin, (int)XMax), 0f);
+		character.vLocation = townLocation;
+		character.TargetLocation = townLocation;
+		character.FacingRightMultiplier = 1f;
+		character.ForceSTopAndResetToFrameZero();
+		if (character.CharacterPieces != null)
+		{
+			for (int i = 0; i < character.CharacterPieces.Count; i++)
+			{
+				character.CharacterPieces[i].ForceSTopAndResetToFrameZero();
+			}
+		}
+		Walking = false;
+		SetTimer(Rnd);
+	}
+
 	public void ForceWalkToPoint()
 	{
 	}

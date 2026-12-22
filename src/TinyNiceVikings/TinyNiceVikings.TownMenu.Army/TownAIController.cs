@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using PixelCharacter;
@@ -23,6 +24,8 @@ internal class TownAIController
 	private AI_HorizontalWalkPause WalkPauseAI;
 
 	private CharacterRunThenJumpController runAndJumpController;
+
+	private readonly float townWalkSpeed;
 
 	public Texture2D texturetodrawherowith;
 
@@ -50,10 +53,25 @@ internal class TownAIController
 			xMax = SceneData.FarRighttOfCamp;
 		}
 		WalkPauseAI = new AI_HorizontalWalkPause(character, xMin, xMax, Game1.Rnd);
+		townWalkSpeed = character.WalkSpeed;
 		runAndJumpController = new CharacterRunThenJumpController(character, texturetodrawherowith);
 		_characterRef = character;
 		_characterRef.texturePointer = texture;
 		aiState = TOWN_AI_STATE.WALKING;
+	}
+
+	public void ResetToTown(Random rnd)
+	{
+		if (aiState == TOWN_AI_STATE.WALKING)
+		{
+			return;
+		}
+		aiState = TOWN_AI_STATE.WALKING;
+		calculateOffset = false;
+		characterBoatOffset = Vector2.Zero;
+		characterSeatLocation = Vector2.Zero;
+		_characterRef.WalkSpeed = townWalkSpeed;
+		WalkPauseAI.ResetToRandomTownPosition(rnd);
 	}
 
 	public void FlipToJumpingInToBoat(Vector2 seatLocation, Vector2 boatLocation)

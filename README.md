@@ -251,6 +251,10 @@ PC battle shortcuts:
 
 ## Desktop fixes
 
+- Boat yard: after buying a new, smaller boat, crew members that were still
+  attached to the old boat appeared outside the hull at the pier. They now
+  return to walking around the town, and seat positions use the boat's actual
+  type.
 - Gate targets in the beach battle: a target that was already hit stays active
   only while fading out, but it used to swallow the following clicks. After the
   first shot no other viking could fire. Now each click or press of `Space`,

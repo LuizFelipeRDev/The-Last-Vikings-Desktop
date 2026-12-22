@@ -54,6 +54,10 @@ internal class NewBoatRevealManager
 			newBoatWasPurchased = false;
 			BoatSeatWasPurchased = true;
 		}
+		if (newBoatWasPurchased && MenuManager.worldmanager != null)
+		{
+			MenuManager.worldmanager.townarmy.ResetCrewToTown();
+		}
 		headingmanager = new NewBoatHeadingManager(BoatSeatWasPurchased, mostRecentlySelectedBoatData);
 		boatholder = new BoatHolder(mostRecentlySelectedBoatData, newBoatWasPurchased, player);
 		boatguy = new BoatRevealCharacterManager(newBoatWasPurchased, headingmanager.IsAtMaxSeats, player);

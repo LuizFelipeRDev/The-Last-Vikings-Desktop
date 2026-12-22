@@ -85,6 +85,14 @@ internal class TownArmyManager
 		}
 	}
 
+	public void ResetCrewToTown()
+	{
+		for (int i = 0; i < aicontrollers.Count; i++)
+		{
+			aicontrollers[i].ResetToTown(Game1.Rnd);
+		}
+	}
+
 	public void UpdateHeroManagerForArmy(HeroManager heroManager)
 	{
 		m_heroManager = heroManager;

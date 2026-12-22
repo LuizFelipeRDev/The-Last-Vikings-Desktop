@@ -42,7 +42,7 @@ internal class BoatCrewManager
 			}
 		}
 		BoatPosLastFrame = boat.BoatPosition;
-		armyjumpmananger = new ArmyJumpManager(boatriders, Vector2.Zero, 50, TargetX, -200f, 20, boat.BoatPosition + RowerOffset.GetRowerOffset(BoatType.BasicStartingBoat), seatPositions);
+		armyjumpmananger = new ArmyJumpManager(boatriders, Vector2.Zero, 50, TargetX, -200f, 20, boat.BoatPosition + RowerOffset.GetRowerOffset(boat.boatType), seatPositions);
 	}
 
 	public void Activate()
