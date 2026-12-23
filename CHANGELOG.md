@@ -15,13 +15,14 @@ semântico.
   ouro claro — e `E` (ou `RT`) entra no item marcado. `Esc`, `B` ou `Start`
   fecham o menu; enquanto ele está aberto, as setas e o D-pad não arrastam a
   cidade nem movem a mira das lojas atrás dele, e o menu `F1` continua
-  consumindo os botões. O `Start` não entra no remapeamento do `F1`.
-- Remapeamento dos 4 botões de ação do controle no menu `F1`: clique numa linha
-  (`CLICK AT POINTER`, `INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)` ou
-  `SPACE / ROW (NAVIGATION)`) e pressione `A`, `X`, `Y`, `LB`, `RB`, `LT` ou
-  `RT` para trocar o comando; se o botão já estiver em outra ação, as duas
-  trocam de lugar. Padrões: `A` clica, `RT` interage/confirma (`E`), `LT` atira
-  (`Q`) e `Y` segura `Espaço`/ROW. `B` continua fixo como voltar/cancelar
+  consumindo os botões.
+- Remapeamento dos 5 botões de ação do controle no menu `F1`: clique numa linha
+  (`CLICK AT POINTER`, `INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)`,
+  `SPACE / ROW (NAVIGATION)` ou `OPEN TOWN MENU`) e pressione `A`, `X`, `Y`,
+  `LB`, `RB`, `LT`, `RT` ou `Start` para trocar o comando; se o botão já
+  estiver em outra ação, as duas trocam de lugar. Padrões: `A` clica, `RT`
+  interage/confirma (`E`), `LT` atira (`Q`), `Y` segura `Espaço`/ROW e `Start`
+  abre o menu da cidade. `B` continua fixo como voltar/cancelar
   (`Esc`), com o rótulo `BACK / CANCEL`. O mapa fica salvo em `InputConfig.txt`
   fora do save, mantendo compatibilidade com o formato antigo, inclusive
   arquivos sem `fire=`. Enquanto o menu está aberto, teclas e botões do

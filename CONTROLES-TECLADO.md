@@ -139,13 +139,13 @@ reproduz as teclas do desktop:
 | --- | --- |
 | Stick esquerdo | Move o ponteiro pela tela |
 | D-pad | Navegação por teclado: `←`/`→`/`↑`/`↓` (foco nos painéis e troca de telas na cidade) |
-| `Start` | Abre / fecha o menu de atalhos da cidade (o mesmo que o ícone `+`) |
+| `Start` (padrão) | Abre / fecha o menu de atalhos da cidade (o mesmo que o ícone `+`, remapeável) |
 | `A` (padrão) | Toca/clica no ponto do ponteiro (remapeável) |
 | `B` | Volta / cancela (equivale a `Esc`) — fixo |
 | `RT` (padrão) | Interação / confirmação (equivale a `E`, remapeável) |
 | `LT` (padrão) | Dispara a arma (equivale a `Q`, remapeável) |
 | `Y` (padrão) | Segura `Espaço` / botão **ROW** no mar (remapeável) |
-| `X` / `LB` / `RB` | Podem substituir qualquer uma das quatro ações acima |
+| `X` / `LB` / `RB` | Podem substituir qualquer uma das cinco ações acima |
 
 O ponteiro aparece como uma cruz dourada. O menu `F1` fecha com `F1` ou `Esc`.
 As teclas e botões do controle pressionados com o menu aberto são consumidos e
@@ -153,9 +153,10 @@ não acionam o jogo atrás dele.
 
 No menu `F1`, cada linha mostra o que a ação faz: `CLICK AT POINTER` (clicar
 no ponteiro), `INTERACT / CONFIRM (E)` (interagir, confirmar ou entrar na
-cidade), `FIRE WEAPON (Q)` (disparar a arma) e `SPACE / ROW (NAVIGATION)`
-(segurar `Espaço`, o botão ROW na batalha marítima). Clique numa linha e
-pressione `A`, `X`, `Y`, `LB`, `RB`, `LT` ou `RT` para trocar o comando. Se o
+cidade), `FIRE WEAPON (Q)` (disparar a arma), `SPACE / ROW (NAVIGATION)`
+(segurar `Espaço`, o botão ROW na batalha marítima) e `OPEN TOWN MENU` (abrir o
+menu de atalhos da cidade). Clique numa linha e pressione `A`, `X`, `Y`, `LB`,
+`RB`, `LT`, `RT` ou `Start` para trocar o comando. Se o
 botão já pertencer a outra ação, as duas trocam de lugar automaticamente; `B`
 permanece fixo como voltar/cancelar. `B` ou `Esc` cancela um remapeamento em
 andamento. O mapa é salvo em `InputConfig.txt`, junto com a opção de ativar o

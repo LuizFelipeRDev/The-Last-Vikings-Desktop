@@ -26,7 +26,7 @@ internal class QuickLinkManager
 			return;
 		}
 		bool openedByTap = quicklinkplusbutton.UpdateQuickLinkPlusButton(DeltaTime, player, QuickLinkSubMenuIsActive);
-		if (!QuickLinkSubMenuIsActive && (openedByTap || StartOpensTownMenu()))
+		if (!QuickLinkSubMenuIsActive && (openedByTap || MenuOpensTownMenu()))
 		{
 			QuickLinkSubMenuIsActive = true;
 			submenu = new QuickLinkSubMenu(player);
@@ -38,7 +38,7 @@ internal class QuickLinkManager
 		// While the list is open it owns the arrow keys and the D-pad, so the
 		// town behind it is not dragged, scrolled or re-focused.
 		TouchInput.SuppressArrowDrag = true;
-		if (ControllerInput.StartPressedThisFrame && !InputConfigMenu.IsOpen)
+		if (ControllerInput.MenuPressedThisFrame && !InputConfigMenu.IsOpen)
 		{
 			submenu.RequestExit();
 		}
@@ -54,13 +54,14 @@ internal class QuickLinkManager
 	}
 
 	/// <summary>
-	/// Start opens the town shortcut menu in exactly the states where the + icon
-	/// would open it. The F1 input overlay consumes everything else, so it never
-	/// fights the remapping panel for the button.
+	/// The menu action (Start by default, remappable in F1) opens the town
+	/// shortcut menu in exactly the states where the + icon would open it. The
+	/// F1 overlay consumes everything else, so it never fights the remapping
+	/// panel for the button.
 	/// </summary>
-	private bool StartOpensTownMenu()
+	private bool MenuOpensTownMenu()
 	{
-		return ControllerInput.StartPressedThisFrame && !InputConfigMenu.IsOpen && quicklinkplusbutton.CanOpenFromController;
+		return ControllerInput.MenuPressedThisFrame && !InputConfigMenu.IsOpen && quicklinkplusbutton.CanOpenFromController;
 	}
 
 	public void DrawQuickLinkManager(SpriteBatch pointspritebatch)

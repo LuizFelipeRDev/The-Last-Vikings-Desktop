@@ -131,7 +131,7 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | F1 | Open / close the input configuration overlay (gamepad and remapping) |
 | Gamepad left stick | Move the on-screen pointer (when enabled in F1) |
 | Gamepad D-pad | Arrow keys: move the focus reticle / browse town screens |
-| Gamepad Start | Open / close the town shortcut (`+`) menu |
+| Gamepad Start (default) | Open / close the town shortcut (`+`) menu (remappable) |
 | Gamepad A (default) | Click at the on-screen pointer (remappable) |
 | Gamepad B | Back / cancel (Esc) - fixed |
 | Gamepad RT (default) | Interact / confirm (E) (remappable) |
@@ -189,13 +189,13 @@ focused and confirmed with `E`.
 The full key list is also available in [`CONTROLES-TECLADO.md`](CONTROLES-TECLADO.md).
 
 Press `F1` to open a simple **Input Configuration** overlay. Its first option
-toggles gamepad support (`USE CONTROLLER: ON/OFF`). The four rows below remap
+toggles gamepad support (`USE CONTROLLER: ON/OFF`). The five rows below remap
 the action buttons and name what each one does: `CLICK AT POINTER`,
-`INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)` and `SPACE / ROW (NAVIGATION)`.
-Click a row and press `A`, `X`, `Y`, `LB`, `RB`, `LT` or `RT`; if the button
-already belongs to another action, the two swap. `B` always stays Back/Cancel
-(`Esc`), and `B` or `Esc` cancels a remap in progress. `Start` is not
-remappable either: it only opens and closes the town shortcut menu. The controller toggle
+`INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)`, `SPACE / ROW (NAVIGATION)` and
+`OPEN TOWN MENU`. Click a row and press `A`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`
+or `Start`; if the button already belongs to another action, the two swap. `B`
+always stays Back/Cancel (`Esc`), and `B` or `Esc` cancels a remap in progress.
+The controller toggle
 and the mapping are stored in `InputConfig.txt` in the same folder as the save
 and do not change the save format; old files without the `fire` key stay
 readable and get a free button for firing. When enabled, a connected Xbox

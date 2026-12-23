@@ -10,7 +10,8 @@ public enum ControllerAction
 	Click,
 	Interact,
 	Fire,
-	Space
+	Space,
+	Menu
 }
 
 /// <summary>
@@ -19,7 +20,8 @@ public enum ControllerAction
 /// the desktop already understands: the left stick moves a virtual pointer
 /// that acts like the mouse, the D-pad mirrors the arrow keys, the remappable
 /// action buttons click at the pointer, interact / confirm (E), fire (Q) and
-/// hold Space, B always goes back (Esc), and Start opens the town menu.
+/// hold Space, B always goes back (Esc), and the menu action (Start by
+/// default) opens the town shortcut menu.
 /// </summary>
 public static class ControllerInput
 {
@@ -31,27 +33,29 @@ public static class ControllerInput
 
 	private const PadButton BackButton = PadButton.B;
 
-	private const PadButton ActionButtonMask = PadButton.A | PadButton.X | PadButton.Y | PadButton.LeftShoulder | PadButton.RightShoulder | PadButton.LeftTrigger | PadButton.RightTrigger;
+	private const PadButton ActionButtonMask = PadButton.A | PadButton.X | PadButton.Y | PadButton.LeftShoulder | PadButton.RightShoulder | PadButton.LeftTrigger | PadButton.RightTrigger | PadButton.Start;
 
-	private static readonly PadButton[] DefaultMappedButtons = new PadButton[4]
+	private static readonly PadButton[] DefaultMappedButtons = new PadButton[5]
 	{
 		PadButton.A,
 		PadButton.RightTrigger,
 		PadButton.LeftTrigger,
-		PadButton.Y
+		PadButton.Y,
+		PadButton.Start
 	};
 
-	private static readonly PadButton[] MappedButtons = new PadButton[4]
+	private static readonly PadButton[] MappedButtons = new PadButton[5]
 	{
 		PadButton.A,
 		PadButton.RightTrigger,
 		PadButton.LeftTrigger,
-		PadButton.Y
+		PadButton.Y,
+		PadButton.Start
 	};
 
 	private static PadButton previousMappableButtons;
 
-	private static bool previousStartDown;
+	private static bool previousMenuDown;
 
 	public static bool Enabled;
 
@@ -65,10 +69,10 @@ public static class ControllerInput
 
 	public static bool BackHeld { get; private set; }
 
-	/// <summary>Start is not remappable; it only opens the town shortcut menu.</summary>
-	public static bool StartHeld { get; private set; }
+	/// <summary>The town menu action; Start by default, remappable in F1.</summary>
+	public static bool MenuHeld { get; private set; }
 
-	public static bool StartPressedThisFrame { get; private set; }
+	public static bool MenuPressedThisFrame { get; private set; }
 
 	public static bool InteractHeld { get; private set; }
 
@@ -104,9 +108,9 @@ public static class ControllerInput
 		MappableButtonsHeld = mappableButtons;
 		MappableButtonsPressedThisFrame = mappableButtons & ~previousMappableButtons;
 		previousMappableButtons = mappableButtons;
-		bool startDown = IsConnected && pad.IsButtonDown(PadButton.Start);
-		bool startPressedThisFrame = startDown && !previousStartDown;
-		previousStartDown = startDown;
+		bool menuDown = IsConnected && IsMappedButtonHeld(pad, MappedButtons[(int)ControllerAction.Menu]);
+		bool menuPressedThisFrame = menuDown && !previousMenuDown;
+		previousMenuDown = menuDown;
 		if (!Enabled || !IsConnected)
 		{
 			ClearState();
@@ -141,8 +145,8 @@ public static class ControllerInput
 		DpadRight = pad.DPad.Right == ButtonState.Pressed;
 		DpadUp = pad.DPad.Up == ButtonState.Pressed;
 		DpadDown = pad.DPad.Down == ButtonState.Pressed;
-		StartHeld = startDown;
-		StartPressedThisFrame = startPressedThisFrame;
+		MenuHeld = menuDown;
+		MenuPressedThisFrame = menuPressedThisFrame;
 	}
 
 	public static PadButton GetMappedButton(ControllerAction action)
@@ -178,9 +182,9 @@ public static class ControllerInput
 		MappedButtons[index] = button;
 	}
 
-	public static void SetMappings(PadButton click, PadButton interact, PadButton fire, PadButton space)
+	public static void SetMappings(PadButton click, PadButton interact, PadButton fire, PadButton space, PadButton menu)
 	{
-		if (!IsActionButton(click) || !IsActionButton(interact) || !IsActionButton(fire) || !IsActionButton(space) || click == interact || click == fire || click == space || interact == fire || interact == space || fire == space)
+		if (!IsActionButton(click) || !IsActionButton(interact) || !IsActionButton(fire) || !IsActionButton(space) || !IsActionButton(menu) || !AllDistinct(click, interact, fire, space, menu))
 		{
 			ResetMappings();
 			return;
@@ -189,6 +193,12 @@ public static class ControllerInput
 		MappedButtons[(int)ControllerAction.Interact] = interact;
 		MappedButtons[(int)ControllerAction.Fire] = fire;
 		MappedButtons[(int)ControllerAction.Space] = space;
+		MappedButtons[(int)ControllerAction.Menu] = menu;
+	}
+
+	private static bool AllDistinct(PadButton a, PadButton b, PadButton c, PadButton d, PadButton e)
+	{
+		return a != b && a != c && a != d && a != e && b != c && b != d && b != e && c != d && c != e && d != e;
 	}
 
 	public static void ResetMappings()
@@ -252,6 +262,10 @@ public static class ControllerInput
 		{
 			buttons |= PadButton.RightTrigger;
 		}
+		if (pad.IsButtonDown(PadButton.Start))
+		{
+			buttons |= PadButton.Start;
+		}
 		return buttons;
 	}
 
@@ -259,8 +273,8 @@ public static class ControllerInput
 	{
 		PointerDown = false;
 		BackHeld = false;
-		StartHeld = false;
-		StartPressedThisFrame = false;
+		MenuHeld = false;
+		MenuPressedThisFrame = false;
 		InteractHeld = false;
 		FireHeld = false;
 		SpaceHeld = false;
