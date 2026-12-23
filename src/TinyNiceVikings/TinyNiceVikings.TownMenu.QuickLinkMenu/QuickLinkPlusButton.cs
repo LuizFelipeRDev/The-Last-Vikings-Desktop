@@ -37,7 +37,7 @@ internal class QuickLinkPlusButton : GameObject
 		{
 			lerper.UpdateLerpHandler(DeltaTime);
 			Position = new Vector2(0f, lerper.Value);
-			if ((ShortCutmanager.IsInShop && !ShortCutmanager.IsInRaidScreen) || ShortCutmanager.IsInTutorial || menuStateManager.menustate == MenuState.ReturnFromRaidSetUp || menuStateManager.menustate == MenuState.ReturnFromRaid || PremiumCurrencyManager.PremiumOverlayactive || TravellingMerchantRevealManager.IsActive || GhostBankUIController.GhostVaultIsActive || Sengine.WorldOriginandScale.Z < 1f || ShortCutmanager.IsInShop || BlockQuickLinks)
+			if (IsBlocked())
 			{
 				if (lerper.TargetValue != OffScreenLoc)
 				{
@@ -58,6 +58,17 @@ internal class QuickLinkPlusButton : GameObject
 			}
 		}
 		return result;
+	}
+
+	/// <summary>
+	/// The Start button opens the same menu the + icon opens, so it is only
+	/// allowed in the exact states where the + icon is on screen and tappable.
+	/// </summary>
+	internal bool CanOpenFromController => menuStateManager.menustate != MenuState.Title && !IsBlocked() && lerper.Value == 0f;
+
+	private bool IsBlocked()
+	{
+		return (ShortCutmanager.IsInShop && !ShortCutmanager.IsInRaidScreen) || ShortCutmanager.IsInTutorial || menuStateManager.menustate == MenuState.ReturnFromRaidSetUp || menuStateManager.menustate == MenuState.ReturnFromRaid || PremiumCurrencyManager.PremiumOverlayactive || TravellingMerchantRevealManager.IsActive || GhostBankUIController.GhostVaultIsActive || Sengine.WorldOriginandScale.Z < 1f || ShortCutmanager.IsInShop || BlockQuickLinks;
 	}
 
 	public void DrawQuickLinkPlusButton(SpriteBatch pointspritebatch)

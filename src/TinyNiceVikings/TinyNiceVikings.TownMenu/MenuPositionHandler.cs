@@ -4,6 +4,7 @@ using SEngine.Camera;
 using SEngine.Input;
 using TinyNiceVikings.Audio;
 using TinyNiceVikings.TownMenu.Pier;
+using TinyNiceVikings.TownMenu.QuickLinkMenu;
 using TinyNiceVikings.TownMenu.ShortCuts;
 using TinyNiceVikings.TownMenu.World;
 using TinyNiceVikings.TutorialSystem.TownMenuTutorial;
@@ -62,6 +63,12 @@ internal class MenuPositionHandler
 			DragXOffsetFromNearestMenuLocation = 0f;
 		}
 		if (menuStateManager.menustate == MenuState.Title)
+		{
+			return;
+		}
+		// The town shortcut list owns the arrow keys, the D-pad and E while it
+		// is open, so the town behind it is neither scrolled nor re-focused.
+		if (QuickLinkManager.QuickLinkSubMenuIsActive)
 		{
 			return;
 		}

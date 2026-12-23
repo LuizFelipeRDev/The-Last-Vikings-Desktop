@@ -38,6 +38,24 @@ existindo para rolagem lateral contínua em painéis que precisam de arrasto
 livre. `↑` e `↓` simulam o arrasto vertical do dedo: para ver o que está
 **acima**, pressione `↑`.
 
+## Menu de atalhos da cidade (ícone `+`)
+
+| Tecla / botão | Ação |
+| --- | --- |
+| Clique no `+` (canto superior direito) ou `Start` no controle | Abre o menu de atalhos |
+| `↑` / `↓` (ou D-pad) | Move o destaque entre os itens do menu |
+| `E` / `RT` | Entra no item marcado |
+| `Esc` / `B` / `Start` | Fecha o menu |
+
+O menu de atalhos lista os destinos liberados da cidade (cais, estaleiro,
+recrutamento, Loot Cave, cofre, mercador, Barry e HackSilver). Ao abrir, o
+primeiro item já aparece marcado: uma placa dourada fica atrás da barra e o
+texto passa a ouro claro. As setas e o D-pad deslizam esse destaque de item em
+item (com limite nas pontas) e `E` — ou `RT` no controle — entra no item
+marcado. Enquanto o menu está aberto, as setas e o D-pad não arrastam a cidade
+nem movem a mira das lojas atrás dele. Um toque fecha o menu: num item, entra
+nele; fora dos itens, apenas fecha.
+
 ## Botões de painéis e lojas
 
 | Tecla | Ação |
@@ -121,6 +139,7 @@ reproduz as teclas do desktop:
 | --- | --- |
 | Stick esquerdo | Move o ponteiro pela tela |
 | D-pad | Navegação por teclado: `←`/`→`/`↑`/`↓` (foco nos painéis e troca de telas na cidade) |
+| `Start` | Abre / fecha o menu de atalhos da cidade (o mesmo que o ícone `+`) |
 | `A` (padrão) | Toca/clica no ponto do ponteiro (remapeável) |
 | `B` | Volta / cancela (equivale a `Esc`) — fixo |
 | `RT` (padrão) | Interação / confirmação (equivale a `E`, remapeável) |

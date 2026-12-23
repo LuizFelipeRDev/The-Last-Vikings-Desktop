@@ -98,11 +98,9 @@ internal class QuickLinkSubMenu
 		case ButtonTypeForSubMeny.None:
 			break;
 		}
-		if (player.player.touchinput.MultiTouchTapArray[0].X >= 0f)
+		if (player.player.touchinput.MultiTouchTapArray[0].X >= 0f || submenubuttons.FocusConfirmed)
 		{
-			Exiting = true;
-			submenubuttons.BeginExit();
-			screenfadeforBG.BeginFade(FadeToBlack: false);
+			RequestExit();
 		}
 		if (Exiting && (screenfadeforBG.FadeFromBlackComplete || screenfadeforBG.fAlpha == 0f))
 		{
@@ -111,6 +109,21 @@ internal class QuickLinkSubMenu
 		player.player.touchinput.EmptyTouchInput();
 		DeltaTime = 0f;
 		return result;
+	}
+
+	/// <summary>
+	/// Closes the menu the same way any tap does, so B / Escape and the Start
+	/// button can back out of it without activating a destination.
+	/// </summary>
+	internal void RequestExit()
+	{
+		if (Exiting)
+		{
+			return;
+		}
+		Exiting = true;
+		submenubuttons.BeginExit();
+		screenfadeforBG.BeginFade(FadeToBlack: false);
 	}
 
 	public void DrawQuickLinkSubMenu(SpriteBatch pointspritebatch)

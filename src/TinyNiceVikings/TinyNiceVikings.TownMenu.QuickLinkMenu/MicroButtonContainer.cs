@@ -22,6 +22,14 @@ internal class MicroButtonContainer
 
 	private static float LerpPaueTime = 0.02f;
 
+	/// <summary>True once the button has finished sliding in and can be picked.</summary>
+	internal bool IsReadyForSelection => !Exiting && DelayTime <= 0f && lerper.Value == 0f;
+
+	internal void SetFocused(bool focused)
+	{
+		quickbutton.SetFocused(focused);
+	}
+
 	public MicroButtonContainer(int Index, ButtonTypeForSubMeny _buttontype)
 	{
 		buttontype = _buttontype;

@@ -131,6 +131,7 @@ the desktop hooks needed to replace IAP and ads in a standalone build.
 | F1 | Open / close the input configuration overlay (gamepad and remapping) |
 | Gamepad left stick | Move the on-screen pointer (when enabled in F1) |
 | Gamepad D-pad | Arrow keys: move the focus reticle / browse town screens |
+| Gamepad Start | Open / close the town shortcut (`+`) menu |
 | Gamepad A (default) | Click at the on-screen pointer (remappable) |
 | Gamepad B | Back / cancel (Esc) - fixed |
 | Gamepad RT (default) | Interact / confirm (E) (remappable) |
@@ -158,6 +159,15 @@ that direction. `Up`/`Down` scroll vertical panels, so
 the town can be browsed without holding the mouse. `A` and `D` still emulate the
 horizontal drag for free scrolling.
 
+The `+` shortcut menu in the top-right of the town lists the destinations that
+are unlocked on the current save (pier, boat shop, recruit shop, Loot Cave,
+vault, merchant, Barry and HackSilver). `Start` on the controller opens and
+closes that same menu in the states where the `+` icon is on screen. While it is
+open the arrow keys / D-pad move a gold highlight from entry to entry — a gold
+plate sits behind the bar and the text turns bright gold — and `E` (or `RT`)
+opens the highlighted entry. `Esc`, `B` or `Start` close the menu again, and
+behind it the town is neither dragged nor re-focused.
+
 Inside a shop or panel the arrow keys move the gold reticle between the panel
 buttons and `E` confirms the focused one (open, buy, equip or merge). `Delete`
 is the alternative action where it exists: it unequips an active weapon or
@@ -183,7 +193,8 @@ the action buttons and name what each one does: `CLICK AT POINTER`,
 `INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)` and `SPACE / ROW (NAVIGATION)`.
 Click a row and press `A`, `X`, `Y`, `LB`, `RB`, `LT` or `RT`; if the button
 already belongs to another action, the two swap. `B` always stays Back/Cancel
-(`Esc`), and `B` or `Esc` cancels a remap in progress. The controller toggle
+(`Esc`), and `B` or `Esc` cancels a remap in progress. `Start` is not
+remappable either: it only opens and closes the town shortcut menu. The controller toggle
 and the mapping are stored in `InputConfig.txt` in the same folder as the save
 and do not change the save format; old files without the `fire` key stay
 readable and get a free button for firing. When enabled, a connected Xbox

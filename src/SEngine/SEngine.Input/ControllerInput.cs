@@ -19,7 +19,7 @@ public enum ControllerAction
 /// the desktop already understands: the left stick moves a virtual pointer
 /// that acts like the mouse, the D-pad mirrors the arrow keys, the remappable
 /// action buttons click at the pointer, interact / confirm (E), fire (Q) and
-/// hold Space, and B always goes back (Esc).
+/// hold Space, B always goes back (Esc), and Start opens the town menu.
 /// </summary>
 public static class ControllerInput
 {
@@ -51,6 +51,8 @@ public static class ControllerInput
 
 	private static PadButton previousMappableButtons;
 
+	private static bool previousStartDown;
+
 	public static bool Enabled;
 
 	public static bool IsConnected { get; private set; }
@@ -62,6 +64,11 @@ public static class ControllerInput
 	public static bool PointerDown { get; private set; }
 
 	public static bool BackHeld { get; private set; }
+
+	/// <summary>Start is not remappable; it only opens the town shortcut menu.</summary>
+	public static bool StartHeld { get; private set; }
+
+	public static bool StartPressedThisFrame { get; private set; }
 
 	public static bool InteractHeld { get; private set; }
 
@@ -97,6 +104,9 @@ public static class ControllerInput
 		MappableButtonsHeld = mappableButtons;
 		MappableButtonsPressedThisFrame = mappableButtons & ~previousMappableButtons;
 		previousMappableButtons = mappableButtons;
+		bool startDown = IsConnected && pad.IsButtonDown(PadButton.Start);
+		bool startPressedThisFrame = startDown && !previousStartDown;
+		previousStartDown = startDown;
 		if (!Enabled || !IsConnected)
 		{
 			ClearState();
@@ -131,6 +141,8 @@ public static class ControllerInput
 		DpadRight = pad.DPad.Right == ButtonState.Pressed;
 		DpadUp = pad.DPad.Up == ButtonState.Pressed;
 		DpadDown = pad.DPad.Down == ButtonState.Pressed;
+		StartHeld = startDown;
+		StartPressedThisFrame = startPressedThisFrame;
 	}
 
 	public static PadButton GetMappedButton(ControllerAction action)
@@ -247,6 +259,8 @@ public static class ControllerInput
 	{
 		PointerDown = false;
 		BackHeld = false;
+		StartHeld = false;
+		StartPressedThisFrame = false;
 		InteractHeld = false;
 		FireHeld = false;
 		SpaceHeld = false;

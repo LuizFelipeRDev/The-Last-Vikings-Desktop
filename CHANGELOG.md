@@ -8,6 +8,14 @@ semântico.
 
 ### Adicionado
 
+- Menu de atalhos da cidade (ícone `+` no canto superior direito): o botão
+  `Start` do controle abre e fecha o mesmo menu nas telas em que o `+` aparece.
+  Com o menu aberto, as setas e o D-pad movem um destaque de item em item —
+  placa dourada atrás da barra e texto em ouro claro — e `E` (ou `RT`) entra no
+  item marcado. `Esc`, `B` ou `Start` fecham o menu; enquanto ele está aberto,
+  as setas e o D-pad não arrastam a cidade nem movem a mira das lojas atrás
+  dele, e o menu `F1` continua consumindo os botões. O `Start` não entra no
+  remapeamento do `F1`.
 - Remapeamento dos 4 botões de ação do controle no menu `F1`: clique numa linha
   (`CLICK AT POINTER`, `INTERACT / CONFIRM (E)`, `FIRE WEAPON (Q)` ou
   `SPACE / ROW (NAVIGATION)`) e pressione `A`, `X`, `Y`, `LB`, `RB`, `LT` ou

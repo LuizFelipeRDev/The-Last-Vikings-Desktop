@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Input;
 using SEngine;
 using SEngine.Input;
 using TinyNiceVikings.PremiumCurrency;
+using TinyNiceVikings.TownMenu.QuickLinkMenu;
 using TinyNiceVikings.TownMenu.Recruitment.ShopHintText;
 
 namespace TinyNiceVikings.GenericUI;
@@ -131,7 +132,7 @@ internal class KeyboardFocusManager
 
 	private static void UpdatePanelCore(string panelId, Player player, List<KeyboardFocusTarget> targets, bool allowPremiumOverlay)
 	{
-		if (InputConfigMenu.IsOpen)
+		if (InputConfigMenu.IsOpen || QuickLinkManager.QuickLinkSubMenuIsActive)
 		{
 			Clear();
 			return;

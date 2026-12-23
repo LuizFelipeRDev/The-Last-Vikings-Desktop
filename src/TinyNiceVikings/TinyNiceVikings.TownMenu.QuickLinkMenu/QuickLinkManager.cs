@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework.Graphics;
+using SEngine.Input;
 
 namespace TinyNiceVikings.TownMenu.QuickLinkMenu;
 
@@ -20,18 +21,46 @@ internal class QuickLinkManager
 
 	public void UpdateQuickLinkManager(ref float DeltaTime, Player player)
 	{
-		if (FlagSettings.UseQuickLinks)
+		if (!FlagSettings.UseQuickLinks)
 		{
-			if (quicklinkplusbutton.UpdateQuickLinkPlusButton(DeltaTime, player, QuickLinkSubMenuIsActive) && !QuickLinkSubMenuIsActive)
-			{
-				QuickLinkSubMenuIsActive = true;
-				submenu = new QuickLinkSubMenu(player);
-			}
-			if (QuickLinkSubMenuIsActive && submenu.UpdateQuickLinkSubMenu(ref DeltaTime, player))
-			{
-				QuickLinkSubMenuIsActive = false;
-			}
+			return;
 		}
+		bool openedByTap = quicklinkplusbutton.UpdateQuickLinkPlusButton(DeltaTime, player, QuickLinkSubMenuIsActive);
+		if (!QuickLinkSubMenuIsActive && (openedByTap || StartOpensTownMenu()))
+		{
+			QuickLinkSubMenuIsActive = true;
+			submenu = new QuickLinkSubMenu(player);
+		}
+		if (!QuickLinkSubMenuIsActive)
+		{
+			return;
+		}
+		// While the list is open it owns the arrow keys and the D-pad, so the
+		// town behind it is not dragged, scrolled or re-focused.
+		TouchInput.SuppressArrowDrag = true;
+		if (ControllerInput.StartPressedThisFrame && !InputConfigMenu.IsOpen)
+		{
+			submenu.RequestExit();
+		}
+		if (player.inputmap.BackTapped)
+		{
+			player.inputmap.ConsumBackButton();
+			submenu.RequestExit();
+		}
+		if (submenu.UpdateQuickLinkSubMenu(ref DeltaTime, player))
+		{
+			QuickLinkSubMenuIsActive = false;
+		}
+	}
+
+	/// <summary>
+	/// Start opens the town shortcut menu in exactly the states where the + icon
+	/// would open it. The F1 input overlay consumes everything else, so it never
+	/// fights the remapping panel for the button.
+	/// </summary>
+	private bool StartOpensTownMenu()
+	{
+		return ControllerInput.StartPressedThisFrame && !InputConfigMenu.IsOpen && quicklinkplusbutton.CanOpenFromController;
 	}
 
 	public void DrawQuickLinkManager(SpriteBatch pointspritebatch)

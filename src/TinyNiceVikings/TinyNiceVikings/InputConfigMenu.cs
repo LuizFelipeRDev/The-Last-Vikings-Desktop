@@ -448,7 +448,7 @@ internal static class InputConfigMenu
 		TextFunctions.DrawJustifiedText(statusText, 3f, new Vector2(512f, 236f), ControllerInput.IsConnected ? PaleGoldColor : GreyColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		TextFunctions.DrawJustifiedText("LEFT STICK: MOVE POINTER", 3f, new Vector2(512f, 270f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		TextFunctions.DrawJustifiedText("D-PAD: MOVE FOCUS / MENUS (ARROWS)", 3f, new Vector2(512f, 296f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
-		TextFunctions.DrawJustifiedText("B: BACK / CANCEL (ESC) - FIXED", 3f, new Vector2(512f, 322f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
+		TextFunctions.DrawJustifiedText("B: BACK (ESC)  START: TOWN MENU", 3f, new Vector2(512f, 322f), Color.White, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		TextFunctions.DrawJustifiedText("ACTION BUTTONS: CLICK A ROW TO REMAP", 3f, new Vector2(512f, 356f), PaleGoldColor, 1f, AssetContainer.RevisedPixelFont, pointspritebatch, DrawWithDropShadow: false, Uppercase: true);
 		for (int i = 0; i < RemapRowRefs.Length; i++)
 		{
