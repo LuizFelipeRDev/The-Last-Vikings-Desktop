@@ -185,7 +185,7 @@ internal class BeachBattleManager
 		}
 		if (beachbattlestate == BeachBattleState.ShowGacha_StartReturnSetUp)
 		{
-			gashaponmanageer = new GashaponPanelManager(player, (int)townnameUnderAttack, RouteSelectionManager.CurrentWave);
+			gashaponmanageer = new GashaponPanelManager(player, (int)townnameUnderAttack, RouteSelectionManager.CurrentWave, BrokeBarricadeForFirstTime: BarricadeRenderManager.BarricadeWasBrokenThisRaid());
 			BeachBattleCameraManager.BeginPanBAckToBoat();
 			beachbattlestate = BeachBattleState.ShowGacha_StartRunningOffArmy;
 			armyManager.ReturnToShip();

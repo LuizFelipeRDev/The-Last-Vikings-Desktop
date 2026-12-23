@@ -75,6 +75,16 @@ internal class BarricadeRenderManager
 		}
 	}
 
+	/// <summary>
+	/// True when the raid that is running broke the barricade it found standing.
+	/// Barricade health never regenerates, so this only happens the first time a
+	/// city's barricade is broken.
+	/// </summary>
+	internal static bool BarricadeWasBrokenThisRaid()
+	{
+		return BarricadeIsActive && BarricadeLifeRemainingCounter.BarricadeHealth <= 0;
+	}
+
 	internal static void CheckComplete(ref bool EffectsAreComplete_CanMoveOnToNextStageOfBattle)
 	{
 		if (EffectsAreComplete_CanMoveOnToNextStageOfBattle)

@@ -594,6 +594,12 @@ todos os packs e não permite ouro infinito.
 
 Regras práticas:
 
+- **Primeira quebra de barreira (Desktop):** a raid que quebra a barreira de uma
+  cidade pela primeira vez paga **3× o ouro** do painel de recompensa da batalha
+  (`FirstBarricadeBreakGoldReward.GoldMultiplier`, aplicado em
+  `GashaponPanelManager` antes de pagar e de exibir). A vida da barreira não
+  regenera, então o bônus é uma vez por cidade/onda — fonte de ouro única, não
+  repetível em loop.
 - **Gold ball do Black Hand:** custa 30 HS. Para não dar lucro, o prêmio
   máximo deve ficar abaixo de `30 × 19,61 ≈ 588` ouro. Valores atuais:
   **450/500/550** (esperado 500).

@@ -42,6 +42,10 @@ semântico.
 - Vitória terrestre: o prêmio de HS da primeira vitória em cada cidade passou
   de **10 / 20 / 30 HS** para **40 / 50 / 60 HS** (60% / 30% / 10%). Repetir
   uma batalha já vencida paga **1/5** disso: **8 / 10 / 12 HS**.
+- Barreira da cidade: na raid que quebra a barreira de uma cidade **pela primeira
+  vez**, o ouro do painel de recompensa da batalha é multiplicado por **3**. O
+  valor é multiplicado antes de ser entregue e exibido; como a vida da barreira
+  não regenera, o bônus acontece uma única vez por cidade.
 
 ## [0.3.0] - 2026-12-20
 

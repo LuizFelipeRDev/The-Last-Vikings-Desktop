@@ -260,6 +260,10 @@ PC battle shortcuts:
   regular slots are untouched. Beating the same land battle again pays one
   fifth of that roll on the same strip: **8 HS (60%)**, **10 HS (30%)** or
   **12 HS (10%)**.
+- **First barricade break:** the raid that breaks a city's barricade for the
+  first time pays **3× the gold** rolled on the battle reward panel. The gold is
+  tripled before it is paid and before it is shown, and barricade health never
+  regenerates, so the bonus happens once per city.
 
 ## Desktop fixes
 

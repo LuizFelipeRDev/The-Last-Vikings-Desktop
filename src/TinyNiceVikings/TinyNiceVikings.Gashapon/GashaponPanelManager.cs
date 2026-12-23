@@ -24,10 +24,14 @@ internal class GashaponPanelManager
 
 	private bool FIanlHasBeenSkipped;
 
-	public GashaponPanelManager(Player player, int TownIndex, int Wave, bool IsForLandBattle = false, HEROTYPE herotypefound = HEROTYPE.None, bool IsHeroStone = false, PETTYPE pettypefound = PETTYPE.None, int _HeroSTonesFound = 0)
+	public GashaponPanelManager(Player player, int TownIndex, int Wave, bool IsForLandBattle = false, HEROTYPE herotypefound = HEROTYPE.None, bool IsHeroStone = false, PETTYPE pettypefound = PETTYPE.None, int _HeroSTonesFound = 0, bool BrokeBarricadeForFirstTime = false)
 	{
 		gachagen = new GachaGen();
 		gachagen.GenerateGacha(player, TownIndex, Wave);
+		if (BrokeBarricadeForFirstTime)
+		{
+			gachagen.MoneyCount *= FirstBarricadeBreakGoldReward.GoldMultiplier;
+		}
 		gashaponpositionmanager = new GashaponPositionManager();
 		gashaponpositionmanager.LerpOn();
 		if (IsForLandBattle)
