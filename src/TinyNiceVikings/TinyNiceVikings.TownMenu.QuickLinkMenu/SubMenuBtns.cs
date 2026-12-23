@@ -81,6 +81,7 @@ internal class SubMenuBtns
 	public ButtonTypeForSubMeny UpdateSubMenuBtns(float DeltaTIme, Player player)
 	{
 		FocusConfirmed = false;
+		QuickButton.AdvanceFocusPulse(DeltaTIme);
 		ButtonTypeForSubMeny result = ButtonTypeForSubMeny.None;
 		int tappedIndex = -1;
 		for (int i = 0; i < buttons.Count; i++)

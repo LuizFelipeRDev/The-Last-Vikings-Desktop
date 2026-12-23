@@ -49,12 +49,12 @@ livre. `↑` e `↓` simulam o arrasto vertical do dedo: para ver o que está
 
 O menu de atalhos lista os destinos liberados da cidade (cais, estaleiro,
 recrutamento, Loot Cave, cofre, mercador, Barry e HackSilver). Ao abrir, o
-primeiro item já aparece marcado: uma placa dourada fica atrás da barra e o
-texto passa a ouro claro. As setas e o D-pad deslizam esse destaque de item em
-item (com limite nas pontas) e `E` — ou `RT` no controle — entra no item
-marcado. Enquanto o menu está aberto, as setas e o D-pad não arrastam a cidade
-nem movem a mira das lojas atrás dele. Um toque fecha o menu: num item, entra
-nele; fora dos itens, apenas fecha.
+primeiro item já aparece marcado com a mira de lock-in: cantos dourados com
+pulso em volta da barra e o texto em ouro claro. As setas e o D-pad deslizam
+esse destaque de item em item (com limite nas pontas) e `E` — ou `RT` no
+controle — entra no item marcado. Enquanto o menu está aberto, as setas e o
+D-pad não arrastam a cidade nem movem a mira das lojas atrás dele. Um toque
+fecha o menu: num item, entra nele; fora dos itens, apenas fecha.
 
 ## Botões de painéis e lojas
 

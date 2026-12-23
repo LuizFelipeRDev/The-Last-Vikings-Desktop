@@ -163,8 +163,9 @@ The `+` shortcut menu in the top-right of the town lists the destinations that
 are unlocked on the current save (pier, boat shop, recruit shop, Loot Cave,
 vault, merchant, Barry and HackSilver). `Start` on the controller opens and
 closes that same menu in the states where the `+` icon is on screen. While it is
-open the arrow keys / D-pad move a gold highlight from entry to entry — a gold
-plate sits behind the bar and the text turns bright gold — and `E` (or `RT`)
+open the arrow keys / D-pad move a gold lock-in reticle from entry to entry —
+the same corner brackets used by the town and panel focus, with the text in
+bright gold — and `E` (or `RT`)
 opens the highlighted entry. `Esc`, `B` or `Start` close the menu again, and
 behind it the town is neither dragged nor re-focused.
 
