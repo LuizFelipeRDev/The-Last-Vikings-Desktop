@@ -6,6 +6,8 @@ semântico.
 
 ## [Não lançado]
 
+## [0.4.0] - 2026-12-24
+
 ### Adicionado
 
 - Menu de atalhos da cidade (ícone `+` no canto superior direito): o botão
@@ -52,6 +54,13 @@ semântico.
   por unidade). O seletor tem cabeçalho `SELECT`; fechar com `BACK` não cobra
   nada e reativa a bola. O painel do ícone `?` continua só informativo e as
   linhas mostram o preço fixo em vez da antiga chance de 25%.
+
+### Corrigido
+
+- Estaleiro: ao comprar um navio novo de capacidade menor, tripulantes que
+  ficavam presos ao navio antigo apareciam fora do casco no porto. Agora eles
+  voltam a caminhar pela cidade e o cálculo dos assentos usa o tipo real do
+  navio.
 
 ## [0.3.0] - 2026-12-20
 
@@ -151,10 +160,6 @@ semântico.
 
 ### Corrigido
 
-- Estaleiro: ao comprar um navio novo de capacidade menor, tripulantes que
-  ficavam presos ao navio antigo apareciam fora do casco no porto. Agora eles
-  voltam a caminhar pela cidade e o cálculo dos assentos usa o tipo real do
-  navio.
 - Portão na batalha terrestre: depois do primeiro acerto, o alvo já atingido
   (invisível, mas ainda ativo) consumia os cliques seguintes. Com isso só um
   viking disparava. Agora cada clique, `Space` ou `E` acerta o próximo alvo e
