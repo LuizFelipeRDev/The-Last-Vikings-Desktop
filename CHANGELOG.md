@@ -46,6 +46,12 @@ semântico.
   vez**, o ouro do painel de recompensa da batalha é multiplicado por **3**. O
   valor é multiplicado antes de ser entregue e exibido; como a vida da barreira
   não regenera, o bônus acontece uma única vez por cidade.
+- Navio fantasma: a bola de recurso deixou de sortear o tipo na hora da compra.
+  Tocar na bola abre um seletor com as quatro opções (madeira, pregos, corda,
+  pano) e o preço subiu de **100** para **120 HS** por 80 unidades (**1,5 HS**
+  por unidade). O seletor tem cabeçalho `SELECT`; fechar com `BACK` não cobra
+  nada e reativa a bola. O painel do ícone `?` continua só informativo e as
+  linhas mostram o preço fixo em vez da antiga chance de 25%.
 
 ## [0.3.0] - 2026-12-20
 

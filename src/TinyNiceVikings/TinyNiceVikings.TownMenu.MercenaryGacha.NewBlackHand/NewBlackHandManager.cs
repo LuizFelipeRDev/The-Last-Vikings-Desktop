@@ -59,6 +59,13 @@ internal class NewBlackHandManager
 		{
 			if (barrysstuffmanager.UpdateBarrysSTuffManager(DeltaTime, player))
 			{
+				// A picker closed without a choice has to leave the balls
+				// tappable again; with a choice the purchase runs next.
+				vomitballs.RearmTaps();
+				if (barrysstuffmanager.HasResourceChoice)
+				{
+					vomitballs.SetResourceChoice(barrysstuffmanager.ChosenResource);
+				}
 				barrysstuffmanager = null;
 			}
 			return false;

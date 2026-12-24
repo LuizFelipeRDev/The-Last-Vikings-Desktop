@@ -121,19 +121,20 @@ fantasma** no mapa. Código: `BlackHandGacha.SetUpANewGacha`,
 `EconomyData.GetCostForBlackHand`, `VomitBallManager`.
 
 São **3 bolas por rodada** (recurso, ouro, herói/arma). Cada bola é comprada
-individualmente; comprar as três custa **500 HS**.
+individualmente; comprar as três custa **520 HS**.
 
 | Bola | Tipo | Custo HS | Conteúdo |
 | --- | --- | ---: | --- |
-| Recurso | `GACHATYPE.Resource` | **100** | 80 unidades de 1 recurso aleatório (madeira, pregos, corda ou pano) |
+| Recurso | `GACHATYPE.Resource` | **120** | 80 unidades do recurso escolhido pelo jogador (madeira, pregos, corda ou pano) |
 | Ouro | `GACHATYPE.Gold` | **50** | 450, 500 ou 550 de ouro (1/3 cada) |
 | Herói ou arma | `GACHATYPE.WeaponOrHero` | **350** | herói ou arma do pool raro |
-| **Total (3 bolas)** | | **500** | |
+| **Total (3 bolas)** | | **520** | |
 
 Detalhes:
 
 - `GetCostForBlackHand`: `WeaponOrHero = 175*2 = 350`, `Hero = 350`,
-  `Weapon = 350`, `Gold = 25*2 = 50`, `Resource = 25*4 = 100`.
+  `Weapon = 350`, `Gold = 25*2 = 50`, `Resource = BlackHandResourceCostHackSilver
+  = 120`.
 - A bola de ouro **nunca** cai no tier Normal: `GetGoldSeed` sorteia 0–8 e só
   retorna Rare/VeryRare/UltraRare (450/500/550). Os valores foram reduzidos no
   desktop para a bola não virar loop com os packs em ouro (ver §11).
@@ -142,7 +143,14 @@ Detalhes:
 - O pagamento usa a previsão salva (`bpred_Gold`), não a constante: por isso
   `SetUpANewGacha` regenera qualquer previsão de ouro fora de 400–550 antes de
   exibir as bolas.
-- A bola de recurso força `UltraRare` e sempre dá 80.
+- A bola de recurso força `UltraRare` e sempre dá 80. O recurso não é mais
+  sorteado na hora da compra: tocar na bola abre um seletor
+  (`ResourceGachaDisplay` em modo escolha, com cabeçalho `SELECT`) com as 4
+  opções; o jogador escolhe, `VomitBallManager.SpendResourceChoice` grava o
+  `loottype` escolhido no par da previsão e cobra os **120 HS**. Fechar o
+  seletor com `BACK` não cobra nada e reativa a bola. O painel do ícone `?`
+  continua só informativo. As linhas do painel mostram o preço fixo
+  (`80 <RECURSO> - 120 HACKSILVER`) em vez da antiga chance de 25%.
 - A primeira bola de herói/arma (`GachaC_GachaWeaponHero_Opened == 0` e índice 0)
   garante o **herói de índice 1, raro**.
 - Heróis/armas vêm de `HeroGachaList`/`WeaponGachaListt` no pool `Rare`.

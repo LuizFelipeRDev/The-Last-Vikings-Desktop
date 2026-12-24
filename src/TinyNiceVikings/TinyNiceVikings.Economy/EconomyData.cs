@@ -39,6 +39,11 @@ internal class EconomyData
 		return 50;
 	}
 
+	// Desktop: the ghost ship resource ball costs 120 HS for 80 units of the
+	// resource the player picks before paying (1.5 HS per unit), instead of
+	// the old random roll for 100 HS.
+	internal const int BlackHandResourceCostHackSilver = 120;
+
 	internal static int GetCostForBlackHand(GACHATYPE gachatype)
 	{
 		int result = 1000000000;
@@ -61,8 +66,7 @@ internal class EconomyData
 			result *= 2;
 			break;
 		case GACHATYPE.Resource:
-			result = 25;
-			result *= 4;
+			result = BlackHandResourceCostHackSilver;
 			break;
 		}
 		return result;

@@ -227,7 +227,11 @@ PC battle shortcuts:
   point** (minimum **20 HS**) and always restores at least 10 points, so a refill
   usually runs **20–70 HS**.
 - **Black Hand:** the gold ball costs **50 HS** and pays **450/500/550 gold**.
-  Legacy saves that still hold the old 3,000–5,000 predictions are repaired
+  The resource ball now lets you pick wood, nails, rope or cloth before paying:
+  tapping it opens a `SELECT` picker and the price is **120 HS for 80 units**
+  (1.5 HS per unit) instead of the old random roll for 100 HS; closing the
+  picker with `BACK` charges nothing. Legacy saves that still hold the old
+  3,000–5,000 predictions are repaired
   when Barry opens, so the old payout cannot happen again. The ghost merchant
   is no longer permanently available: claiming the daily reward grants **+1
   appearance**, and every **10 stamina** spent in sea or land battles grants

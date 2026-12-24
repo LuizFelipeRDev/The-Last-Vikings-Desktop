@@ -15,8 +15,11 @@ internal class ResourceEntry
 
 	private LerpHandler_Float lerper;
 
+	public LootType loottype;
+
 	public ResourceEntry(LootType leettype, string _Text, int Index)
 	{
+		loottype = leettype;
 		Thing = new GameObject();
 		Thing.scale = 3f;
 		Thing.DrawRect = LootTypes.GetLootTypeToRectangle(leettype);
@@ -41,6 +44,28 @@ internal class ResourceEntry
 	public void UpdateResourceEntry(float DeltaTime)
 	{
 		lerper.UpdateLerpHandler(DeltaTime);
+	}
+
+	/// <summary>
+	/// Resource picker on the ghost ship: the row only reacts once it has
+	/// finished sliding in, and only for a clean tap (the desktop port feeds
+	/// the mouse, Space and controller clicks through the release tap array).
+	/// </summary>
+	public bool IsClicked(Player player)
+	{
+		if (lerper.Value != 0f)
+		{
+			return false;
+		}
+		if (player.player.touchinput.ReleaseTapArray[0].X <= 0f)
+		{
+			return false;
+		}
+		if (player.player.touchinput.DragActive && player.player.touchinput.DragVector.Length() > 50f)
+		{
+			return false;
+		}
+		return MathStuff.CheckPointCollision(CollisionFromCentre: true, new Vector2(512f, Thing.vLocation.Y), 1f, 900f, 110f, player.player.touchinput.ReleaseTapArray[0]);
 	}
 
 	public void DrawResourceEntry()
